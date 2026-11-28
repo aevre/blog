@@ -43,7 +43,7 @@ const initialize = async () => {
   loading.value = true;
 
   try {
-    const { data } = await useApiFetch<ApiResponse<InitializeData>>("/setup", {
+    const { data } = await useApiFetch<ApiResponse<InitializeData>>("/bootstrap", {
       method: "post",
       body: form,
     });

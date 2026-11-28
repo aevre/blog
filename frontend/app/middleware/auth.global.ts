@@ -2,7 +2,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const auth = useAuthStore();
 
   // if (to.meta.requiresInitialization && !auth.initialized) {
-  //   return navigateTo("/setup");
+  //   return navigateTo("/bootstrap");
   // }
 
   if (!to.path.startsWith("/admin")) return;
