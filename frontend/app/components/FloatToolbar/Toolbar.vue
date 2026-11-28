@@ -424,8 +424,9 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(var(--blur-elevated));
   transition:
-    width 230ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    bottom 230ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 550ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    bottom 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
     border-radius 220ms ease,
     box-shadow 220ms ease;
 }
