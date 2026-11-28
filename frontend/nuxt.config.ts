@@ -85,8 +85,10 @@ export default defineNuxtConfig({
 
   // Vite 配置
   vite: {
-    css: {
-      devSourcemap: true, // 开启 CSS Source Map，方便调试
+    dev: {
+      sourcemap: {
+        css: true,
+      },
     },
     optimizeDeps: {
       include: ["tinycolor2", "@vueuse/core", "lodash-es"],
