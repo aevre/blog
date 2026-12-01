@@ -175,8 +175,8 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 }
 
 .active > .btn {
-  background: var(--button-primary-bg);
-  color: var(--button-primary-text);
+  background: var(--color-action-primary);
+  color: var(--color-action-on-primary);
 }
 
 .active-group > .btn {
@@ -270,7 +270,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 }
 
 .row.collapsed.active > .btn .icon {
-  background-color: var(--button-primary-bg);
+  background-color: var(--color-action-primary);
 }
 
 .row.collapsed:not(.active) > .btn:hover .icon {

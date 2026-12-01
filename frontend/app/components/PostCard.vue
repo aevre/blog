@@ -65,10 +65,10 @@ useAddClassOnIntersect(postCardRef, "show");
   height: 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--color-border-subtle);
   transition:
     color 0.5s ease,
     box-shadow 0.3s ease,

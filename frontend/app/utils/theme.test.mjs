@@ -38,18 +38,16 @@ test("light brand keeps its original color with a readable foreground", () => {
 });
 
 test("default static tokens agree with computed light and dark colors", () => {
-  const base = readFileSync(new URL("../assets/styles/base.less", import.meta.url), "utf8");
   const tokens = readFileSync(new URL("../assets/styles/tokens.less", import.meta.url), "utf8");
-  const [lightBase, darkBase] = base.split('[data-theme="dark"]');
   const [lightTokens, darkTokens] = tokens.split('[data-theme="dark"]');
   const value = (css, name) => css.match(new RegExp(`^\\s*--${name}:\\s*([^;]+);`, "m"))?.[1];
-  for (const [mode, primitive, semantic] of [
-    ["light", lightBase, lightTokens],
-    ["dark", darkBase, darkTokens],
+  for (const [mode, semantic] of [
+    ["light", lightTokens],
+    ["dark", darkTokens],
   ]) {
     const colors = generateThemeColors("#99a2ff", mode);
     for (const shade of [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]) {
-      assert.equal(value(primitive, `brand-${shade}`) ?? value(lightBase, `brand-${shade}`), colors[`brand${shade}`], `${mode} brand-${shade}`);
+      assert.equal(value(lightTokens, `brand-${shade}`), colors[`brand${shade}`], `${mode} brand-${shade}`);
     }
     for (const [name, expected] of [
       ["color-action-primary-hover", colors.actionHover],

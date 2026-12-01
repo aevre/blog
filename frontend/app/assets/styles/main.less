@@ -1,5 +1,4 @@
 @import "./fonts.less";
-@import "./base.less";
 @import "./tokens.less";
 @import "./keyframes.less";
 
@@ -66,7 +65,7 @@ button {
 ::-webkit-scrollbar {
   width: var(--scrollbar-width);
   height: var(--scrollbar-width);
-  background-color: var(--scrollbar-track-bg);
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -89,4 +88,33 @@ button {
 ::selection {
   background-color: var(--color-selection-bg);
   color: var(--color-selection-text);
+}
+
+[data-theme="dark"] {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+[data-theme="dark"]::view-transition-old(root) {
+  z-index: 2147483646;
+}
+
+[data-theme="dark"]::view-transition-new(root) {
+  z-index: 1;
 }

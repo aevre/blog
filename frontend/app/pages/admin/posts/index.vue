@@ -204,7 +204,7 @@ const columns: Column<PostAdminMeta>[] = [
   .post-count {
     font-size: 1.3rem;
     color: var(--color-text-secondary);
-    background: var(--card-bg);
+    background: var(--color-surface-default);
     padding: 2px 10px;
     border-radius: 6px;
   }
@@ -215,8 +215,8 @@ const columns: Column<PostAdminMeta>[] = [
     gap: 6px;
     height: 36px;
     padding: 0 16px;
-    background: var(--button-primary-bg);
-    color: var(--button-primary-text);
+    background: var(--color-action-primary);
+    color: var(--color-action-on-primary);
     border-radius: var(--radius-md);
     font-size: 1.4rem;
     font-weight: 500;
@@ -245,7 +245,7 @@ const columns: Column<PostAdminMeta>[] = [
     transition: border-color var(--duration-normal) var(--ease-standard);
 
     &:focus-within {
-      border-color: var(--input-border-focus);
+      border-color: var(--color-border-focus);
     }
 
     &:has(.search-input:focus-visible) {
@@ -278,7 +278,7 @@ const columns: Column<PostAdminMeta>[] = [
   max-height: calc(100vh - 240px);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-lg);
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
 
   :deep(.table-header) {
@@ -405,16 +405,16 @@ const columns: Column<PostAdminMeta>[] = [
   padding: 2px 8px;
   display: inline-block;
   border-radius: var(--radius-lg);
-  background: var(--gray-500);
+  background: var(--color-text-tertiary);
   color: var(--color-text-primary);
   font-size: 14px;
 
   &-published {
-    background: var(--green-500);
+    background: var(--color-status-success);
   }
 
   &-draft {
-    background: var(--yellow-500);
+    background: var(--color-status-warning);
   }
 }
 
@@ -439,7 +439,7 @@ const columns: Column<PostAdminMeta>[] = [
     padding: 0 8px;
     border: 1px solid var(--color-border-default);
     border-radius: 6px;
-    background: var(--card-bg);
+    background: var(--color-surface-default);
     color: var(--color-text-primary);
     font-size: 1.3rem;
     cursor: pointer;
@@ -452,9 +452,9 @@ const columns: Column<PostAdminMeta>[] = [
     }
 
     &.active {
-      background: var(--button-primary-bg);
-      color: var(--button-primary-text);
-      border-color: var(--button-primary-bg);
+      background: var(--color-action-primary);
+      color: var(--color-action-on-primary);
+      border-color: var(--color-action-primary);
     }
 
     &:disabled {

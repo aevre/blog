@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
 .tooltip-content {
   padding: 0.5rem 1rem;
   border-radius: var(--radius-sm);
-  background-color: var(--tooltip-surface);
+  background-color: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   border: 1px solid var(--color-border-subtle);
   color: var(--color-text-primary);
@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
 
   --arrow-size: 8px;
   --arrow-border: calc(var(--arrow-size) + 1px);
-  --arrow-color: var(--tooltip-surface);
+  --arrow-color: var(--color-surface-elevated);
   --arrow-border-color: var(--color-border-subtle);
   --arrow-inset-fix: 1px;
 }

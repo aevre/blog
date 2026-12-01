@@ -295,9 +295,9 @@ const initialize = async () => {
 
 .form-card {
   padding: 2.4rem;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition: var(--transition-base);
@@ -420,9 +420,9 @@ const initialize = async () => {
 .submit {
   min-width: 12rem;
   padding: 1rem 1.8rem;
-  color: var(--button-primary-text);
-  background: var(--button-primary-bg);
-  border: 1px solid var(--button-primary-bg);
+  color: var(--color-action-on-primary);
+  background: var(--color-action-primary);
+  border: 1px solid var(--color-action-primary);
   border-radius: 0.8rem;
   font: inherit;
   font-size: 1.4rem;

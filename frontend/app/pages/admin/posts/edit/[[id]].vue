@@ -117,7 +117,7 @@ const lineCount = computed(() => {
   width: 100%;
   height: 50px;
   margin-top: 10px;
-  background-color: var(--card-bg);
+  background-color: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
   border: 1px solid var(--color-border-default);
   border-radius: 8px;
@@ -152,20 +152,20 @@ const lineCount = computed(() => {
 
     .trash {
       border: 1px solid var(--color-border-default);
-      background-color: var(--card-bg);
+      background-color: var(--color-surface-default);
 
       &:hover {
-        background-color: var(--card-bg-hover);
+        background-color: var(--color-surface-elevated);
       }
 
       &:active {
-        background-color: var(--card-bg-active);
+        background-color: var(--color-surface-elevated);
       }
     }
 
     .publish {
-      background-color: var(--button-primary-bg);
-      color: var(--button-primary-text);
+      background-color: var(--color-action-primary);
+      color: var(--color-action-on-primary);
       box-shadow: var(--shadow-sm);
 
       &:hover {

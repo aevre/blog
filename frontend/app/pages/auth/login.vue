@@ -50,7 +50,7 @@ const formData = ref({
   min-width: 350px;
   max-width: 90vw;
   padding: 20px;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
   box-shadow: var(--shadow-sm);
   border-radius: 10px;
@@ -88,9 +88,9 @@ const formData = ref({
   height: 40px;
   margin-top: 20px;
   border-radius: 10px;
-  color: var(--button-primary-text);
+  color: var(--color-action-on-primary);
   font-size: var(--font-size-base);
-  background-color: var(--button-primary-bg);
+  background-color: var(--color-action-primary);
 
   &:hover {
     background-color: var(--color-action-primary-hover);
