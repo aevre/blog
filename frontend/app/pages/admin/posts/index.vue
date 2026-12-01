@@ -170,7 +170,7 @@ const columns: Column<PostAdminMeta>[] = [
 <style lang="less" scoped>
 .posts-page {
   padding: 0 24px;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 
 .sticky-area {
@@ -203,8 +203,8 @@ const columns: Column<PostAdminMeta>[] = [
 
   .post-count {
     font-size: 1.3rem;
-    color: var(--text-secondary);
-    background: var(--bg-card-base);
+    color: var(--color-text-secondary);
+    background: var(--card-bg);
     padding: 2px 10px;
     border-radius: 6px;
   }
@@ -255,7 +255,7 @@ const columns: Column<PostAdminMeta>[] = [
 
   .search-icon {
     flex-shrink: 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
 
   .search-input {
@@ -263,12 +263,12 @@ const columns: Column<PostAdminMeta>[] = [
     border: none;
     outline: none;
     background: transparent;
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-size: 1.4rem;
     font-family: inherit;
 
     &::placeholder {
-      color: var(--text-tertiary);
+      color: var(--color-text-tertiary);
     }
   }
 }
@@ -276,9 +276,9 @@ const columns: Column<PostAdminMeta>[] = [
 .table-wrapper {
   overflow: auto;
   max-height: calc(100vh - 240px);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-card);
-  background: var(--bg-card-base);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
 
   :deep(.table-header) {
@@ -297,8 +297,8 @@ const columns: Column<PostAdminMeta>[] = [
     text-align: left;
     padding: 12px 16px;
     font-weight: 600;
-    color: var(--text-secondary);
-    border-bottom: 1px solid var(--border-default);
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border-default);
     font-size: 1.2rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -307,7 +307,7 @@ const columns: Column<PostAdminMeta>[] = [
 
   td {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--color-border-default);
     vertical-align: middle;
   }
 
@@ -316,7 +316,7 @@ const columns: Column<PostAdminMeta>[] = [
   }
 
   tr:hover {
-    background: var(--bg-interactive-hover);
+    background: var(--color-interactive-hover);
   }
 }
 
@@ -358,12 +358,12 @@ const columns: Column<PostAdminMeta>[] = [
 .col-views {
   width: 60px;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
 }
 
 .col-date {
   width: 100px;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
   font-size: 1.3rem;
   white-space: nowrap;
 }
@@ -382,14 +382,14 @@ const columns: Column<PostAdminMeta>[] = [
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
   background: transparent;
   transition:
     background 0.15s,
     color 0.15s;
 
   &:hover {
-    background: var(--bg-interactive-hover);
+    background: var(--color-interactive-hover);
   }
 
   &.edit-btn:hover {
@@ -404,9 +404,9 @@ const columns: Column<PostAdminMeta>[] = [
 :deep(.status-tag) {
   padding: 2px 8px;
   display: inline-block;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-lg);
   background: var(--gray-500);
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   font-size: 14px;
 
   &-published {
@@ -437,10 +437,10 @@ const columns: Column<PostAdminMeta>[] = [
     min-width: 32px;
     height: 32px;
     padding: 0 8px;
-    border: 1px solid var(--border-default);
+    border: 1px solid var(--color-border-default);
     border-radius: 6px;
-    background: var(--bg-card-base);
-    color: var(--text-primary);
+    background: var(--card-bg);
+    color: var(--color-text-primary);
     font-size: 1.3rem;
     cursor: pointer;
     transition:
@@ -464,7 +464,7 @@ const columns: Column<PostAdminMeta>[] = [
   }
 
   .page-ellipsis {
-    color: var(--text-tertiary);
+    color: var(--color-text-tertiary);
     padding: 0 4px;
   }
 }

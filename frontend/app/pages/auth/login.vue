@@ -50,11 +50,11 @@ const formData = ref({
   min-width: 350px;
   max-width: 90vw;
   padding: 20px;
-  background: var(--bg-card-base);
+  background: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
-  box-shadow: var(--shadow-card-base);
+  box-shadow: var(--shadow-sm);
   border-radius: 10px;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   text-align: center;
 }
 
@@ -77,11 +77,11 @@ const formData = ref({
 .input {
   width: 100%;
   height: 40px;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   margin-left: 1rem;
   font-weight: 700;
   border-radius: 8px;
-  background: var(--bg-surface-muted);
+  background: var(--color-surface-muted);
 }
 
 .login-button {

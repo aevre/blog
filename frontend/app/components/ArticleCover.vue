@@ -99,7 +99,7 @@ onMounted(() => {
     bottom: -12px;
     left: 0;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--brand-primary), var(--brand-hover));
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
     animation: title-underline 1s ease-out 0.5s both;
   }
 }

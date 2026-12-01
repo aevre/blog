@@ -26,7 +26,7 @@ const { height = 30, icon } = defineProps<{
   border: 1px solid var(--color-border-subtle);
   width: 100%;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-nav);
+  box-shadow: var(--shadow-md);
   cursor: pointer;
   transition:
     background-color var(--duration-normal) var(--ease-standard),

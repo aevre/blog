@@ -25,7 +25,7 @@ const { isVisible = true } = defineProps<{ isVisible?: boolean }>();
     width: 100%;
     height: 0;
     text-indent: -9999px;
-    background: var(--brand-primary);
+    background: var(--color-accent);
     animation: change-bar 2.25s infinite;
 
     &::before {
@@ -54,27 +54,27 @@ const { isVisible = true } = defineProps<{ isVisible?: boolean }>();
 
 @keyframes change-bar {
   0% {
-    background-color: var(--brand-primary);
+    background-color: var(--color-accent);
   }
 
   33.3% {
-    background-color: var(--brand-primary);
+    background-color: var(--color-accent);
   }
 
   33.33% {
-    background-color: var(--state-info);
+    background-color: var(--color-status-info);
   }
 
   66.6% {
-    background-color: var(--state-info);
+    background-color: var(--color-status-info);
   }
 
   66.66% {
-    background-color: var(--state-success);
+    background-color: var(--color-status-success);
   }
 
   99.9% {
-    background-color: var(--state-success);
+    background-color: var(--color-status-success);
   }
 }
 

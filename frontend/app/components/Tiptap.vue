@@ -84,7 +84,7 @@ watch(content, (value) => {
       left: 0;
       width: 80px;
       height: 4px;
-      background: linear-gradient(90deg, var(--brand-primary), transparent);
+      background: linear-gradient(90deg, var(--color-accent), transparent);
       border-radius: 2px;
     }
   }
@@ -100,7 +100,7 @@ watch(content, (value) => {
       left: 0;
       width: 60px;
       height: 3px;
-      background: linear-gradient(90deg, var(--brand-primary), transparent);
+      background: linear-gradient(90deg, var(--color-accent), transparent);
       border-radius: 2px;
     }
   }
@@ -137,8 +137,8 @@ watch(content, (value) => {
     font-family: var(--font-mono);
     font-size: 0.86em;
     font-weight: 500;
-    color: var(--inline-code-color);
-    background-color: var(--inline-code-bg);
+    color: var(--color-code-text);
+    background-color: var(--color-code-inline-bg);
     border-radius: 4px;
     line-height: 1.45;
     white-space: break-spaces;
@@ -166,11 +166,11 @@ watch(content, (value) => {
   thead th {
     padding: 0.75em 1em;
     text-align: left;
-    border-bottom: 2px solid var(--table-head-border);
+    border-bottom: 2px solid var(--color-border-default);
   }
 
   tbody tr {
-    border-bottom: 1px solid var(--border-table);
+    border-bottom: 1px solid var(--color-border-subtle);
     font-size: var(--font-size-sm);
     transition: background-color var(--duration-normal) var(--ease-standard);
   }
@@ -180,17 +180,17 @@ watch(content, (value) => {
   }
 
   tbody tr:nth-child(odd) {
-    background-color: var(--table-row-even-bg);
+    background-color: var(--color-table-row-even);
   }
 
   tbody tr:hover {
-    background-color: var(--table-row-hover-bg);
+    background-color: var(--color-table-row-hover);
   }
 
   blockquote {
     border-radius: 8px;
     padding: 16px 20px;
-    background: var(--bg-card-base);
+    background: var(--card-bg);
     position: relative;
     border-left: none;
     margin: 1.5rem 0;
@@ -204,7 +204,7 @@ watch(content, (value) => {
       left: 0;
       top: 0;
       height: 100%;
-      background: linear-gradient(180deg, var(--brand-primary), var(--brand-hover));
+      background: linear-gradient(180deg, var(--color-accent), var(--color-accent-hover));
       border-radius: 2px;
     }
   }
@@ -213,7 +213,7 @@ watch(content, (value) => {
   ol {
     margin: 1.2em 0;
     padding-left: 1.5em;
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-size: 1.5rem;
     line-height: 1.75;
   }
@@ -226,12 +226,12 @@ watch(content, (value) => {
   }
 
   ul li::marker {
-    color: var(--brand-primary);
+    color: var(--color-accent);
   }
 
   ol li::marker {
     font-weight: bold;
-    color: var(--brand-primary);
+    color: var(--color-accent);
   }
 
   ul ul,
@@ -257,7 +257,7 @@ watch(content, (value) => {
 
   u {
     text-decoration-line: underline;
-    text-decoration-color: var(--brand-primary);
+    text-decoration-color: var(--color-accent);
     text-underline-offset: 0.5rem;
     text-decoration-thickness: 2px;
   }
@@ -275,7 +275,7 @@ watch(content, (value) => {
       left: 0;
       width: 0;
       height: 2px;
-      background: var(--color-text-link);
+      background: var(--color-accent);
       transition: width var(--duration-normal) var(--ease-standard);
     }
 
@@ -287,7 +287,7 @@ watch(content, (value) => {
   hr {
     border: none;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border-default), transparent);
+    background: linear-gradient(90deg, transparent, var(--color-border-default), transparent);
     margin: 2rem 0;
   }
 }

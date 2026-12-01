@@ -31,7 +31,7 @@ const { $ts } = useI18n();
 
 <style lang="less" scoped>
 .links {
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 
 .overview {
@@ -46,12 +46,12 @@ const { $ts } = useI18n();
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  background: var(--bg-card-base);
+  background: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
   height: 140px;
   padding: 20px;
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card-base);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   transition:
     box-shadow 0.2s ease-in-out,
     scale 0.2s ease-in-out;
@@ -63,7 +63,7 @@ const { $ts } = useI18n();
 
   &:hover {
     scale: 1.03;
-    box-shadow: var(--shadow-card-hover);
+    box-shadow: var(--shadow-md);
   }
 }
 </style>

@@ -76,19 +76,19 @@ const contactItems = computed<ContactItem[]>(() =>
   width: 35px;
   height: 35px;
   flex-shrink: 0;
-  background: var(--bg-nav-base);
+  background: var(--color-nav-surface);
   backdrop-filter: blur(var(--blur-elevated));
-  border-radius: var(--radius-nav);
-  border: 1px solid var(--border-color-nav);
-  box-shadow: var(--shadow-nav);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
 
   &:hover {
-    background: var(--bg-nav-hover);
+    background: var(--color-surface-elevated);
   }
 
   &:active {
-    background: var(--bg-nav-active);
+    background: var(--color-surface-elevated);
   }
 
   a {
@@ -102,6 +102,6 @@ const contactItems = computed<ContactItem[]>(() =>
 }
 
 .icon {
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 </style>

@@ -8,12 +8,12 @@
 .footer {
   position: relative;
   padding: 3.2rem 1.6rem;
-  background: var(--bg-content);
+  background: var(--color-surface-content);
   backdrop-filter: blur(var(--blur-surface));
-  border-top: 1px solid var(--border-glass);
+  border-top: 1px solid var(--color-border-subtle);
   box-shadow: var(--shadow-sm);
   text-align: center;
   line-height: 1.8;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 </style>

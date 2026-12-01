@@ -77,12 +77,12 @@ useAddClassOnIntersect(linkCards, "is-visible");
 
 .submit-link-tips {
   position: relative;
-  background: var(--bg-card-base);
+  background: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
   border-radius: 10px;
-  box-shadow: var(--shadow-card-base);
+  box-shadow: var(--shadow-sm);
   padding: 20px;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 
   li {
     list-style: none;
@@ -145,7 +145,7 @@ useAddClassOnIntersect(linkCards, "is-visible");
     width: 60px;
     object-fit: cover;
     border-radius: 50%;
-    border: 2px solid var(--border-default);
+    border: 2px solid var(--color-border-default);
   }
 }
 
@@ -166,7 +166,7 @@ useAddClassOnIntersect(linkCards, "is-visible");
   -webkit-box-orient: vertical;
   line-clamp: 3;
   -webkit-line-clamp: 3;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
   font-size: 0.925em;
 }
 </style>

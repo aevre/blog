@@ -580,7 +580,7 @@ onBeforeUnmount(() => {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
   font-size: 22px;
   line-height: 1;
 }
@@ -612,7 +612,7 @@ onBeforeUnmount(() => {
 .floating-toolbar-close:hover,
 .floating-toolbar-button:hover,
 .floating-toolbar-overflow-item:hover {
-  background: var(--bg-interactive-hover);
+  background: var(--color-interactive-hover);
 }
 
 .floating-toolbar-bar {
@@ -646,8 +646,8 @@ onBeforeUnmount(() => {
 }
 
 .floating-toolbar-button.is-active {
-  color: var(--text-primary);
-  background: var(--bg-interactive-active);
+  color: var(--color-text-primary);
+  background: var(--color-interactive-active);
 }
 
 .floating-toolbar-icon {

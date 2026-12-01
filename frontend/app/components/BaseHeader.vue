@@ -43,7 +43,7 @@ const { isSticky = false } = defineProps<Props>();
     border-color 0.3s ease,
     box-shadow 0.3s ease;
   animation: scale-in 0.5s ease;
-  box-shadow: var(--shadow-nav);
+  box-shadow: var(--shadow-md);
 
   &.is-sticky {
     border-radius: 0 0 15px 15px;

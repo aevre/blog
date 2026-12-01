@@ -25,7 +25,7 @@ const { spacer = true } = defineProps<{ spacer?: boolean }>();
   pointer-events: none;
   z-index: -1;
   border-radius: inherit;
-  background: var(--bg-content);
+  background: var(--color-surface-content);
   backdrop-filter: blur(var(--blur-surface));
 }
 </style>

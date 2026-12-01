@@ -44,14 +44,14 @@ const handleTocClick = (id: string) => {
   max-height: min(500px, 55vh);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-glass) transparent;
+  scrollbar-color: var(--color-border-subtle) transparent;
 
   &::-webkit-scrollbar {
     width: 4px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: var(--border-glass);
+    background: var(--color-border-subtle);
     border-radius: 4px;
   }
 }
@@ -84,14 +84,14 @@ const handleTocClick = (id: string) => {
   }
 
   &:hover {
-    background: var(--bg-interactive-hover);
+    background: var(--color-interactive-hover);
   }
 
   &.active {
-    background: var(--brand-bg-muted);
+    background: var(--color-interactive-hover);
 
     &::before {
-      background: var(--brand-primary);
+      background: var(--color-accent);
     }
   }
 }
@@ -100,7 +100,7 @@ const handleTocClick = (id: string) => {
   display: block;
   overflow: hidden;
   padding: 7px 9px 7px 0;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
   font-size: 13px;
   font-weight: 400;
   line-height: 1.45;
@@ -110,7 +110,7 @@ const handleTocClick = (id: string) => {
   transition: color 120ms ease;
 
   &:hover {
-    color: var(--text-primary);
+    color: var(--color-text-primary);
   }
 
   .toc-item-root & {

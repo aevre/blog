@@ -99,7 +99,7 @@ const togglePasswordVisibility = () => {
     display: flex;
     align-items: center;
     padding: 8px 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 14px;
   }
 

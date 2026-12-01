@@ -217,7 +217,7 @@ const beforeLeave = (el: Element) => {
   .close-btn {
     cursor: pointer;
     border: none;
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     background-color: transparent;
     padding: 2px;
     border-radius: 50%;
@@ -230,7 +230,7 @@ const beforeLeave = (el: Element) => {
   }
 
   &--default {
-    border-color: var(--border-default);
+    border-color: var(--color-border-default);
   }
 
   &--success {

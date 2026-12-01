@@ -181,12 +181,12 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
         background-color 0.3s ease-in-out;
 
       &:active {
-        color: var(--color-text-link);
+        color: var(--color-text-primary);
       }
 
       &:hover {
-        border-bottom: 1px solid var(--color-border-focus);
-        color: var(--color-text-link);
+        border-bottom: 1px solid var(--color-nav-accent);
+        color: var(--color-text-primary);
         background: var(--color-interactive-hover);
       }
 
@@ -195,7 +195,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
       }
 
       &:hover:deep(.svg-icon) {
-        color: var(--color-text-link);
+        color: var(--color-text-primary);
       }
 
       .icon {
