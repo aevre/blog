@@ -67,7 +67,7 @@ useAddClassOnIntersect(postCardRef, "show");
   overflow: hidden;
   background: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
-  box-shadow: var(--shadow-card-base);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--card-border);
   transition:
     color 0.5s ease,
@@ -98,7 +98,7 @@ useAddClassOnIntersect(postCardRef, "show");
     padding: 4px 10px;
     background: var(--color-surface-elevated);
     backdrop-filter: blur(var(--blur-surface));
-    border: 1px solid var(--border-glass);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 6px;
   }
 

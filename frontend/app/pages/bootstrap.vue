@@ -239,10 +239,10 @@ const initialize = async () => {
   min-height: 100vh;
   box-sizing: border-box;
   padding: 8rem 2.4rem;
-  color: var(--text-primary);
-  font-family: var(--font-family-base);
-  font-weight: var(--font-weight-base);
-  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: var(--font-smoothing-webkit);
   -moz-osx-font-smoothing: var(--font-smoothing-moz);
   display: flex;
@@ -263,8 +263,8 @@ const initialize = async () => {
   height: 3.2rem;
   display: grid;
   place-items: center;
-  color: var(--text-on-brand);
-  background: var(--brand-primary);
+  color: var(--color-action-on-primary);
+  background: var(--color-accent);
   border-radius: 0.8rem;
   font-size: 1.5rem;
   font-weight: 600;
@@ -273,7 +273,7 @@ const initialize = async () => {
 .title {
   h1 {
     margin: 0 0 0.8rem;
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-size: 3.2rem;
     line-height: 1.2;
     font-weight: 600;
@@ -282,7 +282,7 @@ const initialize = async () => {
 
   p {
     margin: 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 1.5rem;
   }
 }
@@ -295,15 +295,15 @@ const initialize = async () => {
 
 .form-card {
   padding: 2.4rem;
-  background: var(--bg-card-base);
+  background: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
-  border: 1px solid var(--border-color-card);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card-base);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   transition: var(--transition-base);
 
   &:focus-within {
-    border-color: var(--border-hover);
+    border-color: var(--color-border-hover);
   }
 }
 
@@ -312,7 +312,7 @@ const initialize = async () => {
 
   h2 {
     margin: 0 0 0.4rem;
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-size: 1.8rem;
     line-height: 1.4;
     font-weight: 600;
@@ -320,7 +320,7 @@ const initialize = async () => {
 
   p {
     margin: 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 1.4rem;
   }
 }
@@ -338,7 +338,7 @@ const initialize = async () => {
   gap: 0.7rem;
 
   label {
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-size: 1.4rem;
     font-weight: 500;
   }
@@ -348,9 +348,9 @@ const initialize = async () => {
     width: 100%;
     box-sizing: border-box;
     padding: 1rem 1.2rem;
-    color: var(--text-primary);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-default);
+    color: var(--color-text-primary);
+    background: var(--color-surface-default);
+    border: 1px solid var(--color-border-default);
     border-radius: 0.8rem;
     outline: none;
     font: inherit;
@@ -361,22 +361,22 @@ const initialize = async () => {
       background 0.2s ease;
 
     &::placeholder {
-      color: var(--text-tertiary);
+      color: var(--color-text-tertiary);
     }
 
     &:hover {
-      border-color: var(--border-hover);
+      border-color: var(--color-border-hover);
     }
 
     &:focus {
-      border-color: var(--border-active);
+      border-color: var(--color-border-accent);
       box-shadow: var(--focus-ring);
     }
 
     &:disabled {
-      color: var(--text-disabled);
-      background: var(--bg-disabled);
-      border-color: var(--border-disabled);
+      color: var(--color-text-disabled);
+      background: var(--color-surface-disabled);
+      border-color: var(--color-border-disabled);
       cursor: not-allowed;
     }
   }
@@ -393,7 +393,7 @@ const initialize = async () => {
 
 .field-hint,
 .field-optional {
-  color: var(--text-tertiary);
+  color: var(--color-text-tertiary);
   font-size: 1.2rem;
   font-weight: 400;
 }
@@ -405,9 +405,9 @@ const initialize = async () => {
 .form-error {
   margin: 0;
   padding: 1rem 1.2rem;
-  color: var(--state-error);
-  background: var(--state-error-bg);
-  border: 1px solid color-mix(in srgb, var(--state-error) 20%, transparent);
+  color: var(--color-status-danger);
+  background: var(--color-status-danger-bg);
+  border: 1px solid color-mix(in srgb, var(--color-status-danger) 20%, transparent);
   border-radius: 0.8rem;
   font-size: 1.4rem;
 }
@@ -459,7 +459,7 @@ const initialize = async () => {
 
 .footer {
   margin-top: 2.4rem;
-  color: var(--text-tertiary);
+  color: var(--color-text-tertiary);
   font-size: 1.2rem;
   text-align: center;
 }

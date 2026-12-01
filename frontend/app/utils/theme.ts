@@ -80,11 +80,12 @@ export function generateThemeColors(baseColor: string, mode: ThemeMode): ThemeCo
   const actionHover = hover.toHexString();
   const actionActive = active.toHexString();
   const linkBackground = mode === "light" ? "#e8e7eb" : "#2a2a2f";
-  const linkColor = tinycolor(scale.brand500);
-  for (let i = 0; i < 50 && tinycolor.readability(linkColor, linkBackground) < 4.5; i++) {
-    if (mode === "light") linkColor.darken(2);
-    else linkColor.lighten(2);
-  }
+  const link =
+    tinycolor.readability(scale.brand500, linkBackground) >= 4.5
+      ? scale.brand500
+      : mode === "light"
+        ? "#222226"
+        : "#f0f0f0";
 
   return {
     ...scale,
@@ -102,7 +103,7 @@ export function generateThemeColors(baseColor: string, mode: ThemeMode): ThemeCo
     onAction: textOn(actionPrimary),
     onActionHover: textOn(actionHover),
     onActionActive: textOn(actionActive),
-    link: linkColor.toHexString(),
+    link,
   };
 }
 
@@ -122,10 +123,8 @@ export function applyThemeColorsToCSSVars(colors: ThemeColors) {
   root.style.setProperty("--brand-900", colors.brand900);
 
   // Semantic brand tokens
-  root.style.setProperty("--brand-primary", colors.primary);
-  root.style.setProperty("--brand-hover", colors.hover);
-  root.style.setProperty("--brand-active", colors.active);
-  root.style.setProperty("--brand-disabled", colors.disabled);
+  root.style.setProperty("--color-action-disabled", colors.disabled);
+  root.style.setProperty("--color-accent-hover", colors.hover);
   root.style.setProperty("--color-action-primary", colors.actionPrimary);
   root.style.setProperty("--color-action-primary-hover", colors.actionHover);
   root.style.setProperty("--color-action-primary-active", colors.actionActive);
@@ -134,24 +133,8 @@ export function applyThemeColorsToCSSVars(colors: ThemeColors) {
   root.style.setProperty("--color-action-on-primary-active", colors.onActionActive);
   root.style.setProperty("--color-text-link", colors.link);
 
-  // Unified state tokens (foreground)
-  root.style.setProperty("--state-hover-brand", colors.hover);
-  root.style.setProperty("--state-active-brand", colors.active);
-
-  // Brand backgrounds - now reference unified state tokens in base.less
-  // No override needed
-
-  // Text on brand
-  root.style.setProperty("--text-on-brand", colors.onPrimary);
-  root.style.setProperty("--text-on-brand-hover", colors.onPrimaryHover);
-  root.style.setProperty("--text-on-brand-active", colors.onPrimaryActive);
-
-  // Derived tokens - all reference unified state tokens
-  root.style.setProperty("--border-active", colors.primary);
-  root.style.setProperty("--selection-bg", colors.primary);
-  root.style.setProperty("--scrollbar-thumb-bg", colors.primary);
-  root.style.setProperty("--scrollbar-thumb-hover", colors.hover);
-  root.style.setProperty("--scrollbar-thumb-active", colors.active);
+  root.style.setProperty("--color-scrollbar-thumb-hover", colors.hover);
+  root.style.setProperty("--color-scrollbar-thumb-active", colors.active);
 }
 
 export function applyBaseThemeMode(mode: ThemeMode) {

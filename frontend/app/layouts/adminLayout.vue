@@ -59,7 +59,7 @@ const handleToggle = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--text-on-brand);
+  color: var(--color-action-on-primary);
 
   .logo-image {
     width: 100%;

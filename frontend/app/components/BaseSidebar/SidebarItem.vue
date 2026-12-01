@@ -199,14 +199,14 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   .label {
     padding-right: 5px;
     font-size: 1.2rem;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
 
   .divider-line {
     width: 100%;
     height: 1px;
     border-radius: 5px;
-    background: var(--border-default);
+    background: var(--color-border-default);
   }
 }
 

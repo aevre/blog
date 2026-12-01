@@ -110,7 +110,7 @@ const handleToggle = (key: string) => {
     padding: 0 5px;
     line-height: 35px;
     border-radius: 8px;
-    color: var(--text-on-brand);
+    color: var(--color-action-on-primary);
     user-select: none;
     cursor: pointer;
     position: relative;
@@ -118,11 +118,11 @@ const handleToggle = (key: string) => {
     margin: 5px 0;
 
     &.is-active {
-      background: var(--brand-primary);
+      background: var(--color-accent);
     }
 
     &:not(.is-active):hover {
-      background: var(--brand-bg-active);
+      background: var(--color-interactive-active);
     }
 
     .icon {

@@ -80,9 +80,9 @@ const lineCount = computed(() => {
   height: calc(100% - 60px);
   min-height: 0;
   min-width: 0;
-  background-color: var(--bg-elevated);
+  background-color: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-surface));
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-lg);
   overflow-y: auto;
   padding: 20px;
 }
@@ -117,9 +117,9 @@ const lineCount = computed(() => {
   width: 100%;
   height: 50px;
   margin-top: 10px;
-  background-color: var(--bg-card-base);
+  background-color: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--color-border-default);
   border-radius: 8px;
   box-shadow: var(--shadow-md);
   display: flex;
@@ -145,21 +145,21 @@ const lineCount = computed(() => {
       padding: 8px;
       line-height: 1;
       border-radius: 8px;
-      color: var(--text-primary);
+      color: var(--color-text-primary);
       background-color: transparent;
       box-shadow: var(--shadow-sm);
     }
 
     .trash {
-      border: 1px solid var(--border-default);
-      background-color: var(--bg-card-base);
+      border: 1px solid var(--color-border-default);
+      background-color: var(--card-bg);
 
       &:hover {
-        background-color: var(--bg-card-hover);
+        background-color: var(--card-bg-hover);
       }
 
       &:active {
-        background-color: var(--bg-card-active);
+        background-color: var(--card-bg-active);
       }
     }
 

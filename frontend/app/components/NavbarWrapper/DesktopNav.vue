@@ -72,17 +72,17 @@ const items = computed<MenuItem[]>(() => {
         height: 6px;
         border-radius: 10px;
         width: 0;
-        background-color: var(--color-text-link);
+        background-color: var(--color-nav-accent);
         bottom: 10px;
         transition: width 0.3s ease-in-out;
       }
 
       &:active {
-        color: var(--color-text-link);
+        color: var(--color-text-primary);
       }
 
       &:hover {
-        color: var(--color-text-link);
+        color: var(--color-text-primary);
       }
 
       &:hover::after {
@@ -94,11 +94,11 @@ const items = computed<MenuItem[]>(() => {
       }
 
       &:hover:deep(.svg-icon) {
-        color: var(--color-text-link);
+        color: var(--color-text-primary);
       }
 
       &:active::after {
-        background-color: var(--color-text-link);
+        background-color: var(--color-nav-accent);
       }
 
       .icon {

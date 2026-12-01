@@ -28,16 +28,16 @@
   --warm-900: #2a2622;
 
   // Brand Scale
-  --brand-50: #f2f3ff;
-  --brand-100: #e6e8ff;
-  --brand-200: #d4d8ff;
-  --brand-300: #c2c8ff;
-  --brand-400: #adb5ff;
+  --brand-50: #eeeffc;
+  --brand-100: #dcdff9;
+  --brand-200: #bfc4f8;
+  --brand-300: #97a0f7;
+  --brand-400: #7783f8;
   --brand-500: #99a2ff;
-  --brand-600: #8089e0;
-  --brand-700: #6369b8;
-  --brand-800: #464990;
-  --brand-900: #292a68;
+  --brand-600: #6673ff;
+  --brand-700: #3d4eff;
+  --brand-800: #0a20ff;
+  --brand-900: #0013d6;
 
   // Green
   --green-100: #e4f3ec;
@@ -67,20 +67,9 @@
   // Single source of truth for ALL hover/active states
   --state-hover: rgb(105 105 110 / 10%);
   --state-active: rgb(105 105 110 / 18%);
-  --state-hover-brand: var(--brand-400);
-  --state-active-brand: var(--brand-600);
 
-  // Text
+  // Experimental drawer and playground still use this legacy name.
   --text-primary: var(--gray-900);
-  --text-secondary: var(--gray-600);
-  --text-tertiary: var(--gray-400);
-  --text-disabled: var(--gray-300);
-  --text-inverse: var(--gray-0);
-  --text-on-brand: #fff;
-  --text-on-brand-hover: #fff;
-  --text-on-brand-active: #fff;
-  --text-link: var(--brand-500);
-  --text-visited: var(--brand-600);
 
   // Backgrounds
   color-scheme: light;
@@ -98,108 +87,24 @@
   --blur-surface: 12px;
   --blur-elevated: 20px;
 
-  // Interactive - all reference unified state tokens
-  --bg-interactive-hover: var(--state-hover);
-  --bg-interactive-active: var(--state-active);
-
   // Brand
-  --brand-primary: var(--brand-500);
-  --brand-hover: var(--state-hover-brand);
-  --brand-active: var(--state-active-brand);
-  --brand-disabled: var(--brand-200);
-  --brand-bg: var(--brand-50);
   --brand-bg-active: var(--state-active);
-  --brand-bg-muted: var(--state-hover);
 
   // Borders
   --border-default: #e0e0e0;
   --border-hover: #ccc;
-  --border-active: var(--brand-500);
   --border-subtle: #f0f0f0;
   --border-disabled: #f2f2f2;
 
   // Focus
   --focus-ring: 0 0 0 2px var(--brand-bg-active);
 
-  // Selection
-  --selection-bg: var(--brand-500);
-  --selection-color: var(--text-on-brand);
-
-  // States
-  --state-success: var(--green-500);
-  --state-success-bg: var(--green-100);
-  --state-warning: var(--yellow-500);
-  --state-warning-bg: var(--yellow-100);
-  --state-error: var(--red-500);
-  --state-error-bg: var(--red-100);
-  --state-info: var(--blue-500);
-  --state-info-bg: var(--blue-100);
-
-  // Card
-  --bg-card-base: var(--bg-surface);
-  --bg-card-hover: var(--bg-elevated);
-  --bg-card-active: var(--bg-elevated);
-  --bg-card-title: var(--bg-elevated);
-  --border-color-card: var(--border-glass);
-  --border-color-card-hover: var(--border-hover);
-  --radius-card: 12px;
-  --shadow-card-base: var(--shadow-sm);
-  --shadow-card-hover: var(--shadow-md);
-
-  // Tooltip
-  --tooltip-bg: var(--bg-elevated);
-  --tooltip-border-color: var(--border-glass);
-  --tooltip-arrow-color: var(--tooltip-bg);
-  --tooltip-arrow-border-color: var(--tooltip-border-color);
-
-  // Table
-  --border-table: var(--border-glass);
-  --table-row-even-bg: var(--bg-surface-muted);
-  --table-row-hover-bg: var(--state-hover);
-  --table-head-bg: var(--bg-elevated);
-  --table-head-border: var(--border-default);
-  --font-size-table-header: 1.5rem;
-  --font-size-table-row: 1.5rem;
-
-  // Code
-  --bg-code: var(--gray-100);
-  --inline-code-color: var(--text-primary);
-  --inline-code-bg: var(--gray-50);
-
-  // Nav / Sidebar
-  --bg-nav-base: rgb(250 250 252 / 84%);
-  --bg-nav-hover: var(--bg-elevated);
-  --bg-nav-active: var(--bg-elevated);
-  --bg-sidebar: var(--bg-nav-base);
-  --bg-sidebar-item-hover: var(--state-hover);
-  --border-color-nav: var(--border-glass);
-  --radius-nav: 12px;
-  --shadow-nav: var(--shadow-md);
-  --transition-nav: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-
-  // Toggle
-  --bg-button-toggle-track: #e6e6e6;
-  --bg-button-toggle-thumb: var(--gray-0);
-  --border-color-button-toggle: #e0e0e0;
-
-  // Select
-  --bg-select: var(--bg-surface-muted);
-  --border-color-select: var(--border-default);
-
   // Scrollbar
   --scrollbar-width: 5px;
-  --scrollbar-thumb-bg: var(--brand-500);
-  --scrollbar-thumb-hover: var(--state-hover-brand);
-  --scrollbar-thumb-active: var(--state-active-brand);
   --scrollbar-track-bg: transparent;
 
   // Misc
-  --color-header: var(--text-primary);
   --article-title-color: #f3f2f0;
-  --font-family-base: "Open Sans", "Noto Sans SC", "Microsoft YaHei", "微软雅黑", monospace;
-  --font-family-caveat: "Caveat";
-  --font-weight-base: 400;
-  --line-height-base: 1.6;
   --font-synthesis: none;
   --text-rendering: optimizelegibility;
   --font-smoothing-webkit: antialiased;
@@ -211,31 +116,13 @@
   --shadow-md: 0 4px 16px #00000014;
   --shadow-lg: 0 8px 32px #0000001a;
   --shadow-xl: 0 16px 48px #0000001f;
-
-  // Filters
-  --filter-brightness-dim: brightness(0.9);
-  --filter-brightness-strong: brightness(1.12);
-  --filter-shadow-md: drop-shadow(0 4px 16px #00000029);
 }
 
 [data-theme="dark"] {
   // ====== UNIFIED STATE TOKENS (dark) ======
   --state-hover: rgb(255 255 255 / 9%);
   --state-active: rgb(255 255 255 / 15%);
-  --state-hover-brand: var(--brand-300);
-  --state-active-brand: var(--brand-400);
-
-  // Text
   --text-primary: #f0f0f0;
-  --text-secondary: #b0b0b0;
-  --text-tertiary: #808080;
-  --text-disabled: #555;
-  --text-inverse: #1a1a1a;
-  --text-on-brand: #fff;
-  --text-on-brand-hover: #fff;
-  --text-on-brand-active: #fff;
-  --text-link: var(--brand-300);
-  --text-visited: var(--brand-400);
 
   // Backgrounds
   color-scheme: dark;
@@ -251,16 +138,8 @@
   --bg-wallpaper-tint: rgb(15 15 19 / 42%);
   --border-glass: rgb(255 255 255 / 14%);
 
-  // Interactive - all reference unified state tokens
-  --bg-interactive-hover: var(--state-hover);
-  --bg-interactive-active: var(--state-active);
-
   // Brand
-  --brand-hover: var(--state-hover-brand);
-  --brand-active: var(--state-active-brand);
-  --brand-disabled: #404040;
   --brand-bg-active: var(--state-active);
-  --brand-bg-muted: var(--state-hover);
 
   // Borders
   --border-default: #3a3a3a;
@@ -271,56 +150,7 @@
   // Focus
   --focus-ring: 0 0 0 2px var(--brand-bg-active);
 
-  // Card
-  --bg-card-base: var(--bg-surface);
-  --bg-card-hover: var(--bg-elevated);
-  --bg-card-active: var(--bg-elevated);
-  --bg-card-title: var(--bg-elevated);
-  --border-color-card: var(--border-glass);
-  --border-color-card-hover: var(--border-hover);
-  --shadow-card-base: var(--shadow-sm);
-  --shadow-card-hover: var(--shadow-md);
-
-  // Tooltip
-  --tooltip-bg: var(--bg-elevated);
-  --tooltip-border-color: var(--border-glass);
-  --tooltip-arrow-color: var(--tooltip-bg);
-  --tooltip-arrow-border-color: var(--tooltip-border-color);
-
-  // Table
-  --border-table: var(--border-glass);
-  --table-row-even-bg: var(--bg-surface-muted);
-  --table-row-hover-bg: var(--state-hover);
-  --table-head-bg: var(--bg-elevated);
-  --table-head-border: var(--border-default);
-
-  // Code
-  --bg-code: #1a1a1a;
-  --inline-code-color: #e0e0e0;
-  --inline-code-bg: #2a2a2a;
-
-  // Nav / Sidebar
-  --bg-nav-base: rgb(30 30 34 / 86%);
-  --bg-nav-hover: var(--bg-elevated);
-  --bg-nav-active: var(--bg-elevated);
-  --bg-sidebar: var(--bg-nav-base);
-  --bg-sidebar-item-hover: var(--state-hover);
-  --border-color-nav: var(--border-glass);
-  --shadow-nav: var(--shadow-md);
-
-  // Toggle
-  --bg-button-toggle-track: #3a3a3a;
-  --bg-button-toggle-thumb: #a0a0a0;
-  --border-color-button-toggle: #444;
-
-  // Select
-  --bg-select: var(--bg-surface-muted);
-  --border-color-select: var(--border-default);
-
   // Scrollbar
-  --scrollbar-thumb-bg: var(--brand-400);
-  --scrollbar-thumb-hover: var(--state-hover-brand);
-  --scrollbar-thumb-active: var(--state-active-brand);
   --scrollbar-track-bg: transparent;
 
   // Shadows
@@ -328,9 +158,6 @@
   --shadow-md: 0 4px 16px #00000050;
   --shadow-lg: 0 8px 32px #0006;
   --shadow-xl: 0 16px 48px #00000080;
-
-  // Filters
-  --filter-shadow-md: drop-shadow(0 4px 16px #00000080);
 
   // Article cover
   --article-title-color: #f0f0f0;

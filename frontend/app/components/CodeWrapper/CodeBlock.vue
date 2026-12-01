@@ -21,10 +21,10 @@ const preVNode = computed(() => {
     },
     colorReplacements: {
       "tokyo-night": {
-        "#1a1b26": "var(--bg-code)",
+        "#1a1b26": "var(--color-code-bg)",
       },
       "one-light": {
-        "#fafafa": "var(--bg-code)",
+        "#fafafa": "var(--color-code-bg)",
       },
     },
     transformers: [
@@ -89,7 +89,7 @@ const preVNode = computed(() => {
   font-size: 1.5rem;
   line-height: 1.5;
   padding: 3rem 3rem 1.5rem 0;
-  border-radius: var(--radius-card, 0.5rem);
+  border-radius: var(--radius-lg, 0.5rem);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: all 0.3s ease-in-out;
@@ -105,7 +105,7 @@ const preVNode = computed(() => {
   }
 
   &:hover code::-webkit-scrollbar-thumb {
-    background-color: var(--brand-primary);
+    background-color: var(--color-accent);
   }
 }
 
@@ -143,12 +143,12 @@ const preVNode = computed(() => {
   padding-right: 0.5rem;
   width: 3.5rem;
   margin-right: 0.5rem;
-  background-color: var(--bg-code);
+  background-color: var(--color-code-bg);
   text-align: right;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
   font-size: 1.5rem;
   line-height: 1.5;
-  border-right: 1px solid var(--border-disabled);
+  border-right: 1px solid var(--color-border-disabled);
   cursor: default;
   user-select: none;
   counter-reset: line-number 0;

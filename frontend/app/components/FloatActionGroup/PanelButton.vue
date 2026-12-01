@@ -53,7 +53,7 @@ onClickOutside(panelContent, (event) => {
   align-items: center;
   border: 1px solid var(--color-border-subtle);
   cursor: pointer;
-  box-shadow: var(--shadow-nav);
+  box-shadow: var(--shadow-md);
   transition:
     background-color var(--duration-normal) var(--ease-standard),
     border-color var(--duration-normal) var(--ease-standard);

@@ -24,14 +24,14 @@ const handleBack = () => {
 .admin-sub-layout {
   width: 100%;
   height: 100dvh;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 
 .header {
   height: var(--header-height);
   width: 100%;
-  border-bottom: 1px solid var(--border-default);
-  background: var(--bg-nav-base);
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-nav-surface);
   backdrop-filter: blur(var(--blur-elevated));
   z-index: 10;
   box-shadow: var(--shadow-sm);

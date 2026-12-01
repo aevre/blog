@@ -47,7 +47,7 @@ const route = useRoute();
       font-size: 1.5rem;
 
       &:hover {
-        background: var(--bg-interactive-hover);
+        background: var(--color-interactive-hover);
       }
     }
 

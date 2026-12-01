@@ -72,7 +72,7 @@ watch(page, () => {
 
 .title {
   position: relative;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   font-weight: 500;
 
   &::after {
@@ -83,7 +83,7 @@ watch(page, () => {
     left: 0;
     bottom: 0;
     border-radius: 5px;
-    background-color: var(--brand-primary);
+    background-color: var(--color-accent);
   }
 }
 
@@ -106,20 +106,20 @@ watch(page, () => {
   background: var(--card-bg);
   min-width: 32px;
   min-height: 32px;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border-color-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
   padding: 8px;
-  color: var(--text-primary);
-  box-shadow: var(--shadow-card-base);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
   font-family: MapleMono, monospace;
   font-weight: bold;
 
   &:hover {
-    background-color: var(--bg-card-hover);
+    background-color: var(--card-bg-hover);
   }
 
   &:active {
-    background-color: var(--bg-card-active);
+    background-color: var(--card-bg-active);
   }
 
   &.active {

@@ -118,18 +118,18 @@ onMounted(() => {
   font-size: 12px;
   font-family: "Maple Mono", monospace;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
 }
 
 .buttons-track {
   width: calc(100% - 10px);
   height: 35px;
-  background: var(--bg-interactive-hover);
+  background: var(--color-interactive-hover);
   margin: 0 auto;
   border-radius: 8px;
   position: relative;
   display: flex;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--color-border-muted);
 
   &::after {
     content: "";
@@ -157,7 +157,7 @@ onMounted(() => {
   cursor: pointer;
   font-weight: 600;
   font-size: 13px;
-  color: var(--text-tertiary);
+  color: var(--color-text-tertiary);
   display: flex;
   justify-content: center;
   align-items: center;

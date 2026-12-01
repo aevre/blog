@@ -29,7 +29,7 @@ onUnmounted(() => {
   left: 0;
   width: 0;
   height: 2px;
-  background-color: var(--brand-primary);
+  background-color: var(--color-accent);
   z-index: var(--z-sticky);
 }
 </style>
