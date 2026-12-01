@@ -153,20 +153,20 @@ function onScroll(e: Event) {
     grid-template-columns: v-bind(gridTemplate);
     width: 100%;
     align-items: center;
-    border-bottom: 1px solid var(--border-table);
+    border-bottom: 1px solid var(--color-border-subtle);
 
     &:hover {
-      background-color: var(--table-row-hover-bg);
+      background-color: var(--color-interactive-hover);
     }
   }
 
   .table-header .table-row {
-    background-color: var(--table-head-bg);
-    font-weight: 600;
+    background-color: var(--color-surface-elevated);
+    font-weight: var(--font-weight-semibold);
   }
 
   .table-cell {
-    padding: 12px 16px;
+    padding: var(--space-3) var(--space-4);
     box-sizing: border-box;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -189,9 +189,9 @@ function onScroll(e: Event) {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    color: var(--text-tertiary);
-    font-size: 14px;
+    padding: var(--space-6);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
   }
 
   .table-virtual-spacer {

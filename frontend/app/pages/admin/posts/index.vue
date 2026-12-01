@@ -176,8 +176,8 @@ const columns: Column<PostAdminMeta>[] = [
 .sticky-area {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: var(--bg-nav-base);
+  z-index: var(--z-sticky);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   padding-top: 24px;
   padding-bottom: 20px;
@@ -215,16 +215,17 @@ const columns: Column<PostAdminMeta>[] = [
     gap: 6px;
     height: 36px;
     padding: 0 16px;
-    background: var(--brand-primary);
-    color: var(--text-on-brand);
-    border-radius: 8px;
+    background: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border-radius: var(--radius-md);
     font-size: 1.4rem;
     font-weight: 500;
     text-decoration: none;
-    transition: opacity 0.2s;
+    transition: background-color var(--duration-normal) var(--ease-standard);
 
     &:hover {
-      opacity: 0.9;
+      background: var(--color-action-primary-hover);
+      color: var(--color-action-on-primary-hover);
     }
   }
 }
@@ -238,13 +239,17 @@ const columns: Column<PostAdminMeta>[] = [
     gap: 8px;
     max-width: 360px;
     padding: 8px 12px;
-    border: 1px solid var(--border-default);
-    border-radius: 8px;
-    background: var(--bg-card-base);
-    transition: border-color 0.2s;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-default);
+    transition: border-color var(--duration-normal) var(--ease-standard);
 
     &:focus-within {
-      border-color: var(--brand-primary);
+      border-color: var(--input-border-focus);
+    }
+
+    &:has(.search-input:focus-visible) {
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
     }
   }
 
@@ -340,13 +345,13 @@ const columns: Column<PostAdminMeta>[] = [
   font-weight: 500;
 
   &.published {
-    background: var(--green-100);
-    color: var(--green-600);
+    background: var(--color-status-success-bg);
+    color: var(--color-status-success);
   }
 
   &.draft {
-    background: var(--yellow-100);
-    color: var(--yellow-600);
+    background: var(--color-status-warning-bg);
+    color: var(--color-status-warning);
   }
 }
 
@@ -388,11 +393,11 @@ const columns: Column<PostAdminMeta>[] = [
   }
 
   &.edit-btn:hover {
-    color: var(--brand-primary);
+    color: var(--color-text-link);
   }
 
   &.delete-btn:hover {
-    color: var(--state-error);
+    color: var(--color-status-danger);
   }
 }
 
@@ -420,8 +425,8 @@ const columns: Column<PostAdminMeta>[] = [
   gap: 8px;
   position: sticky;
   bottom: 0;
-  z-index: 10;
-  background: var(--bg-nav-base);
+  z-index: var(--z-sticky);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   padding: 16px 0 24px;
 
@@ -442,14 +447,14 @@ const columns: Column<PostAdminMeta>[] = [
       border-color 0.2s,
       background 0.2s;
 
-    &:hover {
-      border-color: var(--brand-primary);
+    &:hover:not(:disabled) {
+      border-color: var(--color-border-focus);
     }
 
     &.active {
-      background: var(--brand-primary);
-      color: var(--text-on-brand);
-      border-color: var(--brand-primary);
+      background: var(--button-primary-bg);
+      color: var(--button-primary-text);
+      border-color: var(--button-primary-bg);
     }
 
     &:disabled {

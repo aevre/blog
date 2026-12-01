@@ -152,11 +152,13 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   min-height: 35px;
   font-family: "Maple Mono", monospace;
   text-decoration: none;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   padding: 2px 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard);
 
   .label {
     font-weight: inherit;
@@ -173,7 +175,8 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 }
 
 .active > .btn {
-  background: var(--brand-primary);
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
 }
 
 .active-group > .btn {
@@ -184,14 +187,6 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.row > .btn:hover {
-  background: var(--brand-hover);
-}
-
-.row > .btn:active {
-  background: var(--brand-active);
 }
 
 .divider {
@@ -222,7 +217,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 
 .collapsed-open-group {
   border-radius: 20px;
-  background-color: color-mix(in srgb, var(--brand-primary) 36%, var(--bg-sidebar));
+  background-color: var(--color-action-soft);
 }
 
 .row.collapsed > .btn {
@@ -258,6 +253,14 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   background: transparent;
 }
 
+.row:not(.active, .collapsed) > .btn:hover {
+  background: var(--color-interactive-hover);
+}
+
+.row:not(.active, .collapsed) > .btn:active {
+  background: var(--color-interactive-active);
+}
+
 .row > .children {
   padding-left: 12px;
 }
@@ -266,16 +269,16 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   padding-left: 0;
 }
 
-.row.collapsed > .btn:hover .icon {
-  background: var(--brand-hover);
-}
-
-.row.collapsed > .btn:active .icon {
-  background: var(--brand-active);
-}
-
 .row.collapsed.active > .btn .icon {
-  background-color: var(--brand-primary);
+  background-color: var(--button-primary-bg);
+}
+
+.row.collapsed:not(.active) > .btn:hover .icon {
+  background: var(--color-interactive-hover);
+}
+
+.row.collapsed:not(.active) > .btn:active .icon {
+  background: var(--color-interactive-active);
 }
 
 .row.collapsed > .btn.disabled:hover .icon,

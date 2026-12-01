@@ -88,7 +88,7 @@ watch(page, () => {
 }
 
 .post-list {
-  max-width: 800px;
+  max-width: var(--layout-content-max);
   margin: 0 auto;
   display: grid;
   gap: 10px;
@@ -103,7 +103,7 @@ watch(page, () => {
 
 .pagination-item {
   margin: 0 8px;
-  background: var(--bg-card-base);
+  background: var(--card-bg);
   min-width: 32px;
   min-height: 32px;
   border-radius: var(--radius-card);
@@ -123,8 +123,8 @@ watch(page, () => {
   }
 
   &.active {
-    background-color: var(--brand-primary);
-    color: var(--text-primary);
+    background-color: var(--button-primary-bg);
+    color: var(--button-primary-text);
   }
 }
 </style>

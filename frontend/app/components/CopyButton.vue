@@ -26,17 +26,16 @@ const copy = async () => {
 
 <style lang="less" scoped>
 .btn {
-  background: var(--bg-card-base);
-  padding: 0 1rem;
-  color: var(--text-primary);
-  border-radius: 5px;
-  font-size: 1.2rem;
-  font-family: var(--font-family-base);
-  border: 1px solid var(--brand-primary);
+  background: var(--color-surface-default);
+  padding: 0 var(--space-2);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  border: 1px solid var(--color-border-default);
+  transition: background-color var(--duration-fast) var(--ease-standard);
 
   &:hover {
-    border: 1px solid var(--brand-hover);
-    background-color: var(--brand-hover);
+    background-color: var(--color-interactive-hover);
   }
 }
 </style>

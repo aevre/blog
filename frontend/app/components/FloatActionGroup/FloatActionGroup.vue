@@ -70,7 +70,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  z-index: 999;
+  z-index: var(--z-sticky);
 }
 
 .float-action-bar-enter-active,

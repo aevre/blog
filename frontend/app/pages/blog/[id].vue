@@ -112,22 +112,22 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   display: flex;
   justify-content: center;
   align-self: flex-start;
-  gap: 24px;
-  padding: 0 20px;
+  gap: var(--space-6);
+  padding: 0 var(--layout-page-gutter);
   padding-top: 30px;
 }
 
 .article-content {
   width: 100%;
-  max-width: 800px;
-  background-color: var(--bg-surface);
+  max-width: var(--layout-content-max);
+  background-color: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
   animation: article-show 1s ease-in-out;
   box-shadow: var(--shadow-lg);
-  padding: 40px;
-  margin-top: 8px;
-  border: 1px solid var(--border-color-card);
-  border-radius: 12px;
+  padding: var(--space-8);
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
 }
@@ -135,15 +135,15 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 .article-toc {
   position: sticky;
   top: 80px;
-  width: 240px;
+  width: var(--layout-sidebar-width);
   height: max-content;
-  background-color: var(--bg-elevated);
+  background-color: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   box-shadow: var(--shadow-md);
-  padding: 16px;
-  margin-top: 8px;
-  border: 1px solid var(--border-color-card);
-  border-radius: 12px;
+  padding: var(--space-4);
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
   animation: article-show 1s ease-in-out;
   transition:
     box-shadow 0.3s ease,
@@ -196,7 +196,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   }
 
   .article-content {
-    padding: 0 16px;
+    padding: 0 var(--layout-page-gutter);
     margin-top: 0;
   }
 }

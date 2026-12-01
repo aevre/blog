@@ -52,9 +52,9 @@ const handleToggle = (key: string) => {
 <style lang="less" scoped>
 .sidebar-wrapper {
   position: relative;
-  background: var(--bg-sidebar);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
-  border-right: 1px solid var(--border-color-nav);
+  border-right: 1px solid var(--color-border-subtle);
   height: 100vh;
   width: 100%;
   max-width: calc(v-bind(width) * 1px);
@@ -168,19 +168,19 @@ const handleToggle = (key: string) => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: var(--bg-overlay);
+  background: var(--color-surface-overlay);
 }
 
 @media (width <= 768px) {
   .sidebar-wrapper {
     position: fixed;
     border-radius: 0 8px 8px 0;
-    z-index: 9999;
+    z-index: var(--z-sidebar);
   }
 
   .overlay {
     display: block;
-    z-index: 9998;
+    z-index: var(--z-overlay);
   }
 }
 </style>

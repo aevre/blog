@@ -37,10 +37,10 @@ interface Message {
 
 const messageIconMap: Record<MessageType, MessageIconProps> = {
   default: { name: "" },
-  success: { name: "icon-park-solid:success", color: "var(--state-success)" },
-  error: { name: "icon-park-solid:error", color: "var(--state-error)" },
-  info: { name: "fluent:info-sparkle-24-filled", color: "var(--state-info)" },
-  warning: { name: "typcn:warning", color: "var(--state-warning)" },
+  success: { name: "icon-park-solid:success", color: "var(--color-status-success)" },
+  error: { name: "icon-park-solid:error", color: "var(--color-status-danger)" },
+  info: { name: "fluent:info-sparkle-24-filled", color: "var(--color-status-info)" },
+  warning: { name: "typcn:warning", color: "var(--color-status-warning)" },
 };
 
 const defaultOptions: Required<MessageOptions> = {
@@ -181,7 +181,7 @@ const beforeLeave = (el: Element) => {
   width: 100%;
   top: 20px;
   pointer-events: none;
-  z-index: 10000;
+  z-index: var(--z-toast);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -191,7 +191,7 @@ const beforeLeave = (el: Element) => {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--bg-elevated);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   border: 2px solid;
   position: relative;
@@ -200,7 +200,7 @@ const beforeLeave = (el: Element) => {
   border-radius: 10px;
   padding: 8px 12px;
   margin: 5px 0;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   overflow-wrap: break-word;
   pointer-events: auto;
   box-shadow: var(--shadow-md);
@@ -234,34 +234,34 @@ const beforeLeave = (el: Element) => {
   }
 
   &--success {
-    border-color: var(--state-success);
+    border-color: var(--color-status-success);
 
     .icon {
-      color: var(--state-success);
+      color: var(--color-status-success);
     }
   }
 
   &--info {
-    border-color: var(--state-info);
+    border-color: var(--color-status-info);
 
     .icon {
-      color: var(--state-info);
+      color: var(--color-status-info);
     }
   }
 
   &--error {
-    border-color: var(--state-error);
+    border-color: var(--color-status-danger);
 
     .icon {
-      color: var(--state-error);
+      color: var(--color-status-danger);
     }
   }
 
   &--warning {
-    border-color: var(--state-warning);
+    border-color: var(--color-status-warning);
 
     .icon {
-      color: var(--state-warning);
+      color: var(--color-status-warning);
     }
   }
 

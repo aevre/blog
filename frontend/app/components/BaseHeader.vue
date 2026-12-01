@@ -19,19 +19,19 @@ const { isSticky = false } = defineProps<Props>();
   position: fixed;
   width: 100%;
   height: 100px;
-  z-index: 1999;
+  z-index: var(--z-sticky);
 }
 
 .header-container {
   position: relative;
   max-width: 1000px;
   margin: auto;
-  background: var(--bg-nav-base);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
-  border: 1px solid var(--border-color-nav);
+  border: 1px solid var(--color-border-subtle);
   overflow: hidden;
   width: calc(100% - 40px);
-  height: 60px;
+  height: var(--layout-header-height);
   top: 25px;
   border-radius: 15px;
   transition:
@@ -44,10 +44,6 @@ const { isSticky = false } = defineProps<Props>();
     box-shadow 0.3s ease;
   animation: scale-in 0.5s ease;
   box-shadow: var(--shadow-nav);
-
-  &:not(.is-sticky):hover {
-    background: var(--bg-nav-hover);
-  }
 
   &.is-sticky {
     border-radius: 0 0 15px 15px;

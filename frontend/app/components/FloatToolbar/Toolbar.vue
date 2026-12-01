@@ -390,7 +390,7 @@ onBeforeUnmount(() => {
 /* 命中区域覆盖展开后的按钮栏和底部空隙，不随收起动画改变尺寸。 */
 .floating-toolbar-hover-zone {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-sticky);
   left: 0;
   right: 0;
   bottom: 0;
@@ -404,10 +404,10 @@ onBeforeUnmount(() => {
 }
 
 .floating-toolbar {
-  --toolbar-surface: rgb(255 255 255 / 58%);
+  --toolbar-surface: var(--color-surface-elevated);
 
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-sticky);
   left: 50%;
   bottom: max(16px, env(safe-area-inset-bottom));
   display: grid;
@@ -417,9 +417,9 @@ onBeforeUnmount(() => {
   max-width: min(var(--toolbar-max-width), calc(100vw - 32px));
   overflow: hidden;
   transform: translateX(-50%);
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   background: var(--toolbar-surface);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 18px;
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(var(--blur-elevated));
@@ -689,10 +689,6 @@ onBeforeUnmount(() => {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-}
-
-[data-theme="dark"] .floating-toolbar {
-  --toolbar-surface: rgb(34 34 38 / 62%);
 }
 
 @media (prefers-reduced-motion: reduce) {

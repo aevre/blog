@@ -74,15 +74,24 @@ const togglePasswordVisibility = () => {
   align-items: center;
   width: 100%;
   color: inherit;
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
 
   &:focus-within {
-    border-color: var(--brand-primary);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-primary) 20%, transparent);
+    border-color: var(--input-border-focus);
+  }
+
+  &:has(.base-input-field:focus-visible) {
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+  }
+
+  &:has(.base-input-field:disabled) {
+    color: var(--color-text-disabled);
+    background: var(--color-surface-disabled);
+    cursor: not-allowed;
   }
 
   .input-prefix,
@@ -129,11 +138,11 @@ const togglePasswordVisibility = () => {
     transition: color 0.2s;
 
     .icon {
-      color: var(--text-secondary);
+      color: var(--color-text-secondary);
+    }
 
-      &:hover:not(.password-toggle-button:disabled) {
-        color: var(--brand-primary);
-      }
+    &:hover:not(:disabled) .icon {
+      color: var(--color-text-link);
     }
   }
 }

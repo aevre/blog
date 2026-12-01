@@ -5,7 +5,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   const event = nuxtApp.ssrContext?.event;
   const cookies = event ? parseCookies(event) : {};
 
-  const mode = (cookies["theme-mode"] as ThemeMode) || "light";
+  const mode: ThemeMode = cookies["theme-mode"] === "dark" ? "dark" : "light";
   const primaryColor = (cookies["theme-primary-color"] as string) || "99a2ff";
 
   const colors = generateThemeColors(primaryColor, mode);
@@ -27,6 +27,13 @@ export default defineNuxtPlugin((nuxtApp) => {
               --brand-hover: ${colors.hover};
               --brand-active: ${colors.active};
               --brand-disabled: ${colors.disabled};
+              --color-action-primary: ${colors.actionPrimary};
+              --color-action-primary-hover: ${colors.actionHover};
+              --color-action-primary-active: ${colors.actionActive};
+              --color-action-on-primary: ${colors.onAction};
+              --color-action-on-primary-hover: ${colors.onActionHover};
+              --color-action-on-primary-active: ${colors.onActionActive};
+              --color-text-link: ${colors.link};
               --brand-bg: ${colors.bg};
               --text-on-brand: ${colors.onPrimary};
               --text-on-brand-hover: ${colors.onPrimaryHover};

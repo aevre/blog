@@ -1,5 +1,6 @@
 @import "./fonts.less";
 @import "./base.less";
+@import "./tokens.less";
 @import "./keyframes.less";
 
 *,
@@ -8,12 +9,6 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  transition:
-    background 0.25s ease,
-    background-color 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
   scrollbar-width: thin;
   scrollbar-color: var(--brand-200) transparent;
 }
@@ -25,16 +20,16 @@
 body {
   display: block;
   position: relative;
-  font-family: var(--font-family-base);
-  font-weight: var(--font-weight-base);
-  line-height: var(--line-height-base);
-  font-size: 1.6rem;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  font-size: var(--font-size-base);
   font-synthesis: var(--font-synthesis);
   text-rendering: var(--text-rendering);
   -webkit-font-smoothing: var(--font-smoothing-webkit);
   -moz-osx-font-smoothing: var(--font-smoothing-moz);
-  color: var(--text-primary);
-  background-color: var(--bg-app);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-canvas);
   background-image: radial-gradient(
     ellipse at top,
     color-mix(in srgb, var(--brand-primary) 12%, transparent),
@@ -48,32 +43,24 @@ body.with-bg {
   background-size: cover;
   background-attachment: fixed;
   background-image:
-    linear-gradient(var(--bg-wallpaper-tint), var(--bg-wallpaper-tint)),
+    linear-gradient(var(--color-wallpaper-tint), var(--color-wallpaper-tint)),
     url("https://api.xingzhige.com/API/Bing_img/");
 }
 
 a {
   text-decoration: none;
-  color: var(--brand-primary);
-
-  &:hover {
-    color: var(--brand-hover);
-  }
-
-  &:active {
-    color: var(--brand-active);
-  }
-
-  &:disabled {
-    color: var(--brand-disabled);
-  }
+  color: var(--color-text-link);
 }
 
 button {
   border: none;
-  outline: none;
-  font-family: var(--font-family-base);
+  font-family: var(--font-sans);
   cursor: pointer;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {

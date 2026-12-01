@@ -29,10 +29,10 @@ const route = useRoute();
   position: absolute;
   top: 20px;
   left: 10px;
-  background: var(--bg-nav-base);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
-  border: 1px solid var(--border-color-nav);
-  color: var(--text-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   overflow: hidden;
 
   ul {
@@ -52,12 +52,13 @@ const route = useRoute();
     }
 
     .active {
-      background: var(--brand-primary);
-      color: var(--text-on-brand);
-      font-weight: 600;
+      background: var(--button-primary-bg);
+      color: var(--button-primary-text);
+      font-weight: var(--font-weight-semibold);
 
       &:hover {
-        background: var(--brand-hover);
+        background: var(--color-action-primary-hover);
+        color: var(--color-action-on-primary-hover);
       }
     }
   }

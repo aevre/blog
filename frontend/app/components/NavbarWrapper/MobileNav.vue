@@ -55,7 +55,15 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 <template>
   <nav id="navbar" class="navbar">
     <BaseLogo />
-    <button ref="menuBtn" class="menu-btn" @click="dropdownOpen = !dropdownOpen">
+    <button
+      ref="menuBtn"
+      class="menu-btn"
+      type="button"
+      aria-controls="dropdown"
+      :aria-expanded="dropdownOpen"
+      :aria-label="$ts(dropdownOpen ? 'navbar.closeMenu' : 'navbar.openMenu')"
+      @click="dropdownOpen = !dropdownOpen"
+    >
       <Icon :name="dropdownOpen ? 'material-symbols:close' : 'hugeicons:menu-11'" size="28" />
     </button>
     <Teleport to="body">
@@ -107,21 +115,21 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   align-items: center;
   height: 100%;
   width: 50px;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 
 .dropdown {
   position: fixed;
-  top: 60px;
+  top: var(--layout-header-height);
   right: 0;
   width: 100%;
-  height: calc(100vh - 60px);
-  background: var(--bg-elevated);
+  height: calc(100vh - var(--layout-header-height));
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
-  border-top: 2px solid var(--border-color-nav);
+  border-top: 1px solid var(--color-border-subtle);
   box-shadow: var(--shadow-md);
   padding-top: 20px;
-  z-index: 9999;
+  z-index: var(--z-overlay);
 }
 
 .dropdown-enter-active,
@@ -161,25 +169,25 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
       width: 100%;
       height: 100%;
       display: flex;
-      color: var(--text-primary);
+      color: var(--color-text-primary);
       position: relative;
       align-items: center;
       padding: 0 8px;
       border-radius: 10px 10px 0 0;
-      border-bottom: 1px solid var(--border-default);
+      border-bottom: 1px solid var(--color-border-subtle);
       transition:
         color 0.2s ease-in-out,
         border-bottom 0.2s ease-in-out,
         background-color 0.3s ease-in-out;
 
       &:active {
-        color: var(--brand-active);
+        color: var(--color-text-link);
       }
 
       &:hover {
-        border-bottom: 1px solid var(--brand-primary);
-        color: var(--brand-primary);
-        background: var(--bg-interactive-hover);
+        border-bottom: 1px solid var(--color-border-focus);
+        color: var(--color-text-link);
+        background: var(--color-interactive-hover);
       }
 
       :deep(.svg-icon) {
@@ -187,7 +195,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
       }
 
       &:hover:deep(.svg-icon) {
-        color: var(--brand-primary);
+        color: var(--color-text-link);
       }
 
       .icon {

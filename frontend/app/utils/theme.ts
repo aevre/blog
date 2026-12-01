@@ -16,7 +16,8 @@ interface BrandScale {
 }
 
 function generateBrandScale(baseColor: string): BrandScale {
-  const base = tinycolor(baseColor);
+  const parsed = tinycolor(baseColor);
+  const base = parsed.isValid() ? parsed : tinycolor("#99a2ff");
   const { h, s, l } = base.toHsl();
 
   // Tight scale: narrow saturation, fixed lightness targets
@@ -56,21 +57,34 @@ function generateBrandScale(baseColor: string): BrandScale {
 export function generateThemeColors(baseColor: string, mode: ThemeMode): ThemeColors {
   const scale = generateBrandScale(baseColor);
 
-  const hover =
-    mode === "light" ? tinycolor(scale.brand500).darken(5) : tinycolor(scale.brand500).lighten(5);
-  const active =
-    mode === "light" ? tinycolor(scale.brand500).darken(10) : tinycolor(scale.brand500).lighten(10);
+  const lightness = tinycolor(scale.brand500).toHsl().l;
+  const direction =
+    mode === "light"
+      ? lightness <= 0.1
+        ? "lighten"
+        : "darken"
+      : lightness >= 0.9
+        ? "darken"
+        : "lighten";
+  const hover = tinycolor(scale.brand500)[direction](5);
+  const active = tinycolor(scale.brand500)[direction](10);
   const disabled = tinycolor.mix(scale.brand500, "#b0b0b0", 60);
 
-  // On-brand text: check contrast
-  const whiteContrast = tinycolor.readability(scale.brand500, "#ffffff");
-  const onPrimary = whiteContrast >= 4.5 ? "#ffffff" : "#1a1a1e";
-
-  const hoverContrast = tinycolor.readability(hover, "#ffffff");
-  const onPrimaryHover = hoverContrast >= 4.5 ? "#ffffff" : "#1a1a1e";
-
-  const activeContrast = tinycolor.readability(active, "#ffffff");
-  const onPrimaryActive = activeContrast >= 4.5 ? "#ffffff" : "#1a1a1e";
+  const textOn = (background: string) =>
+    tinycolor.readability(background, "#ffffff") >= 4.5
+      ? "#ffffff"
+      : tinycolor.readability(background, "#131317") >= 4.5
+        ? "#131317"
+        : "#000000";
+  const actionPrimary = scale.brand500;
+  const actionHover = hover.toHexString();
+  const actionActive = active.toHexString();
+  const linkBackground = mode === "light" ? "#e8e7eb" : "#2a2a2f";
+  const linkColor = tinycolor(scale.brand500);
+  for (let i = 0; i < 50 && tinycolor.readability(linkColor, linkBackground) < 4.5; i++) {
+    if (mode === "light") linkColor.darken(2);
+    else linkColor.lighten(2);
+  }
 
   return {
     ...scale,
@@ -79,9 +93,16 @@ export function generateThemeColors(baseColor: string, mode: ThemeMode): ThemeCo
     active: active.toHexString(),
     disabled: disabled.toHexString(),
     bg: scale.brand50,
-    onPrimary,
-    onPrimaryHover,
-    onPrimaryActive,
+    onPrimary: textOn(scale.brand500),
+    onPrimaryHover: textOn(hover.toHexString()),
+    onPrimaryActive: textOn(active.toHexString()),
+    actionPrimary,
+    actionHover,
+    actionActive,
+    onAction: textOn(actionPrimary),
+    onActionHover: textOn(actionHover),
+    onActionActive: textOn(actionActive),
+    link: linkColor.toHexString(),
   };
 }
 
@@ -105,6 +126,13 @@ export function applyThemeColorsToCSSVars(colors: ThemeColors) {
   root.style.setProperty("--brand-hover", colors.hover);
   root.style.setProperty("--brand-active", colors.active);
   root.style.setProperty("--brand-disabled", colors.disabled);
+  root.style.setProperty("--color-action-primary", colors.actionPrimary);
+  root.style.setProperty("--color-action-primary-hover", colors.actionHover);
+  root.style.setProperty("--color-action-primary-active", colors.actionActive);
+  root.style.setProperty("--color-action-on-primary", colors.onAction);
+  root.style.setProperty("--color-action-on-primary-hover", colors.onActionHover);
+  root.style.setProperty("--color-action-on-primary-active", colors.onActionActive);
+  root.style.setProperty("--color-text-link", colors.link);
 
   // Unified state tokens (foreground)
   root.style.setProperty("--state-hover-brand", colors.hover);
@@ -188,13 +216,8 @@ export function withViewTransition(
 }
 
 export function getInitialMode(): ThemeMode {
-  if (import.meta.server) return "light";
-
-  const themeMode = useCookie<ThemeMode>("theme-mode", {
-    default: () => "light",
-  });
-
-  return themeMode.value;
+  const themeMode = useCookie<ThemeMode>("theme-mode");
+  return themeMode.value === "dark" ? "dark" : "light";
 }
 
 export function getInitialPrimaryColor(): string {

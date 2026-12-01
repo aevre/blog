@@ -69,10 +69,10 @@ onMounted(() => {
   position: relative;
   bottom: 0;
   width: 100%;
-  max-width: 800px;
+  max-width: var(--layout-content-max);
   overflow: hidden;
-  margin-bottom: 32px;
-  padding: 0 24px;
+  margin-bottom: var(--space-8);
+  padding: 0 var(--layout-page-gutter);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -81,10 +81,10 @@ onMounted(() => {
 
 .title {
   position: relative;
-  font-size: 3.6rem;
-  line-height: 1.4;
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-heading);
   width: 100%;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--article-title-color);
   text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
   overflow-wrap: break-word;
@@ -134,12 +134,12 @@ onMounted(() => {
   }
 
   .title {
-    font-size: 2.4rem;
+    font-size: var(--font-size-2xl);
   }
 
   .article-info {
-    margin-bottom: 24px;
-    padding: 0 16px;
+    margin-bottom: var(--space-6);
+    padding: 0 var(--layout-page-gutter);
   }
 }
 </style>

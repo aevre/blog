@@ -60,19 +60,19 @@ useAddClassOnIntersect(linkCards, "is-visible");
 
 <style lang="less" scoped>
 .links-page {
-  padding: 20px;
-  max-width: 1200px;
+  padding: var(--layout-page-gutter);
+  max-width: var(--layout-page-max);
   margin: 0 auto;
 }
 
 .title {
   text-align: center;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   display: block;
   height: 130px;
   line-height: 130px;
-  font-size: 30px;
-  font-weight: 600;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
 }
 
 .submit-link-tips {
@@ -96,16 +96,18 @@ useAddClassOnIntersect(linkCards, "is-visible");
     width: 100px;
     padding: 0 1.5rem;
     height: 30px;
-    background: var(--brand-primary);
-    color: var(--text-on-brand);
-    border-radius: 5px;
+    background: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border-radius: var(--radius-sm);
 
     &:hover {
-      background-color: var(--brand-hover);
+      background-color: var(--color-action-primary-hover);
+      color: var(--color-action-on-primary-hover);
     }
 
     &:active {
-      background-color: var(--brand-active);
+      background-color: var(--color-action-primary-active);
+      color: var(--color-action-on-primary-active);
     }
   }
 }
@@ -113,8 +115,8 @@ useAddClassOnIntersect(linkCards, "is-visible");
 .links {
   width: 100%;
   display: grid;
-  gap: 20px;
-  margin-top: 20px;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 

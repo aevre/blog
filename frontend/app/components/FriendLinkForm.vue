@@ -105,7 +105,7 @@ async function handleSubmit() {
     <Transition name="friend-link-form">
       <div v-if="show" class="friend-link-form">
         <div ref="content" class="content">
-          <form @submit.prevent="handleSubmit">
+          <form :aria-busy="loading" @submit.prevent="handleSubmit">
             <h2 class="title">申请友链</h2>
 
             <label class="label">
@@ -124,7 +124,9 @@ async function handleSubmit() {
               <span>站点LOGO</span>
               <input v-model="form.avatar" type="text" placeholder="https://" class="input" />
             </label>
-            <button type="submit" class="submit-btn">提交</button>
+            <button type="submit" class="submit-btn" :disabled="loading">
+              {{ loading ? "提交中…" : "提交" }}
+            </button>
           </form>
         </div>
       </div>
@@ -136,8 +138,8 @@ async function handleSubmit() {
 .friend-link-form-enter-active,
 .friend-link-form-leave-active {
   transition:
-    scale 0.3s ease-in-out,
-    opacity 0.2s ease-in-out;
+    scale var(--duration-slow) var(--ease-standard),
+    opacity var(--duration-normal) var(--ease-standard);
 }
 
 .friend-link-form-enter-from,
@@ -154,68 +156,68 @@ async function handleSubmit() {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
-  background: var(--bg-overlay);
+  z-index: var(--z-dialog);
+  background: var(--color-surface-overlay);
 }
 
 .content {
   max-width: 480px;
   width: 95%;
-  background: var(--bg-elevated);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
-  box-shadow:
-    var(--shadow-xl),
-    inset 0 0 0 1px var(--border-glass);
-  border-radius: 10px;
-  padding: 20px;
-  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  color: var(--color-text-primary);
 }
 
 .title {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-6);
 }
 
 .label {
   display: block;
-  margin: 5px 0;
+  margin: var(--space-2) 0;
 }
 
 .input {
   width: 100%;
   padding: 8px 10px;
-  background: var(--bg-content);
-  color: var(--text-primary);
-  border: 1px solid var(--border-default);
-  border-radius: 6px;
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
 }
 
 .input:focus {
-  outline: 1px solid var(--brand-primary);
-  border: 1px solid transparent;
+  border-color: var(--input-border-focus);
 }
 
 .submit-btn {
   display: block;
   padding: 8px 12px;
-  background: var(--brand-primary);
-  color: var(--text-on-brand);
-  border-radius: 6px;
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color var(--duration-normal) var(--ease-standard);
   margin-top: 10px;
   margin-left: auto;
 
   &:hover {
-    background-color: var(--brand-hover);
+    background-color: var(--color-action-primary-hover);
+    color: var(--color-action-on-primary-hover);
   }
 
   &:active {
-    background-color: var(--brand-active);
+    background-color: var(--color-action-primary-active);
+    color: var(--color-action-on-primary-active);
   }
 }
 
 .submit-btn:disabled {
-  background: var(--brand-disabled);
+  opacity: 0.55;
   cursor: not-allowed;
 }
 </style>

@@ -60,7 +60,7 @@ const items = computed<MenuItem[]>(() => {
       width: 100%;
       height: 100%;
       display: flex;
-      color: var(--text-primary);
+      color: var(--color-text-primary);
       position: relative;
       align-items: center;
       transition: color 0.3s ease-in-out;
@@ -72,17 +72,17 @@ const items = computed<MenuItem[]>(() => {
         height: 6px;
         border-radius: 10px;
         width: 0;
-        background-color: var(--brand-primary);
+        background-color: var(--color-text-link);
         bottom: 10px;
         transition: width 0.3s ease-in-out;
       }
 
       &:active {
-        color: var(--brand-active);
+        color: var(--color-text-link);
       }
 
       &:hover {
-        color: var(--brand-primary);
+        color: var(--color-text-link);
       }
 
       &:hover::after {
@@ -94,11 +94,11 @@ const items = computed<MenuItem[]>(() => {
       }
 
       &:hover:deep(.svg-icon) {
-        color: var(--brand-primary);
+        color: var(--color-text-link);
       }
 
       &:active::after {
-        background-color: var(--brand-active);
+        background-color: var(--color-text-link);
       }
 
       .icon {

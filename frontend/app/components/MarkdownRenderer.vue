@@ -64,16 +64,16 @@ watch(
 :deep(h5),
 :deep(h6) {
   scroll-margin-top: var(--header-height);
-  font-weight: 700;
-  color: var(--color-header);
-  line-height: 1.4;
-  margin-top: 2.4rem;
-  margin-bottom: 1rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-heading);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
   position: relative;
 }
 
 :deep(h1) {
-  font-size: 3.2rem;
+  font-size: var(--font-size-3xl);
   padding-bottom: 0.6rem;
 
   &::after {
@@ -89,7 +89,7 @@ watch(
 }
 
 :deep(h2) {
-  font-size: 2.6rem;
+  font-size: var(--font-size-2xl);
   padding-bottom: 0.4rem;
 
   &::after {
@@ -105,35 +105,35 @@ watch(
 }
 
 :deep(h3) {
-  font-size: 2.2rem;
+  font-size: var(--font-size-xl);
 }
 
 :deep(h4) {
-  font-size: 1.8rem;
-  font-weight: 600;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
 }
 
 :deep(h5) {
-  font-size: 1.7rem;
-  font-weight: 600;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
 }
 
 :deep(h6) {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
 }
 
 :deep(p) {
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   overflow-wrap: break-word;
-  line-height: 1.8;
+  line-height: var(--line-height-reading);
 }
 
 :deep(:not(pre.shiki) > code) {
   display: inline;
   padding: 0.2em 0.45em;
-  font-family: "Maple Mono", "Noto Sans SC", monospace;
+  font-family: var(--font-mono);
   font-size: 0.86em;
   font-weight: 500;
   color: var(--inline-code-color);
@@ -147,19 +147,19 @@ watch(
 :deep(table) {
   width: 100%;
   border-collapse: collapse;
-  border-radius: 8px;
-  background: var(--bg-content);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
   overflow: hidden;
-  font-size: var(--font-size-table-row);
-  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
   box-shadow: var(--shadow-sm);
 }
 
 :deep(thead) {
-  background-color: var(--table-head-bg);
-  color: var(--color-header);
-  font-weight: bold;
-  font-size: var(--font-size-table-header);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
 }
 
 :deep(thead) th {
@@ -170,8 +170,8 @@ watch(
 
 :deep(tbody) tr {
   border-bottom: 1px solid var(--border-table);
-  font-size: var(--font-size-table-row);
-  transition: background-color 0.2s ease;
+  font-size: var(--font-size-sm);
+  transition: background-color var(--duration-normal) var(--ease-standard);
 }
 
 :deep(tbody) td {
@@ -251,8 +251,8 @@ watch(
 
 :deep(mark) {
   padding: 0 0.5rem;
-  color: var(--text-on-brand);
-  background: linear-gradient(135deg, var(--brand-primary), var(--brand-hover));
+  color: var(--color-text-primary);
+  background: var(--color-action-soft);
   border-radius: 4px;
 }
 
@@ -264,7 +264,7 @@ watch(
 }
 
 :deep(a) {
-  color: var(--brand-primary);
+  color: var(--color-text-link);
   text-decoration: none;
   position: relative;
   transition: color 0.2s ease;
@@ -276,8 +276,8 @@ watch(
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--brand-primary);
-    transition: width 0.2s ease;
+    background: var(--color-text-link);
+    transition: width var(--duration-normal) var(--ease-standard);
   }
 
   &:hover::after {

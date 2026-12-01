@@ -420,9 +420,9 @@ const initialize = async () => {
 .submit {
   min-width: 12rem;
   padding: 1rem 1.8rem;
-  color: var(--text-on-brand);
-  background: var(--brand-primary);
-  border: 1px solid var(--brand-primary);
+  color: var(--button-primary-text);
+  background: var(--button-primary-bg);
+  border: 1px solid var(--button-primary-bg);
   border-radius: 0.8rem;
   font: inherit;
   font-size: 1.4rem;
@@ -435,24 +435,24 @@ const initialize = async () => {
     transform 0.1s ease;
 
   &:focus-visible {
-    box-shadow: var(--focus-ring);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
   }
 
   &:disabled {
-    color: var(--text-on-brand);
-    background: var(--brand-disabled);
-    border-color: var(--brand-disabled);
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
   &:hover:not(:disabled) {
-    background: var(--brand-hover);
-    border-color: var(--brand-hover);
+    background: var(--color-action-primary-hover);
+    border-color: var(--color-action-primary-hover);
+    color: var(--color-action-on-primary-hover);
   }
 
   &:active:not(:disabled) {
-    background: var(--brand-active);
-    border-color: var(--brand-active);
+    background: var(--color-action-primary-active);
+    border-color: var(--color-action-primary-active);
+    color: var(--color-action-on-primary-active);
     transform: translateY(1px);
   }
 }

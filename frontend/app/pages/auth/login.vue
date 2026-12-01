@@ -88,16 +88,18 @@ const formData = ref({
   height: 40px;
   margin-top: 20px;
   border-radius: 10px;
-  color: var(--text-on-brand);
-  font-size: 1.75rem;
-  background-color: var(--brand-primary);
+  color: var(--button-primary-text);
+  font-size: var(--font-size-base);
+  background-color: var(--button-primary-bg);
 
   &:hover {
-    background-color: var(--brand-hover);
+    background-color: var(--color-action-primary-hover);
+    color: var(--color-action-on-primary-hover);
   }
 
   &:active {
-    background-color: var(--brand-active);
+    background-color: var(--color-action-primary-active);
+    color: var(--color-action-on-primary-active);
   }
 }
 </style>
