@@ -162,7 +162,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 
   .label {
     font-weight: inherit;
-    font-size: 1.6rem;
+    font-size: var(--font-size-base);
   }
 }
 
@@ -198,7 +198,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
 
   .label {
     padding-right: 5px;
-    font-size: 1.2rem;
+    font-size: var(--font-size-xs);
     color: var(--color-text-secondary);
   }
 
@@ -226,7 +226,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   min-width: 0;
 
   .label {
-    font-size: 1.2rem;
+    font-size: var(--font-size-xs);
     white-space: normal;
     overflow-wrap: anywhere;
     min-width: 0;

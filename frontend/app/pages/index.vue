@@ -19,7 +19,7 @@ const total = computed(() => data.value?.data.total ?? posts.value.length);
 watch(page, () => {
   scrollTo({
     left: 0,
-    top: window.innerHeight - 40,
+    top: window.innerHeight,
     behavior: "smooth",
   } as ScrollToOptions);
 });
@@ -40,6 +40,10 @@ watch(page, () => {
           :title="post.title"
           :date="post.updatedAt"
           :summary="post.summary"
+          :read-time-minutes="post.readTimeMinutes"
+          :view-count="post.viewCount"
+          :categories="post.categories"
+          :tags="post.tags"
         />
       </div>
       <BasePagination v-model:page="page" :page-size="pageSize" :total="total">
@@ -66,20 +70,21 @@ watch(page, () => {
 
 <style lang="less" scoped>
 .content-panel {
-  border-radius: 10px 10px 0 0;
-  box-shadow: var(--shadow-md);
+  border-radius: 32px 32px 0 0;
+  box-shadow: var(--shadow-lg);
 }
 
 .title {
   position: relative;
   color: var(--color-text-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-display);
 
   &::after {
     position: absolute;
     content: "";
-    width: 80px;
-    height: 6px;
+    width: 64px;
+    height: 5px;
     left: 0;
     bottom: 0;
     border-radius: 5px;
@@ -88,11 +93,11 @@ watch(page, () => {
 }
 
 .post-list {
-  max-width: var(--layout-content-max);
+  max-width: 880px;
   margin: 0 auto;
   display: grid;
-  gap: 10px;
-  padding: 10px 20px;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-6) var(--space-12);
   grid-template-columns: 1fr;
 }
 

@@ -86,10 +86,10 @@ const preVNode = computed(() => {
 .shiki {
   display: flex;
   position: relative;
-  font-size: 1.5rem;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
-  padding: 3rem 3rem 1.5rem 0;
-  border-radius: var(--radius-lg, 0.5rem);
+  padding: 30px 30px 15px 0;
+  border-radius: var(--radius-lg, 5px);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: all 0.3s ease-in-out;
@@ -124,10 +124,10 @@ const preVNode = computed(() => {
 .code-header {
   position: absolute;
   width: 100%;
-  height: 3rem;
+  height: 30px;
   top: 0;
   left: 0;
-  line-height: 3rem;
+  line-height: 30px;
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
 }
@@ -140,13 +140,13 @@ const preVNode = computed(() => {
   position: sticky;
   left: 0;
   flex-shrink: 0;
-  padding-right: 0.5rem;
-  width: 3.5rem;
-  margin-right: 0.5rem;
+  padding-right: 5px;
+  width: 35px;
+  margin-right: 5px;
   background-color: var(--color-code-bg);
   text-align: right;
   color: var(--color-text-secondary);
-  font-size: 1.5rem;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
   border-right: 1px solid var(--color-border-disabled);
   cursor: default;

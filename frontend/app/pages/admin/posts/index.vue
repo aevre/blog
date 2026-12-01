@@ -196,13 +196,13 @@ const columns: Column<PostAdminMeta>[] = [
   }
 
   .page-title {
-    font-size: 2.4rem;
-    font-weight: 600;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
     margin: 0;
   }
 
   .post-count {
-    font-size: 1.3rem;
+    font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
     background: var(--color-surface-default);
     padding: 2px 10px;
@@ -218,8 +218,8 @@ const columns: Column<PostAdminMeta>[] = [
     background: var(--color-action-primary);
     color: var(--color-action-on-primary);
     border-radius: var(--radius-md);
-    font-size: 1.4rem;
-    font-weight: 500;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     text-decoration: none;
     transition: background-color var(--duration-normal) var(--ease-standard);
 
@@ -264,7 +264,7 @@ const columns: Column<PostAdminMeta>[] = [
     outline: none;
     background: transparent;
     color: var(--color-text-primary);
-    font-size: 1.4rem;
+    font-size: var(--font-size-sm);
     font-family: inherit;
 
     &::placeholder {
@@ -291,7 +291,7 @@ const columns: Column<PostAdminMeta>[] = [
 .post-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 1.4rem;
+  font-size: var(--font-size-sm);
 
   th {
     text-align: left;
@@ -299,7 +299,7 @@ const columns: Column<PostAdminMeta>[] = [
     font-weight: 600;
     color: var(--color-text-secondary);
     border-bottom: 1px solid var(--color-border-default);
-    font-size: 1.2rem;
+    font-size: var(--font-size-xs);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     white-space: nowrap;
@@ -341,8 +341,8 @@ const columns: Column<PostAdminMeta>[] = [
   display: inline-flex;
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 
   &.published {
     background: var(--color-status-success-bg);
@@ -364,7 +364,7 @@ const columns: Column<PostAdminMeta>[] = [
 .col-date {
   width: 100px;
   color: var(--color-text-secondary);
-  font-size: 1.3rem;
+  font-size: var(--font-size-sm);
   white-space: nowrap;
 }
 
@@ -441,7 +441,7 @@ const columns: Column<PostAdminMeta>[] = [
     border-radius: 6px;
     background: var(--color-surface-default);
     color: var(--color-text-primary);
-    font-size: 1.3rem;
+    font-size: var(--font-size-sm);
     cursor: pointer;
     transition:
       border-color 0.2s,

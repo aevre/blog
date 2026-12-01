@@ -7,7 +7,7 @@
 <style lang="less" scoped>
 .footer {
   position: relative;
-  padding: 3.2rem 1.6rem;
+  padding: 32px 16px;
   background: var(--color-surface-content);
   backdrop-filter: blur(var(--blur-surface));
   border-top: 1px solid var(--color-border-subtle);

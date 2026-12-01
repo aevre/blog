@@ -54,7 +54,7 @@ watch(
 :deep(ol),
 :deep(dl),
 :deep(table) {
-  margin: 1.2rem 0;
+  margin: 12px 0;
 }
 
 :deep(h1),
@@ -74,7 +74,7 @@ watch(
 
 :deep(h1) {
   font-size: var(--font-size-3xl);
-  padding-bottom: 0.6rem;
+  padding-bottom: 6px;
 
   &::after {
     content: "";
@@ -90,7 +90,7 @@ watch(
 
 :deep(h2) {
   font-size: var(--font-size-2xl);
-  padding-bottom: 0.4rem;
+  padding-bottom: 4px;
 
   &::after {
     content: "";
@@ -192,7 +192,7 @@ watch(
   background: var(--color-surface-default);
   position: relative;
   border-left: none;
-  margin: 1.5rem 0;
+  margin: 15px 0;
   box-shadow: var(--shadow-sm);
 
   &::before {
@@ -213,14 +213,14 @@ watch(
   margin: 1.2em 0;
   padding-left: 1.5em;
   color: var(--color-text-primary);
-  font-size: 1.5rem;
-  line-height: 1.75;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-reading);
 }
 
 :deep(ul li),
 :deep(ol li) {
-  margin: 0.4rem 0;
-  padding-left: 0.25rem;
+  margin: 4px 0;
+  padding-left: 2.5px;
   position: relative;
 }
 
@@ -250,7 +250,7 @@ watch(
 }
 
 :deep(mark) {
-  padding: 0 0.5rem;
+  padding: 0 5px;
   color: var(--color-text-primary);
   background: var(--color-action-soft);
   border-radius: 4px;
@@ -259,7 +259,7 @@ watch(
 :deep(u) {
   text-decoration-line: underline;
   text-decoration-color: var(--color-accent);
-  text-underline-offset: 0.5rem;
+  text-underline-offset: 5px;
   text-decoration-thickness: 2px;
 }
 
@@ -289,6 +289,6 @@ watch(
   border: none;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-border-default), transparent);
-  margin: 2rem 0;
+  margin: 20px 0;
 }
 </style>

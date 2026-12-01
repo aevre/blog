@@ -248,7 +248,7 @@ onBeforeUnmount(() => {
 }
 
 .tooltip-content {
-  padding: 0.5rem 1rem;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
   background-color: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));

@@ -26,6 +26,11 @@ toolbar.setItems(["back-top", "rss", "contact", "theme", "to-admin"]);
 
 <style lang="less" scoped>
 .default-layout {
+  --radius-lg: 18px;
+  --shadow-sm: 0 4px 14px rgb(68 49 91 / 8%);
+  --shadow-md: 0 10px 28px rgb(68 49 91 / 13%);
+  --shadow-lg: 0 18px 46px rgb(68 49 91 / 16%);
+
   min-height: 100vh;
   display: flex;
   flex-direction: column;

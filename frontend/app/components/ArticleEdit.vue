@@ -271,7 +271,7 @@ watch(mode, async () => {
   color: var(--text-primary);
   padding: 10px 20px;
   resize: none;
-  font-size: 1.6rem;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   outline: none;
   border: none;
