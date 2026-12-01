@@ -380,7 +380,7 @@ onBeforeUnmount(() => {
         :inert="!isCollapsed"
         @click="expandToolbar"
       >
-        <Icon name="iconamoon:arrow-up-2-fill" aria-hidden="true" />
+        <Icon name="iconamoon:arrow-up-2-fill" size="20" aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -424,16 +424,15 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(var(--blur-elevated));
   transition:
-    width 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    height 550ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    bottom 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-radius 220ms ease,
-    box-shadow 220ms ease;
+    width 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    bottom 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-radius 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 110ms ease;
 }
 
 .floating-toolbar.is-collapsed {
-  bottom: 0;
-  border-radius: 44px 44px 0 0;
+  bottom: calc(-18px + env(safe-area-inset-bottom));
+  border-radius: 50%;
 }
 
 .floating-toolbar-expand {
@@ -457,15 +456,16 @@ onBeforeUnmount(() => {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 140ms ease,
-    visibility 0s 140ms;
+    opacity 120ms ease,
+    visibility 0s 120ms;
 }
 
 .is-collapsed .floating-toolbar-expand {
+  padding-bottom: 18px;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition-delay: 90ms, 0s;
+  transition-delay: 200ms, 0s;
 }
 
 .floating-toolbar-expand:focus-visible {
@@ -622,9 +622,10 @@ onBeforeUnmount(() => {
   opacity: 1;
   visibility: visible;
   transition:
-    height 230ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    padding 230ms ease,
-    opacity 140ms ease;
+    height 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    padding 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 150ms ease 160ms,
+    visibility 0s 160ms;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -634,11 +635,12 @@ onBeforeUnmount(() => {
 }
 
 .is-collapsed .floating-toolbar-bar {
-  height: calc(24px + env(safe-area-inset-bottom));
+  height: 42px;
   padding: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition-delay: 0s, 0s, 0s, 150ms;
 }
 
 .floating-toolbar-button:active {
