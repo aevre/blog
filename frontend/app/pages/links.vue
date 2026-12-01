@@ -77,7 +77,7 @@ useAddClassOnIntersect(linkCards, "is-visible");
 
 .submit-link-tips {
   position: relative;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
   border-radius: 10px;
   box-shadow: var(--shadow-sm);
@@ -96,8 +96,8 @@ useAddClassOnIntersect(linkCards, "is-visible");
     width: 100px;
     padding: 0 1.5rem;
     height: 30px;
-    background: var(--button-primary-bg);
-    color: var(--button-primary-text);
+    background: var(--color-action-primary);
+    color: var(--color-action-on-primary);
     border-radius: var(--radius-sm);
 
     &:hover {

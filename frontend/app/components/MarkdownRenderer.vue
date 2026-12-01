@@ -189,7 +189,7 @@ watch(
 :deep(blockquote) {
   border-radius: 8px;
   padding: 16px 20px;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   position: relative;
   border-left: none;
   margin: 1.5rem 0;

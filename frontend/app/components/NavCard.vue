@@ -52,8 +52,8 @@ const route = useRoute();
     }
 
     .active {
-      background: var(--button-primary-bg);
-      color: var(--button-primary-text);
+      background: var(--color-action-primary);
+      color: var(--color-action-on-primary);
       font-weight: var(--font-weight-semibold);
 
       &:hover {

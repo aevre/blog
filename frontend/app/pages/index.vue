@@ -103,11 +103,11 @@ watch(page, () => {
 
 .pagination-item {
   margin: 0 8px;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   min-width: 32px;
   min-height: 32px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--color-border-subtle);
   padding: 8px;
   color: var(--color-text-primary);
   box-shadow: var(--shadow-sm);
@@ -115,16 +115,16 @@ watch(page, () => {
   font-weight: bold;
 
   &:hover {
-    background-color: var(--card-bg-hover);
+    background-color: var(--color-surface-elevated);
   }
 
   &:active {
-    background-color: var(--card-bg-active);
+    background-color: var(--color-surface-elevated);
   }
 
   &.active {
-    background-color: var(--button-primary-bg);
-    color: var(--button-primary-text);
+    background-color: var(--color-action-primary);
+    color: var(--color-action-on-primary);
   }
 }
 </style>

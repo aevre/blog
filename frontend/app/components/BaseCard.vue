@@ -9,9 +9,9 @@
 <style lang="less" scoped>
 .card {
   position: relative;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--color-border-subtle);
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
   transition:

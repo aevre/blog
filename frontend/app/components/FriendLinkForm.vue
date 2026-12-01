@@ -191,14 +191,14 @@ async function handleSubmit() {
 }
 
 .input:focus {
-  border-color: var(--input-border-focus);
+  border-color: var(--color-border-focus);
 }
 
 .submit-btn {
   display: block;
   padding: 8px 12px;
-  background: var(--button-primary-bg);
-  color: var(--button-primary-text);
+  background: var(--color-action-primary);
+  color: var(--color-action-on-primary);
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color var(--duration-normal) var(--ease-standard);

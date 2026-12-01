@@ -46,7 +46,7 @@ const { $ts } = useI18n();
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  background: var(--card-bg);
+  background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
   height: 140px;
   padding: 20px;

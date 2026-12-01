@@ -138,7 +138,7 @@ onMounted(() => {
     top: 2px;
     width: calc(50% - 3px);
     height: calc(100% - 4px);
-    background: var(--button-primary-bg);
+    background: var(--color-action-primary);
     z-index: 0;
     border-radius: 6px;
     transition: transform 0.3s ease-in-out;
@@ -167,7 +167,7 @@ onMounted(() => {
   transition: color 0.3s ease;
 
   &.active {
-    color: var(--button-primary-text);
+    color: var(--color-action-on-primary);
   }
 }
 

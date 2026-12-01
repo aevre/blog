@@ -233,10 +233,14 @@ const summarize = async () => {
 onBeforeUnmount(() => {
   closeSSE();
 });
+
+const drawerOpen = ref(false);
 </script>
 
 <template>
   <div class="container">
+    <BaseDrawer v-model:open="drawerOpen" />
+    <button @click="drawerOpen = !drawerOpen">click</button>
     <textarea v-model="content" class="content-input" placeholder="请输入需要摘要的内容" />
 
     <button class="submit-btn" :disabled="loading" @click="summarize">
@@ -254,7 +258,7 @@ onBeforeUnmount(() => {
   width: 100%;
   min-height: 100vh;
   padding: 40px;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -276,7 +280,7 @@ onBeforeUnmount(() => {
   white-space: pre-wrap;
   text-align: left;
   padding: 16px;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--color-border-default);
   min-height: 120px;
 }
 </style>

@@ -81,7 +81,7 @@ const togglePasswordVisibility = () => {
     box-shadow var(--duration-normal) var(--ease-standard);
 
   &:focus-within {
-    border-color: var(--input-border-focus);
+    border-color: var(--color-border-focus);
   }
 
   &:has(.base-input-field:focus-visible) {
