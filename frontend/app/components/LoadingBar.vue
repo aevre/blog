@@ -14,7 +14,7 @@ const { isVisible = true } = defineProps<{ isVisible?: boolean }>();
 .loading {
   position: fixed;
   top: 0;
-  z-index: 10000;
+  z-index: var(--z-toast);
   height: 3px;
   width: 100%;
   animation: change-bar 2.25s infinite 0.75s;
@@ -44,7 +44,7 @@ const { isVisible = true } = defineProps<{ isVisible?: boolean }>();
 
 .loading-bar-enter-active,
 .loading-bar-leave-active {
-  transition: all 0.4s;
+  transition: opacity var(--duration-normal) var(--ease-standard);
 }
 
 .loading-bar-enter-from,
@@ -89,6 +89,18 @@ const { isVisible = true } = defineProps<{ isVisible?: boolean }>();
 
   100% {
     transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading,
+  .loading .bar,
+  .loading .bar::before {
+    animation: none;
+  }
+
+  .loading .bar::before {
+    transform: scaleX(1);
   }
 }
 </style>

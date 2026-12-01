@@ -3,7 +3,7 @@
     "name": "My Blog",
     "description": "Welcome to my personal website"
   },
-  "navbar": { "home": "Home", "about": "About", "links": "Friends" },
+  "navbar": { "home": "Home", "about": "About", "links": "Friends", "openMenu": "Open navigation menu", "closeMenu": "Close navigation menu" },
   "themeControl": {
     "themeMode": "Theme Mode",
     "light": "Light",

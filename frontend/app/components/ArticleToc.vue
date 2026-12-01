@@ -119,8 +119,8 @@ const handleTocClick = (id: string) => {
 
   .toc-item.active &,
   .toc-item.active &:hover {
-    color: var(--brand-primary);
-    font-weight: 600;
+    color: var(--color-text-link);
+    font-weight: var(--font-weight-semibold);
   }
 }
 </style>

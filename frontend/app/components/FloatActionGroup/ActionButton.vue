@@ -21,19 +21,21 @@ const { height = 30, icon } = defineProps<{
   display: flex;
   justify-content: center;
   align-items: center;
-  background: var(--bg-nav-base);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
-  border: 1px solid var(--border-color-nav);
+  border: 1px solid var(--color-border-subtle);
   width: 100%;
-  border-radius: var(--radius-nav);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-nav);
   cursor: pointer;
-  transition: var(--transition-nav);
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
   overflow: hidden;
 }
 
 .icon {
   position: relative;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 </style>

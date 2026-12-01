@@ -235,9 +235,9 @@ onBeforeUnmount(() => {
 <style lang="less" scoped>
 .tooltip {
   position: fixed;
-  font-size: 1.4rem;
-  line-height: 1.2;
-  z-index: 9999;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-ui);
+  z-index: var(--z-tooltip);
   transform-origin: bottom center;
   padding: 10px;
 }
@@ -249,22 +249,19 @@ onBeforeUnmount(() => {
 
 .tooltip-content {
   padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  background-color: var(--tooltip-bg);
+  border-radius: var(--radius-sm);
+  background-color: var(--tooltip-surface);
   backdrop-filter: blur(var(--blur-elevated));
-  border: 1px solid var(--tooltip-border-color, var(--border-default));
-  color: var(--text-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   box-shadow: var(--shadow-sm);
   position: relative;
   pointer-events: auto;
 
   --arrow-size: 8px;
   --arrow-border: calc(var(--arrow-size) + 1px);
-  --arrow-color: var(--tooltip-arrow-color, var(--tooltip-bg, var(--bg-card-base)));
-  --arrow-border-color: var(
-    --tooltip-arrow-border-color,
-    var(--tooltip-border-color, var(--border-default))
-  );
+  --arrow-color: var(--tooltip-surface);
+  --arrow-border-color: var(--color-border-subtle);
   --arrow-inset-fix: 1px;
 }
 
@@ -345,7 +342,7 @@ onBeforeUnmount(() => {
 
 .tooltip-fader-enter-active,
 .tooltip-fader-leave-active {
-  transition: opacity 0.1s ease;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
 .tooltip-fader-enter-from,

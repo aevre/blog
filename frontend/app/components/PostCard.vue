@@ -40,9 +40,9 @@ useAddClassOnIntersect(postCardRef, "show");
 .post-card {
   height: 260px;
   width: 100%;
-  margin: 10px 0;
+  margin: var(--space-3) 0;
   opacity: 0;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
   transform: translateY(50px);
   transition:
     opacity 0.5s ease-out,
@@ -63,12 +63,12 @@ useAddClassOnIntersect(postCardRef, "show");
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--bg-card-base);
+  background: var(--card-bg);
   backdrop-filter: blur(var(--blur-surface));
   box-shadow: var(--shadow-card-base);
-  border: 1px solid var(--border-color-card);
+  border: 1px solid var(--card-border);
   transition:
     color 0.5s ease,
     box-shadow 0.3s ease,
@@ -77,9 +77,9 @@ useAddClassOnIntersect(postCardRef, "show");
   .cover {
     height: calc(100% - 65px);
     width: 100%;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    background: var(--bg-surface-muted);
+    background: var(--color-surface-inset);
     transition:
       transform 0.5s ease,
       height 0.5s ease;
@@ -96,7 +96,7 @@ useAddClassOnIntersect(postCardRef, "show");
   .title {
     position: absolute;
     padding: 4px 10px;
-    background: var(--bg-card-title);
+    background: var(--color-surface-elevated);
     backdrop-filter: blur(var(--blur-surface));
     border: 1px solid var(--border-glass);
     border-radius: 6px;
@@ -105,7 +105,7 @@ useAddClassOnIntersect(postCardRef, "show");
   .date {
     top: 20px;
     left: 20px;
-    font-size: 1.2rem;
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
@@ -116,7 +116,8 @@ useAddClassOnIntersect(postCardRef, "show");
     left: 20px;
     width: max-content;
     max-width: 90%;
-    font-size: 1.8rem;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -130,16 +131,16 @@ useAddClassOnIntersect(postCardRef, "show");
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
-    height: 55px;
-    font-size: 1.5rem;
-    line-height: 27.5px;
-    letter-spacing: 2px;
-    padding: 5px 10px;
+    height: 65px;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--tracking-normal);
+    padding: var(--space-2) var(--space-3);
   }
 
   &:hover {
-    box-shadow: var(--shadow-card-hover);
-    border-color: var(--border-color-card-hover);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-default);
 
     .cover {
       transform: scale(1.1);
@@ -159,7 +160,7 @@ useAddClassOnIntersect(postCardRef, "show");
 @media (width <= 768px) {
   .post-card-link {
     .title {
-      font-size: 1.5rem;
+      font-size: var(--font-size-base);
       left: 10px;
       bottom: 75px;
       padding: 5px 8px;
@@ -168,7 +169,7 @@ useAddClassOnIntersect(postCardRef, "show");
     .date {
       top: 10px;
       left: 10px;
-      font-size: 1rem;
+      font-size: var(--font-size-xs);
       padding: 3px 8px;
     }
   }

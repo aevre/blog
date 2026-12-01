@@ -164,15 +164,18 @@ const lineCount = computed(() => {
     }
 
     .publish {
-      background-color: var(--brand-primary);
+      background-color: var(--button-primary-bg);
+      color: var(--button-primary-text);
       box-shadow: var(--shadow-sm);
 
       &:hover {
-        background-color: var(--brand-hover);
+        background-color: var(--color-action-primary-hover);
+        color: var(--color-action-on-primary-hover);
       }
 
       &:active {
-        background-color: var(--brand-active);
+        background-color: var(--color-action-primary-active);
+        color: var(--color-action-on-primary-active);
       }
     }
   }

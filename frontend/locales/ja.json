@@ -3,7 +3,7 @@
     "name": "私のブログ",
     "description": "個人ウェブサイトへようこそ"
   },
-  "navbar": { "home": "ホーム", "about": "概要", "links": "フレンド" },
+  "navbar": { "home": "ホーム", "about": "概要", "links": "フレンド", "openMenu": "ナビゲーションメニューを開く", "closeMenu": "ナビゲーションメニューを閉じる" },
   "themeControl": {
     "themeMode": "テーマモード",
     "light": "ライト",

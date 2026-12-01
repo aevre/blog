@@ -26,4 +26,11 @@ export interface ThemeColors {
   onPrimary: string;
   onPrimaryHover: string;
   onPrimaryActive: string;
+  actionPrimary: string;
+  actionHover: string;
+  actionActive: string;
+  onAction: string;
+  onActionHover: string;
+  onActionActive: string;
+  link: string;
 }

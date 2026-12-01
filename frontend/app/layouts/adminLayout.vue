@@ -43,7 +43,7 @@ const handleToggle = () => {
   width: 100%;
   height: 100vh;
   display: flex;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 
 .right {
@@ -69,10 +69,10 @@ const handleToggle = () => {
 
 .header {
   position: relative;
-  height: var(--header-height);
+  height: var(--layout-header-height);
   flex-shrink: 0;
-  border-bottom: 1px solid var(--border-default);
-  background: var(--bg-nav-base);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   display: flex;
   align-items: center;
@@ -85,12 +85,12 @@ const handleToggle = () => {
     justify-content: center;
     align-items: center;
     padding: 10px;
-    color: var(--text-primary);
-    border-radius: 8px;
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
     transition: background 0.2s ease;
 
     &:hover {
-      background: var(--bg-interactive-hover);
+      background: var(--color-interactive-hover);
     }
   }
 }

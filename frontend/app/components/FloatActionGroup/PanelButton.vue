@@ -38,23 +38,25 @@ onClickOutside(panelContent, (event) => {
 }
 
 .icon {
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 
 .action-button {
-  background: var(--bg-nav-base);
+  background: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   position: relative;
-  border-radius: var(--radius-nav);
+  border-radius: var(--radius-lg);
   width: 100%;
   height: 40px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid var(--border-color-nav);
+  border: 1px solid var(--color-border-subtle);
   cursor: pointer;
   box-shadow: var(--shadow-nav);
-  transition: var(--transition-nav);
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
   overflow: hidden;
 }
 
