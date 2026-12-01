@@ -266,17 +266,17 @@ const beforeLeave = (el: Element) => {
   }
 
   &--small {
-    font-size: 1.4rem;
+    font-size: var(--font-size-sm);
     padding: 6px 10px;
   }
 
   &--medium {
-    font-size: 1.6rem;
+    font-size: var(--font-size-base);
     padding: 8px 12px;
   }
 
   &--large {
-    font-size: 1.8rem;
+    font-size: var(--font-size-lg);
     padding: 10px 14px;
   }
 }

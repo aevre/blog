@@ -1,5 +1,11 @@
 export type PostStatus = "draft" | "published" | "archived";
 
+export interface PostTaxonomy {
+  id: number;
+  name: string;
+  slug: string;
+}
+
 export interface PostMeta {
   id: number;
   cover: string;
@@ -9,8 +15,8 @@ export interface PostMeta {
   updatedAt: string;
   readTimeMinutes: number;
   viewCount: number;
-  tags: Array<unknown>;
-  categories: Array<unknown>;
+  tags: PostTaxonomy[];
+  categories: PostTaxonomy[];
 }
 
 export interface Post extends PostMeta {

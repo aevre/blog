@@ -44,7 +44,7 @@ const route = useRoute();
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.2s ease;
-      font-size: 1.5rem;
+      font-size: var(--font-size-sm);
 
       &:hover {
         background: var(--color-interactive-hover);

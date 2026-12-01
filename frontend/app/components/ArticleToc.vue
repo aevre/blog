@@ -101,9 +101,9 @@ const handleTocClick = (id: string) => {
   overflow: hidden;
   padding: 7px 9px 7px 0;
   color: var(--color-text-secondary);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.45;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-ui);
   text-decoration: none;
   text-overflow: ellipsis;
   overflow-wrap: anywhere;
@@ -114,7 +114,7 @@ const handleTocClick = (id: string) => {
   }
 
   .toc-item-root & {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
   }
 
   .toc-item.active &,

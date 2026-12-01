@@ -1,17 +1,31 @@
 <script setup lang="ts">
+import type { PostTaxonomy } from "~/types/post";
+
 interface Props {
   title: string;
   summary?: string;
   cover?: string;
   date?: string;
   url: string;
+  readTimeMinutes?: number;
+  viewCount?: number;
+  categories?: PostTaxonomy[];
+  tags?: PostTaxonomy[];
 }
 
-const { title, summary = "", cover = "", date = "1970-01-01", url } = defineProps<Props>();
+const {
+  title,
+  summary = "",
+  cover = "",
+  date = "1970-01-01",
+  url,
+  readTimeMinutes = 0,
+  viewCount = 0,
+  categories = [],
+  tags = [],
+} = defineProps<Props>();
 
-const updatedAt = computed(() => {
-  return `上次更新于 ${formatDate(date, "YYYY-MM-DD")}`;
-});
+const updatedAt = computed(() => `上次更新于 ${formatDate(date, "YYYY-MM-DD")}`);
 
 const postCardRef = useTemplateRef<HTMLElement>("post-card");
 const isVisible = ref(false);
@@ -20,27 +34,46 @@ useAddClassOnIntersect(postCardRef, "show");
 </script>
 
 <template>
-  <div ref="post-card" class="post-card" :class="{ show: isVisible }">
+  <article ref="post-card" class="post-card" :class="{ show: isVisible }">
     <NuxtLinkLocale :to="url" class="post-card-link">
       <div class="cover">
-        <NuxtImg :src="cover" />
+        <NuxtImg v-if="cover" :src="cover" alt="" />
+        <span class="date">
+          <Icon name="fluent:clock-12-regular" />
+          {{ updatedAt }}
+        </span>
       </div>
-
-      <div class="date">
-        <Icon name="fluent:clock-12-regular" />
-        <span>{{ updatedAt }}</span>
+      <div class="details">
+        <h2 class="title" :title="title">{{ title }}</h2>
+        <p v-if="summary" class="summary">{{ summary }}</p>
+        <div class="post-meta">
+          <span v-if="categories.length || tags.length" class="taxonomy-list">
+            <span v-for="category in categories" :key="category.id" class="category">
+              <Icon name="fluent:folder-20-regular" />
+              {{ category.name }}
+            </span>
+            <span v-for="tag in tags" :key="tag.id" class="tag">#{{ tag.name }}</span>
+          </span>
+          <span class="stats-list">
+            <span v-if="readTimeMinutes > 0" class="meta-item">
+              <Icon name="fluent:book-clock-20-regular" />
+              阅读 {{ readTimeMinutes }} 分钟
+            </span>
+            <span class="meta-item">
+              <Icon name="fluent:eye-20-regular" />
+              {{ viewCount }} 次浏览
+            </span>
+          </span>
+        </div>
       </div>
-      <div class="title" :title="title">{{ title }}</div>
-      <div class="summary" :title="summary">{{ summary }}</div>
     </NuxtLinkLocale>
-  </div>
+  </article>
 </template>
 
 <style lang="less" scoped>
 .post-card {
-  height: 260px;
   width: 100%;
-  margin: var(--space-3) 0;
+  margin: var(--space-4) 0;
   opacity: 0;
   color: var(--color-text-primary);
   transform: translateY(50px);
@@ -60,118 +93,149 @@ useAddClassOnIntersect(postCardRef, "show");
 
 .post-card-link {
   display: block;
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-lg);
   overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius-lg);
   background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
-  box-shadow: var(--shadow-sm);
   border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-sm);
   transition:
-    color 0.5s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+    box-shadow var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard),
+    transform var(--duration-normal) var(--ease-standard);
 
-  .cover {
-    height: calc(100% - 65px);
+}
+
+.cover {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+  background: var(--color-surface-inset);
+
+  img {
     width: 100%;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--color-surface-inset);
-    transition:
-      transform 0.5s ease,
-      height 0.5s ease;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-  }
-
-  .date,
-  .title {
-    position: absolute;
-    padding: 4px 10px;
-    background: var(--color-surface-elevated);
-    backdrop-filter: blur(var(--blur-surface));
-    border: 1px solid var(--color-border-subtle);
-    border-radius: 6px;
-  }
-
-  .date {
-    top: 20px;
-    left: 20px;
-    font-size: var(--font-size-xs);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .title {
-    bottom: 85px;
-    left: 20px;
-    width: max-content;
-    max-width: 90%;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: bottom 0.5s ease;
-  }
-
-  .summary {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    line-clamp: 2;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: 100%;
-    height: 65px;
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-body);
-    letter-spacing: var(--tracking-normal);
-    padding: var(--space-2) var(--space-3);
-  }
-
-  &:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-border-default);
-
-    .cover {
-      transform: scale(1.1);
-      height: 100%;
-
-      img {
-        transform: scale(1.05);
-      }
-    }
-
-    .title {
-      bottom: 20px;
-    }
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-standard);
   }
 }
 
-@media (width <= 768px) {
-  .post-card-link {
-    .title {
-      font-size: var(--font-size-base);
-      left: 10px;
-      bottom: 75px;
-      padding: 5px 8px;
-    }
+.post-card-link:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-nav-accent);
+  transform: translateY(-3px);
 
-    .date {
-      top: 10px;
-      left: 10px;
-      font-size: var(--font-size-xs);
-      padding: 3px 8px;
-    }
+  .cover img {
+    transform: scale(1.04);
+  }
+}
+
+.date {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+  backdrop-filter: blur(var(--blur-surface));
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  display: table;
+  max-width: 100%;
+  margin: calc(-1 * var(--space-4)) 0 var(--space-4);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+  backdrop-filter: blur(var(--blur-surface));
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: flow-root;
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.taxonomy-list,
+.stats-list {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stats-list {
+  margin-left: auto;
+}
+
+.category,
+.tag {
+  color: var(--color-text-primary);
+  background: var(--color-interactive-hover);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+@media (width <= 768px) {
+  .cover {
+    height: 190px;
+  }
+
+  .date {
+    top: var(--space-2);
+    left: var(--space-2);
+  }
+
+  .title {
+    font-size: var(--font-size-xl);
+  }
+
+  .details {
+    padding: 0 var(--space-3) var(--space-3);
   }
 }
 </style>

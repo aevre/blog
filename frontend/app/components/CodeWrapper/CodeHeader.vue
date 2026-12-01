@@ -20,7 +20,7 @@ const { code, lang } = defineProps<Props>();
 .code-header {
   display: flex;
   align-items: center;
-  padding: 0 1.5rem;
+  padding: 0 15px;
 }
 
 .copy-btn {

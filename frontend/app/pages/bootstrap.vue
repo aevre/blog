@@ -238,7 +238,7 @@ const initialize = async () => {
 .setup {
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 8rem 2.4rem;
+  padding: 80px 24px;
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-weight: var(--font-weight-regular);
@@ -251,50 +251,50 @@ const initialize = async () => {
 
 .container {
   width: 100%;
-  max-width: 64rem;
+  max-width: 640px;
 }
 
 .header {
-  margin-bottom: 3.2rem;
+  margin-bottom: 32px;
 }
 
 .brand-mark {
-  width: 3.2rem;
-  height: 3.2rem;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   color: var(--color-action-on-primary);
   background: var(--color-accent);
-  border-radius: 0.8rem;
-  font-size: 1.5rem;
-  font-weight: 600;
+  border-radius: 8px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
 }
 
 .title {
   h1 {
-    margin: 0 0 0.8rem;
+    margin: 0 0 8px;
     color: var(--color-text-primary);
-    font-size: 3.2rem;
-    line-height: 1.2;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-semibold);
     letter-spacing: -0.02em;
   }
 
   p {
     margin: 0;
     color: var(--color-text-secondary);
-    font-size: 1.5rem;
+    font-size: var(--font-size-base);
   }
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
+  gap: 16px;
 }
 
 .form-card {
-  padding: 2.4rem;
+  padding: 24px;
   background: var(--color-surface-default);
   backdrop-filter: blur(var(--blur-surface));
   border: 1px solid var(--color-border-subtle);
@@ -308,53 +308,53 @@ const initialize = async () => {
 }
 
 .form-card-header {
-  margin-bottom: 2.4rem;
+  margin-bottom: 24px;
 
   h2 {
-    margin: 0 0 0.4rem;
+    margin: 0 0 4px;
     color: var(--color-text-primary);
-    font-size: 1.8rem;
-    line-height: 1.4;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-heading);
+    font-weight: var(--font-weight-semibold);
   }
 
   p {
     margin: 0;
     color: var(--color-text-secondary);
-    font-size: 1.4rem;
+    font-size: var(--font-size-sm);
   }
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 1.6rem;
+  gap: 20px 16px;
 }
 
 .field {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 7px;
 
   label {
     color: var(--color-text-primary);
-    font-size: 1.4rem;
-    font-weight: 500;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
   }
 
   input,
   textarea {
     width: 100%;
     box-sizing: border-box;
-    padding: 1rem 1.2rem;
+    padding: 10px 12px;
     color: var(--color-text-primary);
     background: var(--color-surface-default);
     border: 1px solid var(--color-border-default);
-    border-radius: 0.8rem;
+    border-radius: 8px;
     outline: none;
     font: inherit;
-    font-size: 1.4rem;
+    font-size: var(--font-size-sm);
     transition:
       border-color 0.2s ease,
       box-shadow 0.2s ease,
@@ -382,7 +382,7 @@ const initialize = async () => {
   }
 
   textarea {
-    min-height: 10rem;
+    min-height: 100px;
     resize: vertical;
   }
 }
@@ -394,22 +394,22 @@ const initialize = async () => {
 .field-hint,
 .field-optional {
   color: var(--color-text-tertiary);
-  font-size: 1.2rem;
-  font-weight: 400;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
 }
 
 .field-optional {
-  margin-left: 0.4rem;
+  margin-left: 4px;
 }
 
 .form-error {
   margin: 0;
-  padding: 1rem 1.2rem;
+  padding: 10px 12px;
   color: var(--color-status-danger);
   background: var(--color-status-danger-bg);
   border: 1px solid color-mix(in srgb, var(--color-status-danger) 20%, transparent);
-  border-radius: 0.8rem;
-  font-size: 1.4rem;
+  border-radius: 8px;
+  font-size: var(--font-size-sm);
 }
 
 .form-actions {
@@ -418,14 +418,14 @@ const initialize = async () => {
 }
 
 .submit {
-  min-width: 12rem;
-  padding: 1rem 1.8rem;
+  min-width: 120px;
+  padding: 10px 18px;
   color: var(--color-action-on-primary);
   background: var(--color-action-primary);
   border: 1px solid var(--color-action-primary);
-  border-radius: 0.8rem;
+  border-radius: 8px;
   font: inherit;
-  font-size: 1.4rem;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -458,25 +458,25 @@ const initialize = async () => {
 }
 
 .footer {
-  margin-top: 2.4rem;
+  margin-top: 24px;
   color: var(--color-text-tertiary);
-  font-size: 1.2rem;
+  font-size: var(--font-size-xs);
   text-align: center;
 }
 
 @media (width < 640px) {
   .setup {
-    padding: 4rem 1.6rem;
+    padding: 40px 16px;
   }
 
   .title {
     h1 {
-      font-size: 2.8rem;
+      font-size: var(--font-size-3xl);
     }
   }
 
   .form-card {
-    padding: 2rem;
+    padding: 20px;
   }
 
   .form-grid {

@@ -86,7 +86,7 @@ useAddClassOnIntersect(linkCards, "is-visible");
 
   li {
     list-style: none;
-    padding-left: 2rem;
+    padding-left: 20px;
   }
 
   .submit-link-button {
@@ -94,7 +94,7 @@ useAddClassOnIntersect(linkCards, "is-visible");
     position: relative;
     margin-left: auto;
     width: 100px;
-    padding: 0 1.5rem;
+    padding: 0 15px;
     height: 30px;
     background: var(--color-action-primary);
     color: var(--color-action-on-primary);
@@ -151,8 +151,8 @@ useAddClassOnIntersect(linkCards, "is-visible");
 
 .name {
   text-align: center;
-  font-size: 1.25em;
-  line-height: 2em;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-heading);
 }
 
 .description-container {
@@ -167,6 +167,7 @@ useAddClassOnIntersect(linkCards, "is-visible");
   line-clamp: 3;
   -webkit-line-clamp: 3;
   color: var(--color-text-secondary);
-  font-size: 0.925em;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
 }
 </style>

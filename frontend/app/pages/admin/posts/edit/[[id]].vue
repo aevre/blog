@@ -104,7 +104,7 @@ const lineCount = computed(() => {
 .title-input {
   height: 100%;
   border: none;
-  font-size: 2rem;
+  font-size: var(--font-size-xl);
   width: 100%;
 
   &:focus-within {
@@ -128,7 +128,7 @@ const lineCount = computed(() => {
   .detail {
     flex-grow: 1;
     line-height: 50px;
-    font-size: 1.4rem;
+    font-size: var(--font-size-sm);
   }
 
   .actions {

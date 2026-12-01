@@ -69,8 +69,8 @@ const formData = ref({
   align-items: center;
 
   label {
-    width: 6rem;
-    font-size: 1.75rem;
+    width: 60px;
+    font-size: var(--font-size-lg);
   }
 }
 
@@ -78,7 +78,7 @@ const formData = ref({
   width: 100%;
   height: 40px;
   color: var(--color-text-primary);
-  margin-left: 1rem;
+  margin-left: 10px;
   font-weight: 700;
   border-radius: 8px;
   background: var(--color-surface-muted);

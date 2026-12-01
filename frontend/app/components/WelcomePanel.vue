@@ -40,14 +40,19 @@ const handleDownArrowClick = () => {
 <style lang="less" scoped>
 .welcome {
   width: 100%;
-  height: 100vh;
+  min-height: 100svh;
   position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.welcome-content {
+  width: min(92%, 680px);
 }
 
 .introduction {
-  height: calc(100vh - 60px);
-  max-width: 600px;
-  width: 95%;
+  min-height: calc(100svh - 120px);
+  width: 100%;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -68,7 +73,7 @@ const handleDownArrowClick = () => {
   .avatar-image {
     width: 100px;
     height: 100px;
-    border: 3px solid var(--color-action-disabled);
+    border: 4px solid rgb(255 255 255 / 64%);
     border-radius: 50%;
     object-fit: cover;
     animation: breathing-light 5s ease-in-out infinite;
@@ -78,21 +83,24 @@ const handleDownArrowClick = () => {
 
 .greetings {
   position: relative;
-  height: 60px;
+  min-height: 60px;
   width: 100%;
   background: var(--color-nav-surface);
-  backdrop-filter: blur(var(--blur-surface));
+  backdrop-filter: blur(var(--blur-elevated)) saturate(140%);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 12px;
-  line-height: 60px;
+  border-radius: var(--radius-pill);
+  line-height: var(--line-height-heading);
+  display: grid;
+  place-items: center;
   margin: 25px 0;
+  padding: 0 var(--space-6);
   font-family: var(--font-script);
-  font-size: 2.5rem;
+  font-size: var(--font-size-3xl);
   font-weight: 800;
   animation: fade-in-down 1s ease;
   box-shadow: var(--shadow-md);
-  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .contact-list {
@@ -112,8 +120,9 @@ const handleDownArrowClick = () => {
   left: 50%;
   cursor: pointer;
   transform: translateX(-50%);
-  color: var(--color-text-secondary);
+  color: var(--color-nav-accent);
   animation: bounce 2.5s infinite ease-in-out;
+  opacity: 0.82;
   background-color: transparent;
 }
 

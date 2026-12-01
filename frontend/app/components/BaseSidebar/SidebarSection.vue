@@ -31,7 +31,7 @@ const { section, collapsed = false, openKeys } = defineProps<Props>();
 
 <style lang="less" scoped>
 .section-title {
-  font-size: 1.2rem;
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
   margin: 10px 0;
 }

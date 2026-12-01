@@ -51,60 +51,38 @@ const items = computed<MenuItem[]>(() => {
   align-items: center;
   width: max-content;
   list-style: none;
-  gap: 10px;
+  gap: var(--space-1);
 
   .nav-item {
-    height: 100%;
-
     a {
-      width: 100%;
-      height: 100%;
+      min-height: 38px;
       display: flex;
       color: var(--color-text-primary);
       position: relative;
       align-items: center;
-      transition: color 0.3s ease-in-out;
-      padding: 0 2px;
-
-      &::after {
-        content: "";
-        position: absolute;
-        height: 6px;
-        border-radius: 10px;
-        width: 0;
-        background-color: var(--color-nav-accent);
-        bottom: 10px;
-        transition: width 0.3s ease-in-out;
-      }
-
-      &:active {
-        color: var(--color-text-primary);
-      }
+      gap: var(--space-1);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-md);
+      transition: background-color var(--duration-normal) var(--ease-standard);
 
       &:hover {
-        color: var(--color-text-primary);
+        background-color: var(--color-interactive-hover);
       }
 
-      &:hover::after {
-        width: 100%;
-      }
-
-      :deep(.svg-icon) {
-        transition: color 0.3s ease-in-out;
-      }
-
-      &:hover:deep(.svg-icon) {
-        color: var(--color-text-primary);
-      }
-
-      &:active::after {
+      &.router-link-active::after {
+        content: "";
+        position: absolute;
+        bottom: 2px;
+        left: 50%;
+        width: 18px;
+        height: 2px;
+        border-radius: var(--radius-pill);
         background-color: var(--color-nav-accent);
+        transform: translateX(-50%);
       }
 
       .icon {
-        height: 100%;
         display: flex;
-        justify-content: center;
         align-items: center;
       }
     }

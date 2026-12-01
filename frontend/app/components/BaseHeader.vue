@@ -24,16 +24,16 @@ const { isSticky = false } = defineProps<Props>();
 
 .header-container {
   position: relative;
-  max-width: 1000px;
+  max-width: 1120px;
   margin: auto;
-  background: var(--color-surface-elevated);
-  backdrop-filter: blur(var(--blur-elevated));
+  background: var(--color-nav-surface);
+  backdrop-filter: blur(var(--blur-elevated)) saturate(140%);
   border: 1px solid var(--color-border-subtle);
   overflow: hidden;
-  width: calc(100% - 40px);
-  height: var(--layout-header-height);
-  top: 25px;
-  border-radius: 15px;
+  width: calc(100% - 64px);
+  height: 64px;
+  top: 20px;
+  border-radius: var(--radius-pill);
   transition:
     top 0.5s ease,
     width 0.5s ease,
@@ -46,7 +46,7 @@ const { isSticky = false } = defineProps<Props>();
   box-shadow: var(--shadow-md);
 
   &.is-sticky {
-    border-radius: 0 0 15px 15px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     top: 0;
     max-width: 100%;
     width: 100%;
@@ -57,8 +57,9 @@ const { isSticky = false } = defineProps<Props>();
   .header-container {
     max-width: 100%;
     width: 100%;
+    height: var(--layout-header-height);
     top: 0;
-    border-radius: 0;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
     &.is-sticky {
       border-radius: 0;

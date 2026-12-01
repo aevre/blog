@@ -112,9 +112,9 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   display: flex;
   justify-content: center;
   align-self: flex-start;
-  gap: var(--space-6);
+  gap: var(--space-8);
   padding: 0 var(--layout-page-gutter);
-  padding-top: 30px;
+  padding-top: var(--space-8);
 }
 
 .article-content {
@@ -124,7 +124,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   backdrop-filter: blur(var(--blur-surface));
   animation: article-show 1s ease-in-out;
   box-shadow: var(--shadow-lg);
-  padding: var(--space-8);
+  padding: var(--space-12);
   margin-top: var(--space-2);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
@@ -140,7 +140,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
   background-color: var(--color-surface-elevated);
   backdrop-filter: blur(var(--blur-elevated));
   box-shadow: var(--shadow-md);
-  padding: var(--space-4);
+  padding: var(--space-6);
   margin-top: var(--space-2);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
@@ -159,7 +159,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
     cursor: pointer;
 
     .title {
-      font-size: 2rem;
+      font-size: var(--font-size-xl);
     }
 
     .icon {

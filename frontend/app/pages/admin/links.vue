@@ -57,7 +57,7 @@ const { $ts } = useI18n();
     scale 0.2s ease-in-out;
 
   .data {
-    font-size: 3rem;
+    font-size: var(--font-size-3xl);
     font-weight: 700;
   }
 
