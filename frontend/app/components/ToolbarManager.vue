@@ -15,7 +15,7 @@ const items = computed<ToolbarItem[]>(() =>
     })),
 );
 
-const scrollCollapsed = ref(false);
+const scrollCollapsed = ref(true);
 
 function handleAction(item: Extract<ToolbarItem, { type: "action" }>) {
   const context: ToolbarContext = {
@@ -44,12 +44,6 @@ function handleScroll() {
   const y = getScrollY();
   const delta = y - lastY;
   lastY = y;
-
-  if (y <= 64) {
-    scrollCollapsed.value = false;
-    distance = 0;
-    return;
-  }
 
   if (delta === 0) return;
 
