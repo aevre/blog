@@ -1,6 +1,6 @@
 import tinycolor from "tinycolor2";
 import { nextTick } from "vue";
-import type { ThemeColors, ThemeMode } from "~/types/theme";
+import type { ThemeColors } from "~/types/theme";
 
 interface BrandScale {
   brand50: string;
@@ -89,21 +89,17 @@ export function generateThemeColors(baseColor: string, mode: ThemeMode): ThemeCo
 
   return {
     ...scale,
-    primary: scale.brand500,
-    hover: hover.toHexString(),
-    active: active.toHexString(),
-    disabled: disabled.toHexString(),
-    bg: scale.brand50,
-    onPrimary: textOn(scale.brand500),
-    onPrimaryHover: textOn(hover.toHexString()),
-    onPrimaryActive: textOn(active.toHexString()),
+    actionDisabled: disabled.toHexString(),
+    accentHover: actionHover,
     actionPrimary,
-    actionHover,
-    actionActive,
-    onAction: textOn(actionPrimary),
-    onActionHover: textOn(actionHover),
-    onActionActive: textOn(actionActive),
-    link,
+    actionPrimaryHover: actionHover,
+    actionPrimaryActive: actionActive,
+    actionOnPrimary: textOn(actionPrimary),
+    actionOnPrimaryHover: textOn(actionHover),
+    actionOnPrimaryActive: textOn(actionActive),
+    textLink: link,
+    scrollbarThumbHover: actionHover,
+    scrollbarThumbActive: actionActive,
   };
 }
 
@@ -123,23 +119,24 @@ export function applyThemeColorsToCSSVars(colors: ThemeColors) {
   root.style.setProperty("--brand-900", colors.brand900);
 
   // Semantic brand tokens
-  root.style.setProperty("--color-action-disabled", colors.disabled);
-  root.style.setProperty("--color-accent-hover", colors.hover);
+  root.style.setProperty("--color-action-disabled", colors.actionDisabled);
+  root.style.setProperty("--color-accent-hover", colors.accentHover);
   root.style.setProperty("--color-action-primary", colors.actionPrimary);
-  root.style.setProperty("--color-action-primary-hover", colors.actionHover);
-  root.style.setProperty("--color-action-primary-active", colors.actionActive);
-  root.style.setProperty("--color-action-on-primary", colors.onAction);
-  root.style.setProperty("--color-action-on-primary-hover", colors.onActionHover);
-  root.style.setProperty("--color-action-on-primary-active", colors.onActionActive);
-  root.style.setProperty("--color-text-link", colors.link);
+  root.style.setProperty("--color-action-primary-hover", colors.actionPrimaryHover);
+  root.style.setProperty("--color-action-primary-active", colors.actionPrimaryActive);
+  root.style.setProperty("--color-action-on-primary", colors.actionOnPrimary);
+  root.style.setProperty("--color-action-on-primary-hover", colors.actionOnPrimaryHover);
+  root.style.setProperty("--color-action-on-primary-active", colors.actionOnPrimaryActive);
+  root.style.setProperty("--color-text-link", colors.textLink);
 
-  root.style.setProperty("--color-scrollbar-thumb-hover", colors.hover);
-  root.style.setProperty("--color-scrollbar-thumb-active", colors.active);
+  root.style.setProperty("--color-scrollbar-thumb-hover", colors.scrollbarThumbHover);
+  root.style.setProperty("--color-scrollbar-thumb-active", colors.scrollbarThumbActive);
 }
 
 export function applyBaseThemeMode(mode: ThemeMode) {
   const root = document.documentElement;
   root.setAttribute("data-theme", mode);
+  document.documentElement.style.colorScheme = mode;
 }
 
 export interface TransitionOption {
@@ -198,15 +195,7 @@ export function withViewTransition(
   }
 }
 
-export function getInitialMode(): ThemeMode {
+export function getThemeMode(): ThemeMode {
   const themeMode = useCookie<ThemeMode>("theme-mode");
-  return themeMode.value === "dark" ? "dark" : "light";
-}
-
-export function getInitialPrimaryColor(): string {
-  // if (import.meta.server) return "#99a2ff";
-
-  const color = useCookie<string>("theme-primary-color");
-
-  return color.value ? decodeURIComponent(color.value) : "#99a2ff";
+  return themeMode.value === "system" ? "system" : themeMode.value === "light" ? "light" : "dark";
 }

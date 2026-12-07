@@ -8,6 +8,7 @@
     "themeMode": "主题模式",
     "light": "浅色",
     "dark": "深色",
+    "system": "跟随系统",
     "primaryColor": "主题色",
     "language": "语言"
   },

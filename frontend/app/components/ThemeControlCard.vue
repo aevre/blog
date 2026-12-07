@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { ThemeMode } from "~/types/theme";
+const { mode: selectedMode, setTheme, setPrimaryColor } = useTheme();
 
-const mode = storeToRefs(useThemeStore()).mode;
 const show = defineModel<boolean>("show", { required: true, default: false });
 
 const primaryColorList = [
@@ -13,16 +12,8 @@ const primaryColorList = [
   "#6b8b8b", // teal
 ];
 
-const isDark = computed(() => {
-  return mode.value === "dark";
-});
-
-const setThemeMode = (event: PointerEvent, mode: ThemeMode) => {
-  useThemeStore().setMode(mode, event.x, event.y);
-};
-
-const setPrimaryColor = (primaryColor: string) => {
-  useThemeStore().setPrimaryColor(primaryColor);
+const setThemeMode = (event: PointerEvent, nextMode: ThemeMode) => {
+  setTheme(nextMode, event.clientX, event.clientY);
 };
 
 const colorInput = useTemplateRef<HTMLInputElement>("colorInput");
@@ -47,50 +38,53 @@ onMounted(() => {
     $switchLocale(localeRef.value);
   });
 });
+
+const modeIconMap = {
+  dark: "streamline-plump-color:moon-stars",
+  light: "streamline-plump-color:sun",
+  system: "streamline-plump-color:computer-pc-desktop",
+};
 </script>
 
 <template>
-  <Transition name="test">
-    <div v-if="show" ref="themeControlCard" class="theme-control-card">
-      <p class="title">{{ $ts("themeControl.themeMode") }}</p>
-      <div :class="{ 'buttons-track': true, dark: isDark }">
-        <button
-          :class="{ 'buttons-item': true, active: !isDark }"
-          @click="(event) => setThemeMode(event, 'light')"
-        >
-          <Icon name="streamline-plump-color:sun" :size="20" />
-          {{ $ts("themeControl.light") }}
-        </button>
-        <button
-          :class="{ 'buttons-item': true, active: isDark }"
-          @click="(event) => setThemeMode(event, 'dark')"
-        >
-          <Icon name="streamline-plump-color:moon-stars" :size="20" />
-          {{ $ts("themeControl.dark") }}
-        </button>
-      </div>
-      <p class="title">{{ $ts("themeControl.primaryColor") }}</p>
-      <div class="color-picker">
-        <button
-          v-for="item in primaryColorList"
-          :key="item"
-          class="color-picker-item"
-          :style="{ background: item }"
-          @click="setPrimaryColor(item)"
-        />
-        <button class="color-picker-item" @click="colorInput?.click()">+</button>
-        <input
-          v-show="false"
-          ref="colorInput"
-          v-model="colorInputValue"
-          type="color"
-          @change="handleColorChange"
-        />
-      </div>
-      <p class="title">{{ $ts("themeControl.language") }}</p>
-      <InputSelect v-model:value="localeRef" :options style="width: 100%" />
+  <div v-if="show" ref="themeControlCard" class="theme-control-card">
+    <p class="title">{{ $ts("themeControl.themeMode") }}</p>
+    <div class="button-groups">
+      <button
+        v-for="mode in THEME_MODES"
+        :key="mode"
+        class="button"
+        :class="{
+          active: mode === selectedMode,
+        }"
+        :title="$ts(`themeControl.${mode}`)"
+        :aria-pressed="selectedMode === mode"
+        @click="(e) => setThemeMode(e, mode)"
+      >
+        <Icon :name="modeIconMap[mode]" :size="20" />
+      </button>
     </div>
-  </Transition>
+    <p class="title">{{ $ts("themeControl.primaryColor") }}</p>
+    <div class="color-picker">
+      <button
+        v-for="item in primaryColorList"
+        :key="item"
+        class="color-picker-item"
+        :style="{ background: item }"
+        @click="setPrimaryColor(item)"
+      />
+      <button class="color-picker-item" @click="colorInput?.click()">+</button>
+      <input
+        v-show="false"
+        ref="colorInput"
+        v-model="colorInputValue"
+        type="color"
+        @change="handleColorChange"
+      />
+    </div>
+    <p class="title">{{ $ts("themeControl.language") }}</p>
+    <InputSelect v-model:value="localeRef" :options style="width: 100%" />
+  </div>
 </template>
 
 <style lang="less" scoped>
@@ -102,23 +96,58 @@ onMounted(() => {
   gap: 10px;
 }
 
-.test-enter-active,
-.test-leave-active {
-  transition: all 0.3s ease-in-out;
-  transform-origin: right bottom;
-}
-
-.test-enter-from,
-.test-leave-to {
-  transform: scale(0.3);
-  opacity: 0;
-}
-
 .title {
   font-size: 12px;
   font-family: "Maple Mono", monospace;
   font-weight: 500;
   color: var(--color-text-secondary);
+}
+
+.button-groups {
+  width: 100%;
+  height: 35px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+
+  .button {
+    min-width: 0;
+    height: 100%;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-elevated);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-radius 200ms ease;
+  }
+
+  .button:hover {
+    background-color: var(--color-action-soft-hover);
+  }
+
+  .button:first-child {
+    border-radius: var(--radius-2xl) var(--radius-md) var(--radius-md) var(--radius-2xl);
+  }
+
+  .button:last-child {
+    border-radius: var(--radius-md) var(--radius-2xl) var(--radius-2xl) var(--radius-md);
+  }
+
+  .button:only-child {
+    border-radius: var(--radius-xl);
+  }
+
+  .button.active {
+    border-radius: var(--radius-2xl);
+  }
+
+  .button[aria-pressed="true"],
+  .button[aria-pressed="true"]:hover {
+    background-color: var(--color-action-primary);
+    color: var(--color-action-on-primary);
+  }
 }
 
 .buttons-track {
