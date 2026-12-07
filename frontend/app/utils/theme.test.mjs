@@ -6,18 +6,26 @@ import { generateThemeColors } from "./theme.ts";
 
 test("selected brand remains unchanged and each button state has readable text", () => {
   for (const mode of ["light", "dark"]) {
-    for (const input of ["#99a2ff", "#ffffff", "#000000", "#ff0000", "#00ff00", "#0000ff", "#777777"]) {
+    for (const input of [
+      "#99a2ff",
+      "#ffffff",
+      "#000000",
+      "#ff0000",
+      "#00ff00",
+      "#0000ff",
+      "#777777",
+    ]) {
       const colors = generateThemeColors(input, mode);
       assert.equal(colors.actionPrimary, input, `${mode}: ${input}`);
       for (const [background, foreground] of [
-        [colors.actionPrimary, colors.onAction],
-        [colors.actionHover, colors.onActionHover],
-        [colors.actionActive, colors.onActionActive],
+        [colors.actionPrimary, colors.actionOnPrimary],
+        [colors.actionPrimaryHover, colors.actionOnPrimaryHover],
+        [colors.actionPrimaryActive, colors.actionOnPrimaryActive],
       ]) {
         assert.ok(tinycolor.readability(background, foreground) >= 4.5, `${mode}: ${input}`);
       }
       assert.ok(
-        tinycolor.readability(colors.link, mode === "light" ? "#e8e7eb" : "#2a2a2f") >= 4.5,
+        tinycolor.readability(colors.textLink, mode === "light" ? "#e8e7eb" : "#2a2a2f") >= 4.5,
         `${mode}: ${input} link`,
       );
     }
@@ -25,16 +33,19 @@ test("selected brand remains unchanged and each button state has readable text",
 });
 
 test("unreadable brand links use neutral text rather than a darker hue", () => {
-  assert.equal(generateThemeColors("#99a2ff", "light").link, "#222226");
-  assert.equal(generateThemeColors("#99a2ff", "dark").link, "#99a2ff");
-  assert.equal(generateThemeColors("#0000ff", "light").link, "#0000ff");
+  assert.equal(generateThemeColors("#99a2ff", "light").textLink, "#222226");
+  assert.equal(generateThemeColors("#99a2ff", "dark").textLink, "#99a2ff");
+  assert.equal(generateThemeColors("#0000ff", "light").textLink, "#0000ff");
 });
 
 test("light brand keeps its original color with a readable foreground", () => {
   const colors = generateThemeColors("#99a2ff", "light");
   assert.equal(colors.actionPrimary, "#99a2ff");
-  assert.equal(colors.onAction, "#131317");
-  assert.notEqual(generateThemeColors("#ff0000", "light").onAction, generateThemeColors("#0000ff", "light").onAction);
+  assert.equal(colors.actionOnPrimary, "#131317");
+  assert.notEqual(
+    generateThemeColors("#ff0000", "light").actionOnPrimary,
+    generateThemeColors("#0000ff", "light").actionOnPrimary,
+  );
 });
 
 test("default static tokens agree with computed light and dark colors", () => {
@@ -47,19 +58,45 @@ test("default static tokens agree with computed light and dark colors", () => {
   ]) {
     const colors = generateThemeColors("#99a2ff", mode);
     for (const shade of [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]) {
-      assert.equal(value(lightTokens, `brand-${shade}`), colors[`brand${shade}`], `${mode} brand-${shade}`);
+      assert.equal(
+        value(lightTokens, `brand-${shade}`),
+        colors[`brand${shade}`],
+        `${mode} brand-${shade}`,
+      );
     }
     for (const [name, expected] of [
-      ["color-action-primary-hover", colors.actionHover],
-      ["color-action-primary-active", colors.actionActive],
-      ["color-action-disabled", colors.disabled],
-      ["color-accent-hover", colors.hover],
-      ["color-scrollbar-thumb-hover", colors.hover],
-      ["color-scrollbar-thumb-active", colors.active],
+      ["color-action-primary-hover", colors.actionPrimaryHover],
+      ["color-action-primary-active", colors.actionPrimaryActive],
+      ["color-action-disabled", colors.actionDisabled],
+      ["color-accent-hover", colors.accentHover],
+      ["color-scrollbar-thumb-hover", colors.scrollbarThumbHover],
+      ["color-scrollbar-thumb-active", colors.scrollbarThumbActive],
     ]) {
       assert.equal(value(semantic, name), expected, `${mode} ${name}`);
     }
   }
+});
+
+test("runtime theme fields match the applied brand token set", () => {
+  const keys = Object.keys(generateThemeColors("#99a2ff", "light")).sort();
+  const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((shade) => `brand${shade}`);
+  assert.deepEqual(
+    keys,
+    [
+      ...shades,
+      "actionDisabled",
+      "accentHover",
+      "actionPrimary",
+      "actionPrimaryHover",
+      "actionPrimaryActive",
+      "actionOnPrimary",
+      "actionOnPrimaryHover",
+      "actionOnPrimaryActive",
+      "textLink",
+      "scrollbarThumbHover",
+      "scrollbarThumbActive",
+    ].sort(),
+  );
 });
 
 test("invalid cookie color falls back to the existing brand", () => {

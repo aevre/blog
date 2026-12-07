@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { isVisible } = useLoadingBar();
+useTheme(true);
 </script>
 
 <template>

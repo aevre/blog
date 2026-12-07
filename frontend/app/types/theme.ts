@@ -1,7 +1,5 @@
-export type ThemeMode = "light" | "dark";
-
+// Runtime brand colors; static design tokens remain in tokens.less.
 export interface ThemeColors {
-  // Brand scale (50-900)
   brand50: string;
   brand100: string;
   brand200: string;
@@ -12,25 +10,15 @@ export interface ThemeColors {
   brand700: string;
   brand800: string;
   brand900: string;
-
-  // Semantic brand tokens
-  primary: string;
-  hover: string;
-  active: string;
-  disabled: string;
-
-  // Brand background
-  bg: string;
-
-  // On-brand text colors
-  onPrimary: string;
-  onPrimaryHover: string;
-  onPrimaryActive: string;
+  actionDisabled: string;
+  accentHover: string;
   actionPrimary: string;
-  actionHover: string;
-  actionActive: string;
-  onAction: string;
-  onActionHover: string;
-  onActionActive: string;
-  link: string;
+  actionPrimaryHover: string;
+  actionPrimaryActive: string;
+  actionOnPrimary: string;
+  actionOnPrimaryHover: string;
+  actionOnPrimaryActive: string;
+  textLink: string;
+  scrollbarThumbHover: string;
+  scrollbarThumbActive: string;
 }

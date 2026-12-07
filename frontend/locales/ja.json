@@ -3,11 +3,18 @@
     "name": "私のブログ",
     "description": "個人ウェブサイトへようこそ"
   },
-  "navbar": { "home": "ホーム", "about": "概要", "links": "フレンド", "openMenu": "ナビゲーションメニューを開く", "closeMenu": "ナビゲーションメニューを閉じる" },
+  "navbar": {
+    "home": "ホーム",
+    "about": "概要",
+    "links": "フレンド",
+    "openMenu": "ナビゲーションメニューを開く",
+    "closeMenu": "ナビゲーションメニューを閉じる"
+  },
   "themeControl": {
     "themeMode": "テーマモード",
     "light": "ライト",
     "dark": "ダーク",
+    "system": "システムに従う",
     "primaryColor": "テーマカラー",
     "language": "言語"
   },

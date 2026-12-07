@@ -3,11 +3,18 @@
     "name": "My Blog",
     "description": "Welcome to my personal website"
   },
-  "navbar": { "home": "Home", "about": "About", "links": "Friends", "openMenu": "Open navigation menu", "closeMenu": "Close navigation menu" },
+  "navbar": {
+    "home": "Home",
+    "about": "About",
+    "links": "Friends",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
   "themeControl": {
     "themeMode": "Theme Mode",
     "light": "Light",
     "dark": "Dark",
+    "system": "Follow system",
     "primaryColor": "Primary Color",
     "language": "Language"
   },
