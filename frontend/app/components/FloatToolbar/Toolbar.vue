@@ -14,9 +14,7 @@ interface Emits {
 
 defineOptions({ inheritAttrs: false });
 
-const collapsed = defineModel<boolean>("collapsed", {
-  default: false,
-});
+const collapsed = defineModel<boolean>("collapsed");
 
 const hovered = ref(false);
 const focused = ref(false);
@@ -404,7 +402,7 @@ onBeforeUnmount(() => {
 }
 
 .floating-toolbar {
-  --toolbar-surface: var(--color-surface-elevated);
+  --toolbar-surface: var(--color-surface-content);
 
   position: fixed;
   z-index: var(--z-sticky);
