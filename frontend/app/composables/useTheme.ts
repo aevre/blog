@@ -3,6 +3,12 @@ export type ThemeMode = (typeof THEME_MODES)[number];
 export type ResolvedTheme = Exclude<ThemeMode, "system">;
 
 export function useTheme(initialize = false) {
+  const timezone = useCookie<string>("timezone");
+
+  if (import.meta.client) {
+    timezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  }
+
   const mode = useCookie<ThemeMode>("theme", {
     default: () => "system",
     maxAge: 60 * 60 * 24 * 365,
@@ -49,18 +55,17 @@ export function useTheme(initialize = false) {
     primaryColor.value = color;
     if (import.meta.client) {
       withViewTransition(() => {
-        applyThemeColorsToCSSVars(generateThemeColors(color, resolvedTheme.value));
+        applyThemeColorsToCSSVars(generateThemeColorMap(color, resolvedTheme.value));
       });
     }
   }
 
-  if (initialize)
+  if (initialize && import.meta.client) {
+    systemDark.value = window.matchMedia("(prefers-color-scheme: dark)").matches;
     watch(
       resolvedTheme,
       (theme, previousTheme) => {
-        if (!import.meta.client) return;
-
-        const newColors = generateThemeColors(primaryColor.value, theme);
+        const newColors = generateThemeColorMap(primaryColor.value, theme);
         const apply = () => {
           applyBaseThemeMode(theme);
           applyThemeColorsToCSSVars(newColors);
@@ -72,6 +77,7 @@ export function useTheme(initialize = false) {
       },
       { immediate: true },
     );
+  }
 
   return {
     mode,

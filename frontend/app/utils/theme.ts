@@ -54,10 +54,14 @@ function generateBrandScale(baseColor: string): BrandScale {
   };
 }
 
-export function generateThemeColors(baseColor: string, mode: ThemeMode): ThemeColors {
+export function generateThemeColorMap(
+  baseColor: string,
+  mode: ThemeMode,
+): Map<keyof ThemeColors, string> {
   const scale = generateBrandScale(baseColor);
+  const primary = tinycolor(scale.brand500);
+  const lightness = primary.toHsl().l;
 
-  const lightness = tinycolor(scale.brand500).toHsl().l;
   const direction =
     mode === "light"
       ? lightness <= 0.1
@@ -66,71 +70,60 @@ export function generateThemeColors(baseColor: string, mode: ThemeMode): ThemeCo
       : lightness >= 0.9
         ? "darken"
         : "lighten";
-  const hover = tinycolor(scale.brand500)[direction](5);
-  const active = tinycolor(scale.brand500)[direction](10);
-  const disabled = tinycolor.mix(scale.brand500, "#b0b0b0", 60);
 
-  const textOn = (background: string) =>
-    tinycolor.readability(background, "#ffffff") >= 4.5
-      ? "#ffffff"
-      : tinycolor.readability(background, "#131317") >= 4.5
-        ? "#131317"
-        : "#000000";
+  const actionHover = primary.clone()[direction](5).toHexString();
+  const actionActive = primary.clone()[direction](10).toHexString();
+  const actionDisabled = tinycolor.mix(scale.brand500, "#b0b0b0", 60).toHexString();
+
+  const textOn = (background: string): string => {
+    if (tinycolor.readability(background, "#ffffff") >= 4.5) {
+      return "#ffffff";
+    }
+    if (tinycolor.readability(background, "#131317") >= 4.5) {
+      return "#131317";
+    }
+    return "#000000";
+  };
+
   const actionPrimary = scale.brand500;
-  const actionHover = hover.toHexString();
-  const actionActive = active.toHexString();
+
   const linkBackground = mode === "light" ? "#e8e7eb" : "#2a2a2f";
+
   const link =
-    tinycolor.readability(scale.brand500, linkBackground) >= 4.5
-      ? scale.brand500
+    tinycolor.readability(actionPrimary, linkBackground) >= 4.5
+      ? actionPrimary
       : mode === "light"
         ? "#222226"
         : "#f0f0f0";
 
-  return {
-    ...scale,
-    actionDisabled: disabled.toHexString(),
-    accentHover: actionHover,
-    actionPrimary,
-    actionPrimaryHover: actionHover,
-    actionPrimaryActive: actionActive,
-    actionOnPrimary: textOn(actionPrimary),
-    actionOnPrimaryHover: textOn(actionHover),
-    actionOnPrimaryActive: textOn(actionActive),
-    textLink: link,
-    scrollbarThumbHover: actionHover,
-    scrollbarThumbActive: actionActive,
-  };
+  return new Map<keyof ThemeColors, string>([
+    ...(Object.entries(scale) as [keyof ThemeColors, string][]),
+    ["actionDisabled", actionDisabled],
+    ["accentHover", actionHover],
+    ["actionPrimary", actionPrimary],
+    ["actionPrimaryHover", actionHover],
+    ["actionPrimaryActive", actionActive],
+    ["actionOnPrimary", textOn(actionPrimary)],
+    ["actionOnPrimaryHover", textOn(actionHover)],
+    ["actionOnPrimaryActive", textOn(actionActive)],
+    ["textLink", link],
+    ["scrollbarThumbHover", actionHover],
+    ["scrollbarThumbActive", actionActive],
+  ]);
 }
 
-export function applyThemeColorsToCSSVars(colors: ThemeColors) {
+export function applyThemeColorsToCSSVars(colors: Map<keyof ThemeColors, string>): void {
   const root = document.documentElement;
 
-  // Brand scale
-  root.style.setProperty("--brand-50", colors.brand50);
-  root.style.setProperty("--brand-100", colors.brand100);
-  root.style.setProperty("--brand-200", colors.brand200);
-  root.style.setProperty("--brand-300", colors.brand300);
-  root.style.setProperty("--brand-400", colors.brand400);
-  root.style.setProperty("--brand-500", colors.brand500);
-  root.style.setProperty("--brand-600", colors.brand600);
-  root.style.setProperty("--brand-700", colors.brand700);
-  root.style.setProperty("--brand-800", colors.brand800);
-  root.style.setProperty("--brand-900", colors.brand900);
+  for (const [key, value] of colors) {
+    root.style.setProperty(themeColorToCSSVar(key), value);
+  }
+}
 
-  // Semantic brand tokens
-  root.style.setProperty("--color-action-disabled", colors.actionDisabled);
-  root.style.setProperty("--color-accent-hover", colors.accentHover);
-  root.style.setProperty("--color-action-primary", colors.actionPrimary);
-  root.style.setProperty("--color-action-primary-hover", colors.actionPrimaryHover);
-  root.style.setProperty("--color-action-primary-active", colors.actionPrimaryActive);
-  root.style.setProperty("--color-action-on-primary", colors.actionOnPrimary);
-  root.style.setProperty("--color-action-on-primary-hover", colors.actionOnPrimaryHover);
-  root.style.setProperty("--color-action-on-primary-active", colors.actionOnPrimaryActive);
-  root.style.setProperty("--color-text-link", colors.textLink);
+export function themeColorToCSSVar(key: keyof ThemeColors): string {
+  const name = key.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`);
 
-  root.style.setProperty("--color-scrollbar-thumb-hover", colors.scrollbarThumbHover);
-  root.style.setProperty("--color-scrollbar-thumb-active", colors.scrollbarThumbActive);
+  return key.startsWith("brand") ? `--brand-${key.slice(5)}` : `--color-${name}`;
 }
 
 export function applyBaseThemeMode(mode: ThemeMode) {
