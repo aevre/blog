@@ -1,14 +1,12 @@
 package repository
 
-func normalizedPage(page, pageSize int) (int, int) {
-	if page <= 0 {
-		page = 1
-	}
+func normalizedPage(p, pageSize int) (page, size int) {
+	page = max(p, 1)
+	size = min(max(pageSize, 1), 100)
+
 	if pageSize <= 0 {
-		pageSize = 10
+		size = 10
 	}
-	if pageSize > 100 {
-		pageSize = 100
-	}
-	return page, pageSize
+
+	return page, size
 }

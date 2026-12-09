@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"blog-server/internal/platform/config"
-	"blog-server/internal/platform/logging"
+	logger "blog-server/internal/platform/logging"
 	"blog-server/internal/shared/errx"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -53,7 +53,7 @@ func (s *S3Storage) Upload(ctx context.Context, bucket, key string, body io.Read
 }
 
 // Download retrieves an object from S3.
-func (s *S3Storage) Download(ctx context.Context, bucket string, key string) (io.ReadCloser, string, error) {
+func (s *S3Storage) Download(ctx context.Context, bucket, key string) (io.ReadCloser, string, error) {
 	out, err := s.client.GetObject(ctx, &s3.GetObjectInput{
 		Bucket: &bucket,
 		Key:    &key,
@@ -78,7 +78,7 @@ func (s *S3Storage) Delete(ctx context.Context, bucket, key string) error {
 }
 
 // Copy copies an object within S3.
-func (s *S3Storage) Copy(ctx context.Context, bucket string, srcKey string, dstKey string) error {
+func (s *S3Storage) Copy(ctx context.Context, bucket, srcKey, dstKey string) error {
 	escapedKey := url.PathEscape(strings.TrimPrefix(srcKey, "/"))
 	copySource := bucket + "/" + escapedKey
 
@@ -94,7 +94,7 @@ func (s *S3Storage) Copy(ctx context.Context, bucket string, srcKey string, dstK
 }
 
 // Exists checks if an object exists in S3.
-func (s *S3Storage) Exists(ctx context.Context, bucket string, key string) (bool, error) {
+func (s *S3Storage) Exists(ctx context.Context, bucket, key string) (bool, error) {
 	_, err := s.client.HeadObject(ctx, &s3.HeadObjectInput{
 		Bucket: &bucket,
 		Key:    &key,

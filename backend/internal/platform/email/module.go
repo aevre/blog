@@ -12,8 +12,8 @@ func Module() fx.Option {
 		fx.Provide(
 			NewResendSender,
 			fx.Annotate(
-				func(cfg *config.Config) config.EmailConfig {
-					return cfg.Email
+				func(cfg *config.Config) *config.EmailConfig {
+					return &cfg.Email
 				},
 			),
 		),

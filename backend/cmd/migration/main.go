@@ -22,9 +22,9 @@ func main() {
 		log.Fatalf("configuration loading failed: %s", err)
 	}
 
-	logger := logger.NewLogger(cfg)
+	logRecorder := logger.NewLogger(cfg)
 
-	ds, err := database.NewDataStore(cfg, logger)
+	ds, err := database.NewDataStore(cfg, logRecorder)
 	if err != nil {
 		log.Fatalf("database connection failed: %s", err)
 	}

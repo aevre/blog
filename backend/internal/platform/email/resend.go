@@ -15,14 +15,14 @@ type resendSender struct {
 	from   string
 }
 
-func NewResendSender(cfg config.EmailConfig) (Sender, error) {
+func NewResendSender(cfg *config.EmailConfig) (Sender, error) {
 	return &resendSender{
 		client: resend.NewClient(cfg.APIKey),
 		from:   cfg.From,
 	}, nil
 }
 
-func (s *resendSender) Send(ctx context.Context, message Message) error {
+func (s *resendSender) Send(ctx context.Context, message *Message) error {
 	from := message.From
 	if from == "" {
 		from = s.from

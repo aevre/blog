@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"blog-server/internal/platform/logging"
+	logger "blog-server/internal/platform/logging"
 	"blog-server/internal/shared/contextx"
 
 	"github.com/labstack/echo/v5"
@@ -56,7 +56,7 @@ func TestRequestLoggerCorrelatesRequestAndUsesRoutePattern(t *testing.T) {
 		return c.NoContent(http.StatusNoContent)
 	})
 
-	req := httptest.NewRequest(http.MethodGet, "/users/42?token=secret", nil)
+	req := httptest.NewRequest(http.MethodGet, "/users/42?token=secret", http.NoBody)
 	req.Header.Set(echo.HeaderXRequestID, "request-1")
 	res := httptest.NewRecorder()
 	e.ServeHTTP(res, req)
@@ -78,7 +78,7 @@ func TestRequestLoggerCorrelatesRequestAndUsesRoutePattern(t *testing.T) {
 
 func TestRecoverReturnsPanicAsError(t *testing.T) {
 	e := echo.New()
-	ctx := e.NewContext(httptest.NewRequest(http.MethodGet, "/panic", nil), httptest.NewRecorder())
+	ctx := e.NewContext(httptest.NewRequest(http.MethodGet, "/panic", http.NoBody), httptest.NewRecorder())
 	err := Recover(func(*echo.Context) error { panic("boom") })(ctx)
 	if err == nil {
 		t.Fatal("expected recovered panic error")

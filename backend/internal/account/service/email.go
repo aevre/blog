@@ -22,15 +22,15 @@ type mailService struct {
 }
 
 // NewEmailService creates and returns a new MailService instance.
-func NewEmailService(email email.Sender, tmpl *template.Template) EmailService {
+func NewEmailService(e email.Sender, tmpl *template.Template) EmailService {
 	return &mailService{
-		email,
+		e,
 		tmpl,
 	}
 }
 
 // SendCode sends an email with the given template and data.
-func (s *mailService) SendCode(ctx context.Context, address string, code string, captchaType CaptchaType) error {
+func (s *mailService) SendCode(ctx context.Context, address, code string, captchaType CaptchaType) error {
 	var body bytes.Buffer
 
 	data, err := getCaptchaEmailMeta(captchaType)
@@ -44,7 +44,7 @@ func (s *mailService) SendCode(ctx context.Context, address string, code string,
 		return errx.New(errx.CodeInternalError, err)
 	}
 
-	err = s.email.Send(ctx, email.Message{
+	err = s.email.Send(ctx, &email.Message{
 		To:      []string{address},
 		Subject: data.Subject,
 		HTML:    body.String(),

@@ -188,20 +188,25 @@ func toLoginRes(result *service.AuthResult) *LoginRes {
 	}
 }
 
-func (h *authHandler) setTokenCookie(c *echo.Context, name string, value string, exp time.Duration) {
-	c.SetCookie(&http.Cookie{
+func (h *authHandler) setTokenCookie(c *echo.Context, name, value string, exp time.Duration) {
+	cookie := &http.Cookie{
 		Name:     name,
 		Value:    value,
 		Path:     "/",
 		Expires:  time.Now().Add(exp),
 		HttpOnly: true,
-		Secure:   h.cfg.App.IsProd(),
 		SameSite: http.SameSiteStrictMode,
-	})
+	}
+
+	if h.cfg.App.IsProd() {
+		cookie.Secure = true
+	}
+
+	c.SetCookie(cookie)
 }
 
 func (h *authHandler) clearTokenCookie(c *echo.Context, name string) {
-	c.SetCookie(&http.Cookie{
+	cookie := &http.Cookie{
 		Name:     name,
 		Path:     "/",
 		Expires:  time.Unix(0, 0),
@@ -209,7 +214,13 @@ func (h *authHandler) clearTokenCookie(c *echo.Context, name string) {
 		HttpOnly: true,
 		Secure:   h.cfg.App.IsProd(),
 		SameSite: http.SameSiteStrictMode,
-	})
+	}
+
+	if h.cfg.App.IsProd() {
+		cookie.Secure = true
+	}
+
+	c.SetCookie(cookie)
 }
 
 // setRefreshTokenCookie sets the refresh token as an HTTP-only cookie.

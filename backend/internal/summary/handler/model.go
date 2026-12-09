@@ -3,11 +3,12 @@ package handler
 
 import (
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 	"sync"
 
-	"blog-server/internal/platform/logging"
+	logger "blog-server/internal/platform/logging"
 	"blog-server/internal/shared/errx"
 	"blog-server/internal/shared/httpx"
 	"blog-server/internal/summary/service"
@@ -79,24 +80,70 @@ func (h *modelHandler) SummaryStream(c *echo.Context) error {
 
 // stream handles the SSE streaming logic for a given session.
 func (h *modelHandler) stream(c *echo.Context, sessionID string) error {
+	session, err := h.loadStreamSession(sessionID)
+	if err != nil {
+		return err
+	}
+	defer h.sessions.Delete(sessionID)
+
+	if err := h.initStreamSession(c, sessionID, session); err != nil {
+		return err
+	}
+
+	return h.writeStream(c, session)
+}
+
+func (h *modelHandler) loadStreamSession(sessionID string) (*Session, error) {
 	v, ok := h.sessions.Load(sessionID)
 	if !ok {
 		h.log.Warn("session not found")
-		return errx.New(errx.CodeNotFound, fmt.Errorf("session %s not found", sessionID))
-	}
-	session := v.(*Session)
-	defer h.sessions.Delete(sessionID)
-
-	if session.TextCh == nil && session.ErrCh == nil {
-		switch session.TaskType {
-		case "summary":
-			session.TextCh, session.ErrCh = h.svc.GenerateSummary(c.Request().Context(), session.Content)
-		default:
-			return errx.New(errx.CodeInvalidParam, fmt.Errorf("unsupported task type"))
-		}
-		h.sessions.Store(sessionID, session)
+		return nil, errx.New(
+			errx.CodeNotFound,
+			fmt.Errorf("session %s not found", sessionID),
+		)
 	}
 
+	session, ok := v.(*Session)
+	if !ok {
+		return nil, errx.New(
+			errx.CodeInternalError,
+			fmt.Errorf("invalid session type"),
+		)
+	}
+
+	return session, nil
+}
+
+func (h *modelHandler) initStreamSession(
+	c *echo.Context,
+	sessionID string,
+	session *Session,
+) error {
+	if session.TextCh != nil || session.ErrCh != nil {
+		return nil
+	}
+
+	switch session.TaskType {
+	case "summary":
+		session.TextCh, session.ErrCh = h.svc.GenerateSummary(
+			c.Request().Context(),
+			session.Content,
+		)
+	default:
+		return errx.New(
+			errx.CodeInvalidParam,
+			fmt.Errorf("unsupported task type"),
+		)
+	}
+
+	h.sessions.Store(sessionID, session)
+	return nil
+}
+
+func (h *modelHandler) writeStream(
+	c *echo.Context,
+	session *Session,
+) error {
 	w := c.Response()
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-cache")
@@ -109,34 +156,68 @@ func (h *modelHandler) stream(c *echo.Context, sessionID string) error {
 		case <-c.Request().Context().Done():
 			return nil
 
-		case err := <-session.ErrCh:
-			if err != nil {
-				if _, werr := fmt.Fprintf(w, "event: error\ndata: %s\n\n", err.Error()); werr != nil {
-					return werr
-				}
-				return rc.Flush()
-			}
-
-		case text := <-session.TextCh:
-			if text == "[DONE]" {
-				if _, werr := fmt.Fprintf(w, "event: done\ndata: %s\n\n", text); werr != nil {
-					return werr
-				}
-				return rc.Flush()
-			}
-			if text == "" {
+		case err, ok := <-session.ErrCh:
+			if !ok {
+				session.ErrCh = nil
 				continue
 			}
-			for line := range strings.SplitSeq(text, "\n") {
-				if _, werr := fmt.Fprintf(w, "data: %s\n\n", line); werr != nil {
-					return werr
-				}
+			if err != nil {
+				return writeSSEEvent(rc, w, "error", err.Error())
 			}
-			if err := rc.Flush(); err != nil {
+
+		case text, ok := <-session.TextCh:
+			if !ok {
+				session.TextCh = nil
+				continue
+			}
+			if err := writeSSEText(rc, w, text); err != nil {
 				return err
 			}
+			if text == "[DONE]" {
+				return nil
+			}
+		}
+
+		if session.TextCh == nil && session.ErrCh == nil {
+			return nil
 		}
 	}
+}
+
+func writeSSEEvent(
+	rc *http.ResponseController,
+	w io.Writer,
+	event string,
+	data string,
+) error {
+	if _, err := fmt.Fprintf(
+		w,
+		"event: %s\ndata: %s\n\n",
+		event,
+		data,
+	); err != nil {
+		return err
+	}
+
+	return rc.Flush()
+}
+
+func writeSSEText(
+	rc *http.ResponseController,
+	w io.Writer,
+	text string,
+) error {
+	if text == "" {
+		return nil
+	}
+
+	for line := range strings.SplitSeq(text, "\n") {
+		if _, err := fmt.Fprintf(w, "data: %s\n\n", line); err != nil {
+			return err
+		}
+	}
+
+	return rc.Flush()
 }
 
 // RegisterModelRoutes registers all model-related routes.

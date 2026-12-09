@@ -38,12 +38,12 @@ type AppConfig struct {
 }
 
 // IsProd reports whether the application is running in production environment.
-func (a AppConfig) IsProd() bool {
+func (a *AppConfig) IsProd() bool {
 	return a.Environment == EnvProd
 }
 
 // IsDev reports whether the application is running in development environment.
-func (a AppConfig) IsDev() bool {
+func (a *AppConfig) IsDev() bool {
 	return a.Environment == EnvDev
 }
 

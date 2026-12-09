@@ -88,7 +88,7 @@ func (h *linkHandler) Create(c *echo.Context) error {
 		return errx.New(errx.CodeValidationFailed, err)
 	}
 
-	created, err := h.svc.Create(c.Request().Context(), actor, service.CreateInput{
+	created, err := h.svc.Create(c.Request().Context(), actor, &service.CreateInput{
 		Name:        req.Name,
 		URL:         req.URL,
 		Description: req.Description,
@@ -138,7 +138,7 @@ func (h *linkHandler) Update(c *echo.Context) error {
 	if err := h.validate.Struct(req); err != nil {
 		return errx.New(errx.CodeValidationFailed, err)
 	}
-	updated, err := h.svc.Update(c.Request().Context(), actor, service.UpdateInput{
+	updated, err := h.svc.Update(c.Request().Context(), actor, &service.UpdateInput{
 		ID:          id,
 		Version:     req.Version,
 		Name:        req.Name,
@@ -258,7 +258,7 @@ func (h *linkHandler) Review(c *echo.Context) error {
 		return errx.New(errx.CodeValidationFailed, err)
 	}
 
-	err = h.svc.Review(c.Request().Context(), actor, service.ReviewInput{
+	err = h.svc.Review(c.Request().Context(), actor, &service.ReviewInput{
 		ID:       id,
 		Version:  req.Version,
 		Decision: linkmodel.LinkReviewStatus(req.Decision),

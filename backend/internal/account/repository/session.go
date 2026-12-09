@@ -50,14 +50,18 @@ func (r *SessionRepo) Create(ctx context.Context, id uuid.UUID, userID uint, has
 }
 
 // Rotate locks the session so concurrent use cannot consume the same token twice.
-func (r *SessionRepo) Rotate(ctx context.Context, oldHash, newHash string, expires time.Time) (uint, uuid.UUID, bool, error) {
-	var (
-		userID    uint
-		sessionID uuid.UUID
-		rotated   bool
-	)
-
-	err := r.ds.WithTx(ctx, func(ctx context.Context) error {
+func (r *SessionRepo) Rotate(
+	ctx context.Context,
+	oldHash,
+	newHash string,
+	expires time.Time,
+) (
+	userID uint,
+	sessionID uuid.UUID,
+	rotated bool,
+	err error,
+) {
+	err = r.ds.WithTx(ctx, func(ctx context.Context) error {
 		client := r.ds.Client(ctx)
 		now := time.Now()
 

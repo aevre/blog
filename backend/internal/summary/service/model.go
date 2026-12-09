@@ -7,12 +7,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
-	"regexp"
 	"strings"
 
 	"blog-server/internal/platform/config"
-	"blog-server/internal/platform/logging"
+	logger "blog-server/internal/platform/logging"
 	"blog-server/internal/shared/errx"
 )
 
@@ -33,7 +33,10 @@ func NewModelService(cfg *config.Config, log logger.Logger) ModelService {
 }
 
 // GenerateSummary generates a summary for the given content using LLM streaming.
-func (s *modelService) GenerateSummary(ctx context.Context, content string) (<-chan string, <-chan error) {
+func (s *modelService) GenerateSummary(
+	ctx context.Context,
+	content string,
+) (text <-chan string, err <-chan error) {
 	textCh := make(chan string, 10)
 	errCh := make(chan error, 1)
 
@@ -41,121 +44,163 @@ func (s *modelService) GenerateSummary(ctx context.Context, content string) (<-c
 		defer close(textCh)
 		defer close(errCh)
 
-		payload := map[string]any{
-			"model": "gpt-4.1-mini",
-			"messages": []map[string]string{
-				{
-					"role":    "user",
-					"content": "请为我总结这篇文章（以一百字以内的纯文本格式返回）：" + content,
-				},
-			},
-			"max_tokens": 8000,
-			"stream":     true,
-		}
-
-		body, err := json.Marshal(payload)
-		if err != nil {
-			errCh <- errx.New(errx.CodeInternalError, fmt.Errorf("marshal llm request payload: %w", err))
-			return
-		}
-		req, err := http.NewRequestWithContext(ctx, "POST",
-			"https://models.inference.ai.azure.com/chat/completions", bytes.NewBuffer(body))
-		if err != nil {
-			errCh <- errx.New(errx.CodeExternalError, fmt.Errorf("llm request error: %w", err))
-			return
-		}
-		req.Header.Set("Authorization", "Bearer "+s.cfg.LLM.APIKey)
-		req.Header.Set("Content-Type", "application/json")
-
-		client := &http.Client{Timeout: 0}
-		resp, err := client.Do(req)
-		if err != nil {
-			errCh <- errx.New(errx.CodeExternalError, fmt.Errorf("llm request error: %w", err))
-			return
-		}
-		defer func() { _ = resp.Body.Close() }()
-		if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-			err = errx.New(errx.CodeExternalError, fmt.Errorf("status code: %d", resp.StatusCode))
-			errCh <- err
-			s.log.Error("llm request failed",
-				logger.String("module", "GenerateSummary"),
-				logger.Err(err),
-				logger.Int("status_code", resp.StatusCode),
-			)
-			return
-		}
-
-		scanner := bufio.NewScanner(resp.Body)
-		buf := make([]byte, 0, 1024*1024)
-		scanner.Buffer(buf, 1024*1024)
-
-		doneRegexp := regexp.MustCompile(`data:\s*\[DONE\]`)
-
-		for scanner.Scan() {
+		if err := s.streamSummary(ctx, content, textCh); err != nil {
 			select {
+			case errCh <- err:
 			case <-ctx.Done():
-				s.log.Info("[GenerateSummary] context canceled")
-				return
-			default:
 			}
-
-			line := strings.TrimSpace(scanner.Text())
-			if !strings.HasPrefix(line, "data:") {
-				continue
-			}
-			if doneRegexp.MatchString(line) {
-				s.log.Info("[GenerateSummary] stream finished")
-				textCh <- "[DONE]"
-				return
-			}
-
-			jsonStr := strings.TrimSpace(strings.TrimPrefix(line, "data:"))
-			if jsonStr == "" {
-				continue
-			}
-
-			var chunk map[string]any
-			if err := json.Unmarshal([]byte(jsonStr), &chunk); err != nil {
-				s.log.Warn("invalid llm stream chunk",
-					logger.String("module", "GenerateSummary"),
-					logger.Err(err),
-				)
-				continue
-			}
-
-			choices, ok := chunk["choices"].([]any)
-			if !ok || len(choices) == 0 {
-				continue
-			}
-			choice, ok := choices[0].(map[string]any)
-			if !ok {
-				continue
-			}
-			delta, ok := choice["delta"].(map[string]any)
-			if !ok {
-				continue
-			}
-			text, ok := delta["content"].(string)
-			if !ok || text == "" {
-				continue
-			}
-
-			select {
-			case <-ctx.Done():
-				s.log.Info("[GenerateSummary] context canceled during sending")
-				return
-			case textCh <- text:
-			}
-		}
-
-		if err := scanner.Err(); err != nil {
-			s.log.Error("scanner error",
-				logger.String("module", "GenerateSummary"),
-				logger.Err(err),
-			)
-			errCh <- err
 		}
 	}()
 
 	return textCh, errCh
+}
+
+func (s *modelService) streamSummary(
+	ctx context.Context,
+	content string,
+	textCh chan<- string,
+) error {
+	payload := map[string]any{
+		"model": "gpt-4.1-mini",
+		"messages": []map[string]string{
+			{
+				"role":    "user",
+				"content": "请为我总结这篇文章（以一百字以内的纯文本格式返回）：" + content,
+			},
+		},
+		"max_tokens": 8000,
+		"stream":     true,
+	}
+
+	body, err := json.Marshal(payload)
+	if err != nil {
+		return errx.New(
+			errx.CodeInternalError,
+			fmt.Errorf("marshal llm request payload: %w", err),
+		)
+	}
+
+	req, err := http.NewRequestWithContext(
+		ctx,
+		http.MethodPost,
+		"https://models.inference.ai.azure.com/chat/completions",
+		bytes.NewReader(body),
+	)
+	if err != nil {
+		return errx.New(
+			errx.CodeExternalError,
+			fmt.Errorf("create llm request: %w", err),
+		)
+	}
+
+	req.Header.Set("Authorization", "Bearer "+s.cfg.LLM.APIKey)
+	req.Header.Set("Content-Type", "application/json")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		return errx.New(
+			errx.CodeExternalError,
+			fmt.Errorf("llm request failed: %w", err),
+		)
+	}
+	defer func() {
+		_ = resp.Body.Close()
+	}()
+
+	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
+		return errx.New(
+			errx.CodeExternalError,
+			fmt.Errorf("llm request returned status %d", resp.StatusCode),
+		)
+	}
+
+	return s.readSummaryStream(ctx, resp.Body, textCh)
+}
+
+func (s *modelService) readSummaryStream(
+	ctx context.Context,
+	body io.Reader,
+	textCh chan<- string,
+) error {
+	scanner := bufio.NewScanner(body)
+	scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+
+	for scanner.Scan() {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		default:
+		}
+
+		line := strings.TrimSpace(scanner.Text())
+		if !strings.HasPrefix(line, "data:") {
+			continue
+		}
+
+		data := strings.TrimSpace(strings.TrimPrefix(line, "data:"))
+		if data == "" {
+			continue
+		}
+		if data == "[DONE]" {
+			return sendSummaryText(ctx, textCh, "[DONE]")
+		}
+
+		text, err := parseSummaryChunk(data)
+		if err != nil {
+			s.log.Warn(
+				"invalid llm stream chunk",
+				logger.String("module", "GenerateSummary"),
+				logger.Err(err),
+			)
+			continue
+		}
+
+		if text == "" {
+			continue
+		}
+
+		if err := sendSummaryText(ctx, textCh, text); err != nil {
+			return err
+		}
+	}
+
+	if err := scanner.Err(); err != nil {
+		return fmt.Errorf("scan llm response: %w", err)
+	}
+
+	return nil
+}
+
+func parseSummaryChunk(data string) (string, error) {
+	var chunk struct {
+		Choices []struct {
+			Delta struct {
+				Content string `json:"content"`
+			} `json:"delta"`
+		} `json:"choices"`
+	}
+
+	if err := json.Unmarshal([]byte(data), &chunk); err != nil {
+		return "", err
+	}
+
+	if len(chunk.Choices) == 0 {
+		return "", nil
+	}
+
+	return chunk.Choices[0].Delta.Content, nil
+}
+
+func sendSummaryText(
+	ctx context.Context,
+	textCh chan<- string,
+	text string,
+) error {
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case textCh <- text:
+		return nil
+	}
 }

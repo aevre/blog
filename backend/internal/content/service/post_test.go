@@ -9,7 +9,7 @@ import (
 	contentmodel "blog-server/internal/content/model"
 	"blog-server/internal/content/repository"
 	"blog-server/internal/platform/config"
-	"blog-server/internal/platform/logging"
+	logger "blog-server/internal/platform/logging"
 )
 
 type atomicStoreStub struct {
@@ -25,6 +25,7 @@ func (s *atomicStoreStub) IncrBy(_ context.Context, key string, value int64) (in
 	s.values[key] += value
 	return s.values[key], nil
 }
+
 func (s *atomicStoreStub) PopBatch(context.Context, []string) (map[string]string, error) {
 	return nil, nil
 }
@@ -41,6 +42,7 @@ func (s *detailRepoStub) PublishedVersion(context.Context, uint) (time.Time, err
 	}
 	return time.Unix(1, 0), nil
 }
+
 func (s *detailRepoStub) GetPublishedByID(context.Context, uint) (*contentmodel.Post, error) {
 	s.reads++
 	return &contentmodel.Post{ID: 1, Title: "published"}, nil
@@ -58,12 +60,13 @@ func (s *detailStoreStub) Get(context.Context, string) (string, error) {
 	}
 	return s.value, nil
 }
+
 func (s *detailStoreStub) Set(_ context.Context, _, v string, _ time.Duration) error {
 	s.value = v
 	return nil
 }
 func (s *detailStoreStub) Delete(context.Context, string) error { return nil }
-func (s *detailStoreStub) Scan(context.Context, string, uint64, int64) ([]string, uint64, error) {
+func (s *detailStoreStub) Scan(context.Context, string, uint64, int64) (keys []string, next uint64, err error) {
 	return nil, 0, nil
 }
 

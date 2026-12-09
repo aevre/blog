@@ -27,13 +27,13 @@ func (j *jwtx) GenerateRefreshToken(userID uint, role accountmodel.UserRole, ses
 	return j.generateToken(userID, role, sessionID, TokenTypeRefresh, j.cfg.RefreshExpiration)
 }
 
-func (j *jwtx) GenerateAllTokens(userID uint, role accountmodel.UserRole, sessionID uuid.UUID) (string, string, error) {
-	access, err := j.GenerateAccessToken(userID, role, sessionID)
+func (j *jwtx) GenerateAllTokens(userID uint, role accountmodel.UserRole, sessionID uuid.UUID) (access, refresh string, err error) {
+	access, err = j.GenerateAccessToken(userID, role, sessionID)
 	if err != nil {
 		return "", "", err
 	}
 
-	refresh, err := j.GenerateRefreshToken(userID, role, sessionID)
+	refresh, err = j.GenerateRefreshToken(userID, role, sessionID)
 	if err != nil {
 		return "", "", err
 	}

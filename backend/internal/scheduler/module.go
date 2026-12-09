@@ -20,28 +20,34 @@ func Module() fx.Option {
 }
 
 func runJobsLifecycle(lc fx.Lifecycle, scheduler *Scheduler) {
-	var cancel context.CancelFunc
 	var jobs sync.WaitGroup
+	var cancel context.CancelFunc
 
 	lc.Append(fx.Hook{
 		OnStart: func(ctx context.Context) error {
-			jobCtx, c := context.WithCancel(context.Background())
-			cancel = c
+			jobCtx, stop := context.WithCancel(context.WithoutCancel(ctx))
+			cancel = stop
+
 			jobs.Go(func() {
+				defer stop()
 				scheduler.Start(jobCtx)
 			})
+
 			return nil
 		},
 		OnStop: func(ctx context.Context) error {
 			if cancel == nil {
 				return nil
 			}
+
 			cancel()
+
 			done := make(chan struct{})
 			go func() {
 				jobs.Wait()
 				close(done)
 			}()
+
 			select {
 			case <-done:
 				return nil

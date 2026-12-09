@@ -25,7 +25,7 @@ func (s *sessionStub) Create(_ context.Context, _ uuid.UUID, _ uint, hash string
 	return nil
 }
 
-func (s *sessionStub) Rotate(_ context.Context, old, next string, _ time.Time) (uint, uuid.UUID, bool, error) {
+func (s *sessionStub) Rotate(_ context.Context, old, next string, _ time.Time) (userID uint, sessionID uuid.UUID, rotated bool, err error) {
 	if s.revoked {
 		return 0, uuid.Nil, false, nil
 	}
