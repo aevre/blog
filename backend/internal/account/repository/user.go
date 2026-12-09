@@ -156,26 +156,12 @@ func (r *userRepo) ExistsByEmail(ctx context.Context, email string) (bool, error
 // Only minimal fields required for authentication are selected (ID, Password, Role).
 // Soft-deleted users are excluded.
 func (r *userRepo) GetAuthByEmail(ctx context.Context, email string) (*accountmodel.UserAuth, error) {
-	u, err := r.baseQuery(ctx).
-		Where(user.EmailEQ(email)).
-		Select(
-			user.FieldID,
-			user.FieldPassword,
-			user.FieldRole,
-		).
-		Only(ctx)
-	if err != nil {
-		if ent.IsNotFound(err) {
-			return nil, errx.New(errx.CodeNotFound, err)
-		}
-		return nil, errx.New(errx.CodeInternalError, err)
-	}
-
-	return &accountmodel.UserAuth{
-		ID:       u.ID,
-		Password: u.Password,
-		Role:     u.Role,
-	}, nil
+	return r.getAuth(
+		ctx,
+		r.baseQuery(ctx).Where(
+			user.EmailEQ(email),
+		),
+	)
 }
 
 // GetAuthByID returns authentication projection for a user identified by ID.
@@ -183,8 +169,16 @@ func (r *userRepo) GetAuthByEmail(ctx context.Context, email string) (*accountmo
 // Only minimal authentication fields are selected.
 // Soft-deleted users are excluded.
 func (r *userRepo) GetAuthByID(ctx context.Context, id uint) (*accountmodel.UserAuth, error) {
-	u, err := r.baseQuery(ctx).
-		Where(user.IDEQ(id)).
+	return r.getAuth(
+		ctx,
+		r.baseQuery(ctx).Where(
+			user.IDEQ(id),
+		),
+	)
+}
+
+func (r *userRepo) getAuth(ctx context.Context, query *ent.UserQuery) (*accountmodel.UserAuth, error) {
+	u, err := query.
 		Select(
 			user.FieldID,
 			user.FieldPassword,

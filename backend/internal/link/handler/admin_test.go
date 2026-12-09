@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"net/http"
 	"net/http/httptest"
 	"testing"
 
@@ -23,7 +24,7 @@ func TestAdminLinkMutationsRequireAdmin(t *testing.T) {
 		for _, role := range []accountmodel.UserRole{accountmodel.UserRoleReader, accountmodel.UserRoleAdmin} {
 			t.Run(tc.name+"/"+string(role), func(t *testing.T) {
 				e := echo.New()
-				c := e.NewContext(httptest.NewRequest(tc.method, "/admin/links/invalid", nil), httptest.NewRecorder())
+				c := e.NewContext(httptest.NewRequest(tc.method, "/admin/links/invalid", http.NoBody), httptest.NewRecorder())
 				c.SetPathValues(echo.PathValues{{Name: "id", Value: "invalid"}})
 				c.SetRequest(c.Request().WithContext(contextx.SetUser(c.Request().Context(), contextx.User{ID: 1, Role: role})))
 				err := tc.handle(&linkHandler{}, c)

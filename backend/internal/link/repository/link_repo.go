@@ -181,7 +181,7 @@ func (r *linkRepo) DeleteAdmin(ctx context.Context, linkID uint, expectedVersion
 	return nil
 }
 
-func (r *linkRepo) DeleteMine(ctx context.Context, submitterID uint, linkID uint, expectedVersion int64) error {
+func (r *linkRepo) DeleteMine(ctx context.Context, submitterID, linkID uint, expectedVersion int64) error {
 	if submitterID == 0 || linkID == 0 || expectedVersion < 1 {
 		return errx.New(errx.CodeInvalidParam, errors.New("invalid delete parameters"))
 	}
@@ -256,7 +256,7 @@ func (r *linkRepo) Review(ctx context.Context, in *ReviewParams) error {
 	return nil
 }
 
-func (r *linkRepo) GetMineByID(ctx context.Context, submitterID uint, linkID uint) (*linkmodel.Link, error) {
+func (r *linkRepo) GetMineByID(ctx context.Context, submitterID, linkID uint) (*linkmodel.Link, error) {
 	if submitterID == 0 || linkID == 0 {
 		return nil, errx.New(errx.CodeInvalidParam, errors.New("both submitterID and linkID must be provided"))
 	}
@@ -355,16 +355,14 @@ func (r *linkRepo) UpdateHealthStatusBatch(ctx context.Context, updates map[uint
 }
 
 func (r *linkRepo) UpdateContent(ctx context.Context, in *UpdateContentParams) (*linkmodel.Link, error) {
-	if in == nil || in.ID == 0 || in.ActorID == 0 || in.ExpectedVersion < 1 {
-		return nil, errx.New(errx.CodeInvalidParam, errors.New("invalid update parameters"))
+	if err := validateUpdateContentParams(in); err != nil {
+		return nil, err
 	}
 
 	predicates := []predicate.Link{
 		link.DeletedAtIsNil(),
 		link.VersionEQ(in.ExpectedVersion),
 	}
-
-	now := time.Now()
 
 	if !in.IsAdmin {
 		predicates = append(predicates, link.SubmitterIDEQ(in.ActorID))
@@ -374,7 +372,7 @@ func (r *linkRepo) UpdateContent(ctx context.Context, in *UpdateContentParams) (
 		UpdateOneID(in.ID).
 		Where(predicates...).
 		SetVersion(in.ExpectedVersion + 1).
-		SetUpdatedAt(now)
+		SetUpdatedAt(time.Now())
 
 	if !in.IsAdmin {
 		builder.SetReviewStatus(linkmodel.LinkReviewPending).
@@ -382,17 +380,45 @@ func (r *linkRepo) UpdateContent(ctx context.Context, in *UpdateContentParams) (
 			ClearRejectionReason()
 	}
 
+	builder = applyLinkContentUpdates(builder, in)
+
+	affected, err := builder.Save(ctx)
+	if err != nil {
+		return nil, handleLinkUpdateError(err, in.IsAdmin)
+	}
+
+	return mapper.ToLink(affected), nil
+}
+
+func validateUpdateContentParams(in *UpdateContentParams) error {
+	if in == nil || in.ID == 0 || in.ActorID == 0 || in.ExpectedVersion < 1 {
+		return errx.New(errx.CodeInvalidParam, errors.New("invalid update parameters"))
+	}
+
+	if in.Name.Set && (in.Name.Value == nil || strings.TrimSpace(*in.Name.Value) == "") {
+		return errx.New(errx.CodeValidationFailed, errors.New("name cannot be empty"))
+	}
+
+	if in.URL.Set && (in.URL.Value == nil || strings.TrimSpace(*in.URL.Value) == "") {
+		return errx.New(errx.CodeValidationFailed, errors.New("URL cannot be empty"))
+	}
+
+	if in.SortOrder.Set && in.SortOrder.Value == nil {
+		return errx.New(errx.CodeValidationFailed, errors.New("sortOrder cannot be null"))
+	}
+
+	return nil
+}
+
+func applyLinkContentUpdates(
+	builder *ent.LinkUpdateOne,
+	in *UpdateContentParams,
+) *ent.LinkUpdateOne {
 	if in.Name.Set {
-		if in.Name.Value == nil || strings.TrimSpace(*in.Name.Value) == "" {
-			return nil, errx.New(errx.CodeValidationFailed, errors.New("name cannot be empty"))
-		}
 		builder.SetName(strings.TrimSpace(*in.Name.Value))
 	}
 
 	if in.URL.Set {
-		if in.URL.Value == nil || strings.TrimSpace(*in.URL.Value) == "" {
-			return nil, errx.New(errx.CodeValidationFailed, errors.New("URL cannot be empty"))
-		}
 		builder.SetURL(strings.TrimSpace(*in.URL.Value))
 	}
 
@@ -403,6 +429,7 @@ func (r *linkRepo) UpdateContent(ctx context.Context, in *UpdateContentParams) (
 			builder.SetDescription(strings.TrimSpace(*in.Description.Value))
 		}
 	}
+
 	if in.Avatar.Set {
 		if in.Avatar.Value == nil {
 			builder.ClearAvatar()
@@ -410,6 +437,7 @@ func (r *linkRepo) UpdateContent(ctx context.Context, in *UpdateContentParams) (
 			builder.SetAvatar(strings.TrimSpace(*in.Avatar.Value))
 		}
 	}
+
 	if in.CategoryID.Set {
 		if in.CategoryID.Value == nil {
 			builder.ClearCategoryID()
@@ -419,22 +447,20 @@ func (r *linkRepo) UpdateContent(ctx context.Context, in *UpdateContentParams) (
 	}
 
 	if in.SortOrder.Set {
-		if in.SortOrder.Value == nil {
-			return nil, errx.New(errx.CodeValidationFailed, errors.New("soreOrder cannot be null"))
-		}
 		builder.SetSortOrder(*in.SortOrder.Value)
 	}
 
-	affected, err := builder.Save(ctx)
-	if err != nil {
-		if ent.IsNotFound(err) {
-			if !in.IsAdmin {
-				return nil, errx.New(errx.CodeNotFound, errors.New("link not found"))
-			}
-			return nil, errx.New(errx.CodeConflict, errors.New("link changed or not found"))
-		}
-		return nil, errx.New(errx.CodeInternalError, err)
+	return builder
+}
+
+func handleLinkUpdateError(err error, isAdmin bool) error {
+	if !ent.IsNotFound(err) {
+		return errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToLink(affected), nil
+	if !isAdmin {
+		return errx.New(errx.CodeNotFound, errors.New("link not found"))
+	}
+
+	return errx.New(errx.CodeConflict, errors.New("link changed or not found"))
 }

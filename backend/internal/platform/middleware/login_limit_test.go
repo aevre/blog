@@ -10,7 +10,8 @@ import (
 	"time"
 
 	"blog-server/internal/platform/config"
-	"blog-server/internal/platform/logging"
+	logger "blog-server/internal/platform/logging"
+
 	"github.com/labstack/echo/v5"
 )
 
@@ -56,7 +57,7 @@ func TestLoginLimit(t *testing.T) {
 			store := &limiterStub{results: tc.results}
 			e := echo.New()
 			rec := httptest.NewRecorder()
-			ctx := e.NewContext(httptest.NewRequest(http.MethodPost, tc.path, nil), rec)
+			ctx := e.NewContext(httptest.NewRequest(http.MethodPost, tc.path, http.NoBody), rec)
 			log := logger.NewLogger(&config.Config{Log: config.LogConfig{Level: "error", Format: "json"}})
 			err := LoginLimit(store, log)(func(c *echo.Context) error { return c.NoContent(204) })(ctx)
 			if err != nil || rec.Code != tc.wantStatus || len(store.calls) != tc.wantCalls {

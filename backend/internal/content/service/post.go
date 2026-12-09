@@ -82,14 +82,14 @@ func NewPostService(
 	log logger.Logger,
 	pr repository.PostRepo,
 	rc *cache.Client,
-	authz authz.Authorizer,
+	auth authz.Authorizer,
 ) PostService {
 	return &postService{
 		log:   log,
 		rc:    rc,
 		tx:    tx,
 		pr:    pr,
-		authz: authz,
+		authz: auth,
 	}
 }
 
@@ -155,7 +155,7 @@ func (s *postService) GetPostByID(ctx context.Context, id uint) (*contentmodel.P
 	}
 
 	go func(postID uint) {
-		bgCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		bgCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 		defer cancel()
 		if _, err := s.rc.Incr(bgCtx, fmt.Sprintf("blog:post:view_count:%d", postID)); err != nil {
 			s.log.Error("incr post view count failed", logger.Err(err))
@@ -192,10 +192,10 @@ func (s *postService) CreatePost(ctx context.Context, user contextx.User, input 
 		}
 		post = created
 
-		if err = s.pr.AddTags(ctx, post.ID, input.Tags); err != nil {
+		if err := s.pr.AddTags(ctx, post.ID, input.Tags); err != nil {
 			return err
 		}
-		if err = s.pr.AddCategories(ctx, post.ID, input.CategoryIDs); err != nil {
+		if err := s.pr.AddCategories(ctx, post.ID, input.CategoryIDs); err != nil {
 			return err
 		}
 
@@ -323,63 +323,78 @@ func (s *postService) DeletePost(ctx context.Context, user contextx.User, id uin
 func (s *postService) FlushViewCountToDB(ctx context.Context) error {
 	var cursor uint64
 	var allErrors []error
+
 	s.log.Info("Flushing post view count to DB...")
 
 	for {
 		keys, next, err := s.rc.Scan(ctx, "blog:post:view_count:*", cursor, 100)
 		if err != nil {
-			return fmt.Errorf("failed to scan Redis keys for post view count %w", err)
+			return fmt.Errorf("failed to scan Redis keys for post view count: %w", err)
 		}
 		cursor = next
 
-		if len(keys) == 0 && cursor == 0 {
-			break
-		}
-		if len(keys) == 0 {
-			continue
-		}
-
-		data, err := s.rc.PopBatch(ctx, keys)
-		if err != nil {
-			allErrors = append(allErrors, fmt.Errorf("PopBatch failed: %w", err))
-		}
-
-		updates := make(map[uint]int64)
-		keysByPostID := make(map[uint]string)
-		for key, valStr := range data {
-			count, err := strconv.ParseInt(valStr, 10, 64)
-			if err != nil || count == 0 {
-				continue
-			}
-
-			parts := strings.Split(key, ":")
-			if len(parts) < 4 {
-				continue
-			}
-			postID, err := strconv.ParseUint(parts[len(parts)-1], 10, 64)
-			if err != nil {
-				continue
-			}
-
-			updates[uint(postID)] += count
-			keysByPostID[uint(postID)] = key
-		}
-
-		if len(updates) > 0 {
-			if err := s.pr.BatchIncrViewCounts(ctx, updates); err != nil {
-				allErrors = append(allErrors, fmt.Errorf("db update failed: %w", err))
-				allErrors = append(allErrors, restoreViewCounts(ctx, s.rc, updates, keysByPostID)...)
-			}
+		if len(keys) > 0 {
+			allErrors = append(allErrors, s.flushViewCountBatch(ctx, keys)...)
 		}
 
 		if cursor == 0 {
 			break
 		}
 	}
+
 	if len(allErrors) > 0 {
-		return fmt.Errorf("flush completed with %d errors: %v", len(allErrors), allErrors)
+		return fmt.Errorf("flush completed with %d errors: %w", len(allErrors), errors.Join(allErrors...))
 	}
+
 	return nil
+}
+
+func (s *postService) flushViewCountBatch(ctx context.Context, keys []string) []error {
+	data, err := s.rc.PopBatch(ctx, keys)
+	if err != nil {
+		return []error{fmt.Errorf("PopBatch failed: %w", err)}
+	}
+
+	updates, keysByPostID := parseViewCounts(data)
+	if len(updates) == 0 {
+		return nil
+	}
+
+	if err := s.pr.BatchIncrViewCounts(ctx, updates); err != nil {
+		errs := []error{fmt.Errorf("db update failed: %w", err)}
+		errs = append(errs, restoreViewCounts(ctx, s.rc, updates, keysByPostID)...)
+		return errs
+	}
+
+	return nil
+}
+
+func parseViewCounts(data map[string]string) (updates map[uint]int64, keysByPostID map[uint]string) {
+	updates = make(map[uint]int64)
+	keysByPostID = make(map[uint]string)
+
+	for key, valStr := range data {
+		count, err := strconv.ParseInt(valStr, 10, 64)
+		if err != nil || count == 0 {
+			continue
+		}
+
+		parts := strings.Split(key, ":")
+		if len(parts) < 4 {
+			continue
+		}
+
+		postID, err := strconv.ParseUint(parts[len(parts)-1], 10, 64)
+		if err != nil {
+			continue
+		}
+
+		id := uint(postID)
+		updates[id] += count
+		keysByPostID[id] = key
+	}
+
+	return updates, keysByPostID
 }
 
 func restoreViewCounts(ctx context.Context, store cache.AtomicStore, updates map[uint]int64, keysByPostID map[uint]string) []error {

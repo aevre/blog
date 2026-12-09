@@ -256,7 +256,7 @@ func (s *authService) Logout(ctx context.Context, refreshToken string) error {
 }
 
 // RefreshAccessToken refreshes the access token using a valid refresh token.
-func (s *authService) RefreshAccessToken(ctx context.Context, token string) (string, string, error) {
+func (s *authService) RefreshAccessToken(ctx context.Context, token string) (accessToken, refreshToken string, err error) {
 	j := jwt.New(s.cfg.JWT)
 	claims, err := parseRefreshToken(j, token)
 	if err != nil {
@@ -267,7 +267,7 @@ func (s *authService) RefreshAccessToken(ctx context.Context, token string) (str
 		return "", "", fmt.Errorf("invalid refresh token session ID: %w", err)
 	}
 
-	refreshToken, err := j.GenerateRefreshToken(claims.ID, claims.Role, sid)
+	refreshToken, err = j.GenerateRefreshToken(claims.ID, claims.Role, sid)
 	if err != nil {
 		return "", "", err
 	}
@@ -287,7 +287,7 @@ func (s *authService) RefreshAccessToken(ctx context.Context, token string) (str
 		return "", "", err
 	}
 
-	accessToken, err := jwt.New(s.cfg.JWT).GenerateAccessToken(userID, user.Role, sessionID)
+	accessToken, err = jwt.New(s.cfg.JWT).GenerateAccessToken(userID, user.Role, sessionID)
 	if err != nil {
 		return "", "", err
 	}
@@ -338,7 +338,7 @@ func parseRefreshToken(j jwt.Jwt, token string) (*jwt.Claims, error) {
 	return claims, nil
 }
 
-func generateSessionTokens(j jwt.Jwt, id uint, role accountmodel.UserRole, sessionID uuid.UUID) (string, string, error) {
+func generateSessionTokens(j jwt.Jwt, id uint, role accountmodel.UserRole, sessionID uuid.UUID) (accessToken, refreshToken string, err error) {
 	return j.GenerateAllTokens(id, role, sessionID)
 }
 

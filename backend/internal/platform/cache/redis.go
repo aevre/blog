@@ -79,7 +79,7 @@ func (c *Client) Get(ctx context.Context, key string) (string, error) {
 	return "", err
 }
 
-func (c *Client) Set(ctx context.Context, key string, value string, ttl time.Duration) error {
+func (c *Client) Set(ctx context.Context, key, value string, ttl time.Duration) error {
 	if ttl == 0 {
 		ttl = defaultTTL
 	}

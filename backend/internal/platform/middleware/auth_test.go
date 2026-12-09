@@ -28,7 +28,7 @@ func TestAuthMiddlewareRejectsRefreshToken(t *testing.T) {
 	}
 
 	e := echo.New()
-	ctx := e.NewContext(httptest.NewRequest(http.MethodGet, "/private", nil), httptest.NewRecorder())
+	ctx := e.NewContext(httptest.NewRequest(http.MethodGet, "/private", http.NoBody), httptest.NewRecorder())
 	ctx.Request().Header.Set("Authorization", "Bearer "+refresh)
 	err = NewAuthMiddleware(cfg).Handler()(func(*echo.Context) error {
 		t.Fatal("refresh token reached protected handler")

@@ -643,7 +643,7 @@ func (r *postRepo) BatchIncrViewCounts(ctx context.Context, updates map[uint]int
 }
 
 // IsOwner checks whether a user is the author of a given post.
-func (r *postRepo) IsOwner(ctx context.Context, userID uint, postID uint) (bool, error) {
+func (r *postRepo) IsOwner(ctx context.Context, userID, postID uint) (bool, error) {
 	exists, err := r.query(ctx).
 		Where(
 			post.IDEQ(postID),

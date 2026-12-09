@@ -55,10 +55,10 @@ type LinkService interface {
 	GetMineByID(ctx context.Context, actor contextx.User, id uint) (*linkmodel.Link, error)
 	AdminGetByID(ctx context.Context, actor contextx.User, id uint) (*linkmodel.Link, error)
 
-	Create(ctx context.Context, actor contextx.User, in CreateInput) (*linkmodel.Link, error)
-	Update(ctx context.Context, actor contextx.User, in UpdateInput) (*linkmodel.Link, error)
+	Create(ctx context.Context, actor contextx.User, in *CreateInput) (*linkmodel.Link, error)
+	Update(ctx context.Context, actor contextx.User, in *UpdateInput) (*linkmodel.Link, error)
 	Delete(ctx context.Context, actor contextx.User, id uint, version int64) error
-	Review(ctx context.Context, actor contextx.User, in ReviewInput) error
+	Review(ctx context.Context, actor contextx.User, in *ReviewInput) error
 
 	CheckLinkStatus(ctx context.Context) error
 }
@@ -82,13 +82,12 @@ func NewLinkService(
 
 func (s *linkService) requestActor(
 	actor contextx.User,
-	resource authz.Resource,
 	action authz.Action,
 ) error {
 	if actor.ID == 0 {
 		return errx.New(errx.CodeUnauthorized, errors.New("missing authenticated user"))
 	}
-	return s.authorizer.Require(actor.Role, resource, action)
+	return s.authorizer.Require(actor.Role, authz.ResourceLink, action)
 }
 
 func requireAdmin(user contextx.User) error {
@@ -107,14 +106,14 @@ func (s *linkService) AdminList(ctx context.Context, actor contextx.User) ([]*li
 	if err := requireAdmin(actor); err != nil {
 		return nil, err
 	}
-	if err := s.requestActor(actor, authz.ResourceLink, authz.ActionRead); err != nil {
+	if err := s.requestActor(actor, authz.ActionRead); err != nil {
 		return nil, err
 	}
 	return s.linkRepo.ListAll(ctx)
 }
 
 func (s *linkService) GetMineByID(ctx context.Context, actor contextx.User, id uint) (*linkmodel.Link, error) {
-	if err := s.requestActor(actor, authz.ResourceLink, authz.ActionRead); err != nil {
+	if err := s.requestActor(actor, authz.ActionRead); err != nil {
 		return nil, err
 	}
 
@@ -125,15 +124,15 @@ func (s *linkService) AdminGetByID(ctx context.Context, actor contextx.User, id 
 	if err := requireAdmin(actor); err != nil {
 		return nil, err
 	}
-	if err := s.requestActor(actor, authz.ResourceLink, authz.ActionRead); err != nil {
+	if err := s.requestActor(actor, authz.ActionRead); err != nil {
 		return nil, err
 	}
 	return s.linkRepo.GetByID(ctx, id)
 }
 
 // Create creates a new link.
-func (s *linkService) Create(ctx context.Context, actor contextx.User, in CreateInput) (*linkmodel.Link, error) {
-	if err := s.requestActor(actor, authz.ResourceLink, authz.ActionCreate); err != nil {
+func (s *linkService) Create(ctx context.Context, actor contextx.User, in *CreateInput) (*linkmodel.Link, error) {
+	if err := s.requestActor(actor, authz.ActionCreate); err != nil {
 		return nil, err
 	}
 
@@ -143,7 +142,7 @@ func (s *linkService) Create(ctx context.Context, actor contextx.User, in Create
 		return nil, errx.New(errx.CodeValidationFailed, errors.New("name is required"))
 	}
 
-	url, err := validateLinkURL(in.URL)
+	u, err := validateLinkURL(in.URL)
 	if err != nil {
 		return nil, errx.New(errx.CodeValidationFailed, err)
 	}
@@ -154,13 +153,13 @@ func (s *linkService) Create(ctx context.Context, actor contextx.User, in Create
 			Name:        in.Name,
 			Description: in.Description,
 			Avatar:      in.Avatar,
-			URL:         url.String(),
+			URL:         u.String(),
 		},
 	)
 }
 
-func (s *linkService) Update(ctx context.Context, actor contextx.User, in UpdateInput) (*linkmodel.Link, error) {
-	if err := s.requestActor(actor, authz.ResourceLink, authz.ActionUpdate); err != nil {
+func (s *linkService) Update(ctx context.Context, actor contextx.User, in *UpdateInput) (*linkmodel.Link, error) {
+	if err := s.requestActor(actor, authz.ActionUpdate); err != nil {
 		return nil, err
 	}
 	if in.ID == 0 || in.Version < 1 {
@@ -193,7 +192,7 @@ func (s *linkService) Update(ctx context.Context, actor contextx.User, in Update
 }
 
 func (s *linkService) Delete(ctx context.Context, actor contextx.User, id uint, version int64) error {
-	if err := s.requestActor(actor, authz.ResourceLink, authz.ActionDelete); err != nil {
+	if err := s.requestActor(actor, authz.ActionDelete); err != nil {
 		return err
 	}
 	if id == 0 || version < 1 {
@@ -205,8 +204,8 @@ func (s *linkService) Delete(ctx context.Context, actor contextx.User, id uint, 
 	return s.linkRepo.DeleteMine(ctx, actor.ID, id, version)
 }
 
-func (s *linkService) Review(ctx context.Context, actor contextx.User, in ReviewInput) error {
-	if err := s.requestActor(actor, authz.ResourceLink, authz.ActionReview); err != nil {
+func (s *linkService) Review(ctx context.Context, actor contextx.User, in *ReviewInput) error {
+	if err := s.requestActor(actor, authz.ActionReview); err != nil {
 		return err
 	}
 	if err := requireAdmin(actor); err != nil {

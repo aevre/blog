@@ -41,7 +41,6 @@ func TestExistingRoutes(t *testing.T) {
 		{"GET", "/rss"},
 		{"GET", "/rss/complete"},
 		{"GET", "/links"},
-		{"POST", "/links/apply-link"},
 		{"POST", "/model/summarize"},
 		{"GET", "/model/summarize/:sessionId"},
 	} {

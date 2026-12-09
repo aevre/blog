@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
@@ -40,7 +41,7 @@ func TestUserMe(t *testing.T) {
 	svc := &userServiceStub{user: user}
 	e := echo.New()
 	recorder := httptest.NewRecorder()
-	ctx := e.NewContext(httptest.NewRequest("GET", "/auth/me", nil), recorder)
+	ctx := e.NewContext(httptest.NewRequest("GET", "/auth/me", http.NoBody), recorder)
 	ctx.SetRequest(ctx.Request().WithContext(contextx.SetUser(ctx.Request().Context(), contextx.User{ID: user.ID})))
 
 	if err := (&userHandler{svc: svc}).Me(ctx); err != nil {
@@ -69,7 +70,7 @@ type responseUserRes struct {
 
 func TestUserMeRequiresAuthenticatedContext(t *testing.T) {
 	e := echo.New()
-	ctx := e.NewContext(httptest.NewRequest("GET", "/auth/me", nil), httptest.NewRecorder())
+	ctx := e.NewContext(httptest.NewRequest("GET", "/auth/me", http.NoBody), httptest.NewRecorder())
 	if err := (&userHandler{}).Me(ctx); err == nil {
 		t.Fatal("expected unauthorized error without authenticated user")
 	}

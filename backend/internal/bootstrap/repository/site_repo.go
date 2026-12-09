@@ -27,14 +27,14 @@ func NewSiteRepo(ds *database.DataStore) SiteRepo {
 	}
 }
 
-func (r *siteRepo) Create(ctx context.Context, site *bootstrapmodel.Site) error {
+func (r *siteRepo) Create(ctx context.Context, s *bootstrapmodel.Site) error {
 	_, err := r.ds.Client(ctx).Site.
 		Create().
 		SetID(1).
-		SetName(site.Name).
-		SetNillableLogo(site.Logo).
-		SetNillableGreeting(site.Greeting).
-		SetNillableDescription(site.Description).
+		SetName(s.Name).
+		SetNillableLogo(s.Logo).
+		SetNillableGreeting(s.Greeting).
+		SetNillableDescription(s.Description).
 		SetCreatedAt(time.Now()).
 		SetUpdatedAt(time.Now()).
 		Save(ctx)
@@ -63,13 +63,13 @@ func (r *siteRepo) Get(ctx context.Context) (*bootstrapmodel.Site, error) {
 	}, nil
 }
 
-func (r *siteRepo) Update(ctx context.Context, site *bootstrapmodel.Site) error {
+func (r *siteRepo) Update(ctx context.Context, s *bootstrapmodel.Site) error {
 	_, err := r.ds.Client(ctx).Site.
 		UpdateOneID(1).
-		SetName(site.Name).
-		SetNillableLogo(site.Logo).
-		SetNillableGreeting(site.Greeting).
-		SetNillableDescription(site.Description).
+		SetName(s.Name).
+		SetNillableLogo(s.Logo).
+		SetNillableGreeting(s.Greeting).
+		SetNillableDescription(s.Description).
 		SetUpdatedAt(time.Now()).
 		Save(ctx)
 	if err != nil {
