@@ -1,0 +1,93 @@
+name: Deploy Frontend
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy frontend
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout tested commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+
+      - name: Check frontend changes
+        id: changes
+        run: |
+          changed=$(git diff --name-only HEAD^ HEAD)
+          if printf '%s\n' "$changed" | grep -Eq '^(frontend/|compose.prod.yml|deploy/|.github/workflows/deploy-frontend.yml|.github/actions/setup-env/)'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build frontend image
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+        run: docker build -t "blog_frontend:${IMAGE_TAG}" -t blog_frontend:latest -f frontend/Dockerfile frontend/
+
+      - name: Save frontend image
+        if: steps.changes.outputs.changed == 'true'
+        run: docker save blog_frontend:latest > frontend.tar
+
+      - name: Package deploy configuration
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          tar -czf deploy-config.tar.gz \
+            compose.prod.yml deploy/remote-deploy.sh deploy/certbot.sh \
+            deploy/nginx/http.conf.template deploy/nginx/https.conf.template \
+            deploy/nginx/rustfs.http.conf.template deploy/nginx/rustfs.https.conf.template \
+            config/backend_config.toml .env.example
+
+      - name: Upload image and configuration
+        if: steps.changes.outputs.changed == 'true'
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: frontend.tar,deploy-config.tar.gz
+          target: ~/projects/blog
+          strip_components: 0
+
+      - name: Setup server .env
+        if: steps.changes.outputs.changed == 'true'
+        uses: ./.github/actions/setup-env
+        with:
+          ssh-host: ${{ secrets.SSH_HOST }}
+          ssh-username: ${{ secrets.SSH_USERNAME }}
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+          env-content: ${{ secrets.SERVER_ENV }}
+
+      - name: Load image and deploy frontend
+        if: steps.changes.outputs.changed == 'true'
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          debug: false
+          script: |
+            set -euo pipefail
+            cd "$HOME/projects/blog"
+            tar -xzf deploy-config.tar.gz
+            rm -f deploy-config.tar.gz
+            podman load -i frontend.tar
+            rm -f frontend.tar
+            bash deploy/remote-deploy.sh frontend

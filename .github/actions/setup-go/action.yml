@@ -1,0 +1,16 @@
+name: Setup Go
+description: Install the Go version declared by mise.toml and cache Go modules.
+runs:
+  using: composite
+  steps:
+    - name: Setup mise
+      uses: jdx/mise-action@v2
+      env:
+        MISE_ENABLE_TOOLS: go, golangci-lint
+
+    - name: Cache Go modules
+      uses: actions/cache@v4
+      with:
+        path: ~/go/pkg/mod
+        key: go-${{ runner.os }}-${{ hashFiles('backend/go.sum') }}
+        restore-keys: go-${{ runner.os }}-
