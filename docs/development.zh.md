@@ -2,17 +2,11 @@
 
 # 本地开发环境
 
-工具版本：Node `24`（见 `frontend/Dockerfile` 的 `node:24` 基础镜像）、pnpm `11.15.1`（见 `package.json` 的 `packageManager`）；后端见 `backend/go.mod`：`go 1.27`。
+工具版本由根目录 `mise.toml` 管理：Node `24`、pnpm `11.15.1`、Go `1.27.0`、golangci-lint `2.15.0`。先运行 `mise install` 安装。
 
 ## 后端
 
-在根目录运行：
-
-```bash
-pnpm dev:backend
-```
-
-或在 `backend` 目录运行：
+在 `backend` 目录运行：
 
 ```bash
 go run ./cmd
@@ -33,13 +27,7 @@ go run ./cmd
 pnpm i --frozen-lockfile
 ```
 
-在根目录运行：
-
-```bash
-pnpm dev:frontend
-```
-
-或在 `frontend` 目录运行：
+在 `frontend` 目录运行：
 
 ```bash
 pnpm dev
