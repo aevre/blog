@@ -25,6 +25,7 @@ type Handlers struct {
 	Model     summaryhandler.ModelHandler
 }
 
+//nolint:gocritic // fx.In parameters must be passed by value.
 func RegisterRoutes(app *echo.Echo, handlers Handlers, auth *middleware.AuthMiddleware) {
 	v1 := app.Group("/api").Group("/v1")
 	setuphandler.RegisterBootstrapRouter(v1, handlers.Bootstrap)
