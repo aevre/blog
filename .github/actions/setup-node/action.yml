@@ -1,0 +1,21 @@
+name: Setup Node.js and pnpm
+description: Install the repository-pinned Node.js and pnpm versions with pnpm store caching.
+runs:
+  using: composite
+  steps:
+    - name: Setup mise
+      uses: jdx/mise-action@v2
+      env:
+        MISE_ENABLE_TOOLS: node, pnpm
+
+    - name: Locate pnpm store
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache pnpm store
+      uses: actions/cache@v4
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-${{ runner.os }}-${{ hashFiles('frontend/pnpm-lock.yaml') }}
+        restore-keys: pnpm-${{ runner.os }}-

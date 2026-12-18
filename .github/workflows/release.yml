@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build release artifacts
+    if: startsWith(github.ref_name, 'v') && !contains(github.ref_name, '/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate SemVer tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+      - name: Build backend image
+        run: docker build -t "blog_backend:${GITHUB_REF_NAME}" -f backend/Dockerfile backend/
+
+      - name: Build frontend image
+        run: docker build -t "blog_frontend:${GITHUB_REF_NAME}" -f frontend/Dockerfile frontend/
+
+      - name: Save versioned Docker images
+        run: |
+          docker save "blog_backend:${GITHUB_REF_NAME}" | gzip > "blog_backend-${GITHUB_REF_NAME}.tar.gz"
+          docker save "blog_frontend:${GITHUB_REF_NAME}" | gzip > "blog_frontend-${GITHUB_REF_NAME}.tar.gz"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "blog_backend-${GITHUB_REF_NAME}.tar.gz" \
+            "blog_frontend-${GITHUB_REF_NAME}.tar.gz" \
+            --generate-notes

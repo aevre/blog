@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend CI
+    uses: ./.github/workflows/backend-ci.yml
+
+  frontend:
+    name: Frontend CI
+    uses: ./.github/workflows/frontend-ci.yml
+
+  quality-gate:
+    name: Quality Gate
+    if: always()
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all CI workflows to pass
+        env:
+          BACKEND_RESULT: ${{ needs.backend.result }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+        run: |
+          if [ "$BACKEND_RESULT" != "success" ] || [ "$FRONTEND_RESULT" != "success" ]; then
+            echo "Backend CI: $BACKEND_RESULT"
+            echo "Frontend CI: $FRONTEND_RESULT"
+            exit 1
+          fi
