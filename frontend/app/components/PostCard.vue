@@ -104,7 +104,6 @@ useAddClassOnIntersect(postCardRef, "show");
     box-shadow var(--duration-normal) var(--ease-standard),
     border-color var(--duration-normal) var(--ease-standard),
     transform var(--duration-normal) var(--ease-standard);
-
 }
 
 .cover {
