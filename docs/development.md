@@ -2,17 +2,11 @@
 
 # Local Development Environment
 
-Tool versions: Node `24` (see the `node:24` base image in `frontend/Dockerfile`), pnpm `11.15.1` (see `package.json`'s `packageManager`); for the backend see `backend/go.mod`: `go 1.27`.
+Tool versions are managed by the root `mise.toml`: Node `24`, pnpm `11.15.1`, Go `1.27.0`, and golangci-lint `2.15.0`. Run `mise install` first.
 
 ## Backend
 
-Run from the root directory:
-
-```bash
-pnpm dev:backend
-```
-
-Or from the `backend` directory:
+From the `backend` directory, run:
 
 ```bash
 go run ./cmd
@@ -33,13 +27,7 @@ First install dependencies in the `frontend` directory:
 pnpm i --frozen-lockfile
 ```
 
-Run from the root directory:
-
-```bash
-pnpm dev:frontend
-```
-
-Or from the `frontend` directory:
+From the `frontend` directory, run:
 
 ```bash
 pnpm dev
