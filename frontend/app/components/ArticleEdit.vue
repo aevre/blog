@@ -137,7 +137,7 @@ watch(mode, async () => {
   await nextTick();
 
   const edit = textareaRef.value;
-  const preview = textareaRef.value;
+  const preview = previewRef.value;
 
   if (edit) {
     edit.scrollTop = previewRatio.value * (edit.scrollHeight - edit.clientHeight);
