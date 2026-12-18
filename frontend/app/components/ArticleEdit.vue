@@ -22,7 +22,7 @@ const rendered = computed(() => {
   return parseMarkdownToVNode(markdownRaw.value, { toc: true });
 });
 
-const content = computed(() => rendered.value.content);
+const renderedContent = computed(() => rendered.value.content);
 
 watch(
   isMobile,
@@ -181,7 +181,7 @@ watch(mode, async () => {
         class="preview"
         @scroll="syncToEdit"
       >
-        <MarkdownRenderer :content="content" />
+        <MarkdownRenderer :content="renderedContent" />
       </div>
     </div>
   </div>
