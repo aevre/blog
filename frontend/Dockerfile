@@ -1,4 +1,5 @@
-FROM node:24 AS builder
+ARG NODE_VERSION
+FROM node:${NODE_VERSION} AS builder
 
 WORKDIR /app
 
@@ -18,7 +19,7 @@ ENV NUXT_TELEMETRY_DISABLED=1
 
 RUN pnpm run build
 
-FROM node:24-alpine
+FROM node:${NODE_VERSION}-alpine
 
 WORKDIR /app
 

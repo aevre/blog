@@ -40,7 +40,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         env:
           IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
-        run: docker build -t "blog_backend:${IMAGE_TAG}" -t blog_backend:latest -f backend/Dockerfile backend/
+        run: docker build --build-arg GO_VERSION="$(sed -n 's/^go = "\([^"]*\)"$/\1/p' mise.toml)" -t "blog_backend:${IMAGE_TAG}" -t blog_backend:latest -f backend/Dockerfile backend/
 
       - name: Save backend image
         if: steps.changes.outputs.changed == 'true'

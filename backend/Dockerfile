@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.27-alpine AS builder
+ARG GO_VERSION
+FROM golang:${GO_VERSION}-alpine AS builder
 
 ENV GOPROXY=https://goproxy.cn,https://proxy.golang.org,direct \
     http_proxy=${HTTPS_PROXY} \
