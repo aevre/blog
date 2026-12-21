@@ -2,6 +2,7 @@
 interface Props {
   placement?: "left" | "right" | "top" | "bottom";
   size?: string | number;
+  maxSize?: string | number;
   closable?: boolean;
   mask?: boolean;
   maskClosable?: boolean;
@@ -28,6 +29,7 @@ const slots = defineSlots<{
 const {
   placement = "bottom",
   size = "30%",
+  maxSize = "50%",
   closable = false,
   mask = false,
   maskClosable = true,
@@ -45,9 +47,10 @@ const isHorizontal = computed(() => {
 
 const panelStyle = computed(() => {
   const formattedSize = typeof size === "number" ? `${size}px` : size;
+  const formattedMaxSize = typeof maxSize === "number" ? `${maxSize}px` : maxSize;
   return isHorizontal.value
-    ? { width: formattedSize, height: "100%" }
-    : { width: "100%", height: formattedSize };
+    ? { width: formattedSize, height: "100%", maxWidth: formattedMaxSize }
+    : { width: "100%", height: formattedSize, maxHeight: formattedMaxSize };
 });
 
 const transitionName = computed(() => {

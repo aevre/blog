@@ -30,6 +30,9 @@ const handleToggle = () => {
           <Icon v-else-if="!isMobile && collapsed" name="icon-park-outline:menu-unfold" size="28" />
           <Icon v-else name="hugeicons:menu-11" size="24" class="icon" />
         </button>
+        <div class="header-actions">
+          <slot name="header-action" />
+        </div>
       </header>
       <main class="main">
         <slot />
@@ -65,6 +68,13 @@ const handleToggle = () => {
     width: 100%;
     max-width: 140px;
   }
+}
+
+.header-actions {
+  margin-left: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .header {
