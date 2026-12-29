@@ -1,0 +1,13 @@
+{
+  "build": {
+    "action": "terminal",
+    "cmd": "pnpm run build"
+  },
+  "dev": {
+    "action": "terminal",
+    "cmd": "pnpm run dev"
+  },
+  "format:check": ["pnpm", "exec", "oxfmt", "--check", "."],
+  "lint": ["pnpm", "run", "lint"],
+  "typecheck": ["pnpm", "exec", "nuxt", "typecheck"]
+}
