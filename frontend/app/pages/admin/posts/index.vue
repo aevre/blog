@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ImageViewer } from "#components";
-import type { Column } from "~/components/BaseTable.vue";
+import type { DataTableColumn } from "~/components/DataView/types";
 import type { ApiPageResponse } from "~/types/api";
 import type { PostAdminMeta } from "~/types/post";
 
-const { $tc, $ts, $localePath } = useI18n();
+const { $tc, $ts } = useI18n();
 
 const searchQuery = ref("");
 const currentPage = ref(1);
@@ -50,7 +50,7 @@ function changePage(page: number) {
 //   }
 // }
 
-const columns = computed<Column<PostAdminMeta>[]>(() => [
+const columns = computed<DataTableColumn<PostAdminMeta, "actions">[]>(() => [
   {
     key: "id",
     title: "ID",
@@ -60,11 +60,6 @@ const columns = computed<Column<PostAdminMeta>[]>(() => [
     key: "cover",
     title: $ts("admin.posts.cover"),
     width: "80px",
-    render: (row, _) =>
-      h(ImageViewer, {
-        src: row.cover,
-        style: "width:56px; height: 40px; object-fit: cover; border-radius: 4px; display: block",
-      }),
   },
   {
     key: "title",
@@ -73,30 +68,10 @@ const columns = computed<Column<PostAdminMeta>[]>(() => [
   {
     key: "status",
     title: $ts("admin.posts.status"),
-    render: (row) => {
-      return h(
-        "span",
-        {
-          class: `status-tag status-tag-${row.status}`,
-        },
-        $ts(`admin.posts.statuses.${row.status}`),
-      );
-    },
   },
   {
     key: "actions",
     title: $ts("common.actions"),
-    render: (row) => {
-      return h(
-        "button",
-        {
-          onClick: () => {
-            navigateTo($localePath(`/admin/posts/edit/${row.id}`));
-          },
-        },
-        $ts("common.edit"),
-      );
-    },
   },
 ]);
 </script>
@@ -129,7 +104,30 @@ const columns = computed<Column<PostAdminMeta>[]>(() => [
     </div>
 
     <div class="table-wrapper">
-      <BaseTable :columns="columns" :data="posts" />
+      <DataViewTable :columns="columns" :data="posts" row-key="id">
+        <template #cell-cover="{ row }">
+          <ImageViewer
+            :src="row.cover"
+            style="width: 56px; height: 40px; object-fit: cover; border-radius: 4px; display: block"
+          />
+        </template>
+        <template #cell-status="{ row }">
+          <span :class="`status-tag status-tag-${row.status}`">
+            {{ $ts(`admin.posts.statused.${row.status}`) }}
+          </span>
+        </template>
+        <template #cell-actions="{ row }">
+          <button
+            @click="
+              () => {
+                navigateTo($localePath(`/admin/posts/edit/${row.id}`));
+              }
+            "
+          >
+            {{ $ts("common.edit") }}
+          </button>
+        </template>
+      </DataViewTable>
     </div>
 
     <div v-if="totalPages > 1" class="pagination">
