@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DataTableColumn } from "~/components/DataView/types";
 import type { ApiListResponse } from "~/types/api";
 import type { AdminFriendLink, LinkReviewStatus } from "~/types/link";
 
@@ -112,6 +113,29 @@ async function deleteLink(link: AdminFriendLink) {
     message.error($ts("admin.links.deleteFailed"));
   }
 }
+
+const columns = computed<DataTableColumn<AdminFriendLink, "actions">[]>(() => [
+  { key: "name", title: $ts("admin.links.site") },
+  {
+    key: "url",
+    title: $ts("admin.links.url"),
+  },
+  {
+    key: "status",
+    title: $ts("admin.links.status"),
+  },
+  {
+    key: "reviewStatus",
+    title: $ts("admin.links.reviewStatus"),
+  },
+  { key: "submitterID", title: $ts("admin.links.submitter") },
+  { key: "sortOrder", title: $ts("admin.links.sortOrder") },
+  {
+    key: "actions",
+    title: $ts("common.actions"),
+    width: "220px",
+  },
+]);
 </script>
 
 <template>
@@ -147,60 +171,38 @@ async function deleteLink(link: AdminFriendLink) {
         <BaseInput v-model="keyword" :placeholder="$ts('admin.links.search')" />
       </div>
 
-      <BaseCard class="table-card">
-        <BaseTable
-          :data="filteredLinks"
-          :columns="[
-            { key: 'name', title: $ts('admin.links.site') },
-            {
-              key: 'url',
-              title: $ts('admin.links.url'),
-              render: (link) =>
-                h('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer' }, link.url),
-            },
-            {
-              key: 'status',
-              title: $ts('admin.links.status'),
-              render: (link) => $ts(`admin.links.operationStatus.${link.status}`),
-            },
-            {
-              key: 'reviewStatus',
-              title: $ts('admin.links.reviewStatus'),
-              render: (link) => $ts(`admin.links.review.${link.reviewStatus}`),
-            },
-            { key: 'submitterID', title: $ts('admin.links.submitter') },
-            { key: 'sortOrder', title: $ts('admin.links.sortOrder') },
-            {
-              key: 'actions',
-              title: $ts('common.actions'),
-              width: '220px',
-              render: (link) =>
-                h('div', { class: 'actions' }, [
-                  ...(link.reviewStatus === 'pending'
-                    ? [
-                        h(
-                          'button',
-                          { class: 'approve', onClick: () => reviewLink(link, 'approved') },
-                          $ts('admin.links.approve'),
-                        ),
-                        h(
-                          'button',
-                          { class: 'reject', onClick: () => reviewLink(link, 'rejected') },
-                          $ts('admin.links.reject'),
-                        ),
-                      ]
-                    : []),
-                  h('button', { onClick: () => openDrawer(link) }, $ts('common.edit')),
-                  h(
-                    'button',
-                    { class: 'reject', onClick: () => deleteLink(link) },
-                    $ts('common.delete'),
-                  ),
-                ]),
-            },
-          ]"
-        />
-      </BaseCard>
+      <DataViewTable :data="filteredLinks" :columns="columns" row-key="id">
+        <template #cell-url="{ row }">
+          <a :href="row.url" target="_blank" rel="noopener noreferrer" />
+        </template>
+        <template #cell-status="{ row }">
+          {{ $ts(`admin.links.operationStatus.${row.status}`) }}
+        </template>
+        <template #cell-reviewStatus="{ row }">
+          {{ $ts(`admin.links.review.${row.reviewStatus}`) }}
+        </template>
+        <template #cell-actions="{ row }">
+          <div class="actions">
+            <template v-if="row.reviewStatus === 'pending'">
+              <button class="approve" @click="reviewLink(row, 'approved')">
+                {{ $ts("admin.links.approve") }}
+              </button>
+
+              <button class="reject" @click="reviewLink(row, 'rejected')">
+                {{ $ts("admin.links.reject") }}
+              </button>
+            </template>
+
+            <button @click="openDrawer(row)">
+              {{ $ts("common.edit") }}
+            </button>
+
+            <button class="reject" @click="deleteLink(row)">
+              {{ $ts("common.delete") }}
+            </button>
+          </div>
+        </template>
+      </DataViewTable>
 
       <BaseDrawer
         v-model:open="drawerOpen"
