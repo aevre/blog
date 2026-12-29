@@ -1,5 +1,5 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div>categories</div>
+  <div>{{ $ts("admin.sidebar.categories") }}</div>
 </template>

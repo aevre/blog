@@ -17,7 +17,7 @@ const {
   title,
   summary = "",
   cover = "",
-  date = "1970-01-01",
+  date = "",
   url,
   readTimeMinutes = 0,
   viewCount = 0,
@@ -25,7 +25,18 @@ const {
   tags = [],
 } = defineProps<Props>();
 
-const updatedAt = computed(() => `上次更新于 ${formatDate(date, "YYYY-MM-DD")}`);
+const { $ts, $tc, $getLocale } = useI18n();
+const updatedAt = computed(() => {
+  const value = new Date(date);
+  return Number.isNaN(value.getTime())
+    ? ""
+    : $ts("post.updatedAt", {
+        date: new Intl.DateTimeFormat($getLocale() || undefined, {
+          dateStyle: "medium",
+          timeZone: "UTC",
+        }).format(value),
+      });
+});
 
 const postCardRef = useTemplateRef<HTMLElement>("post-card");
 const isVisible = ref(false);
@@ -38,7 +49,7 @@ useAddClassOnIntersect(postCardRef, "show");
     <NuxtLinkLocale :to="url" class="post-card-link">
       <div class="cover">
         <NuxtImg v-if="cover" :src="cover" alt="" />
-        <span class="date">
+        <span v-if="updatedAt" class="date">
           <Icon name="fluent:clock-12-regular" />
           {{ updatedAt }}
         </span>
@@ -57,11 +68,11 @@ useAddClassOnIntersect(postCardRef, "show");
           <span class="stats-list">
             <span v-if="readTimeMinutes > 0" class="meta-item">
               <Icon name="fluent:book-clock-20-regular" />
-              阅读 {{ readTimeMinutes }} 分钟
+              {{ $ts("post.readTime", { count: readTimeMinutes }) }}
             </span>
             <span class="meta-item">
               <Icon name="fluent:eye-20-regular" />
-              {{ viewCount }} 次浏览
+              {{ $tc("post.views", viewCount) }}
             </span>
           </span>
         </div>

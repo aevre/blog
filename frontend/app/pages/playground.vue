@@ -3,12 +3,14 @@ definePageMeta({
   layout: false,
 });
 
-const createDummyPanel = (title: string) => ({
+const { $ts } = useI18n();
+
+const createDummyPanel = (titleKey: string) => ({
   setup() {
     return () =>
       h("div", { style: "padding: 10px;" }, [
-        h("h3", title),
-        h("p", `这是 ${title} 的面板内容区域。`),
+        h("h3", $ts(titleKey)),
+        h("p", $ts("playground.panelDescription", { title: $ts(titleKey) })),
       ]);
   },
 });
@@ -16,7 +18,7 @@ const createDummyPanel = (title: string) => ({
 const toolbar = useToolbar([
   {
     id: "item-1",
-    label: "返回顶部",
+    label: "tooltip.backToTop",
     icon: "mingcute:up-line",
     type: "action",
     priority: 100,
@@ -24,15 +26,15 @@ const toolbar = useToolbar([
   },
   {
     id: "item-3",
-    label: "大纲目录",
+    label: "tooltip.toc",
     icon: "mingcute:toc-line",
     type: "panel",
     priority: 85,
-    component: createDummyPanel("文章目录"),
+    component: createDummyPanel("tooltip.toc"),
   },
   {
     id: "item-4",
-    label: "全屏阅读",
+    label: "playground.fullscreen",
     icon: "mingcute:fullscreen-line",
     type: "action",
     priority: 80,
@@ -40,7 +42,7 @@ const toolbar = useToolbar([
   },
   {
     id: "item-5",
-    label: "夜间模式",
+    label: "themeControl.dark",
     icon: "mingcute:moon-line",
     type: "action",
     priority: 75,
@@ -50,64 +52,64 @@ const toolbar = useToolbar([
   },
   {
     id: "item-6",
-    label: "文章检索",
+    label: "playground.searchPosts",
     icon: "mingcute:search-line",
     type: "panel",
     priority: 70,
-    component: createDummyPanel("快捷搜索"),
+    component: createDummyPanel("playground.quickSearch"),
   },
   {
     id: "item-7",
-    label: "分享页面",
+    label: "playground.sharePage",
     icon: "mingcute:share-line",
     type: "panel",
     priority: 65,
-    component: createDummyPanel("分享面板"),
+    component: createDummyPanel("playground.sharePanel"),
     width: 300,
   },
   {
     id: "item-8",
-    label: "字体调整",
+    label: "playground.fontSettings",
     icon: "mingcute:font-size-line",
     type: "panel",
     priority: 60,
-    component: createDummyPanel("字体大小设置"),
+    component: createDummyPanel("playground.fontSize"),
   },
   {
     id: "item-9",
-    label: "背景主题",
+    label: "playground.backgroundTheme",
     icon: "mingcute:palette-line",
     type: "panel",
     priority: 55,
-    component: createDummyPanel("主题配色"),
+    component: createDummyPanel("playground.themeColors"),
   },
   {
     id: "item-12",
-    label: "评论留言",
+    label: "playground.comments",
     icon: "mingcute:message-3-line",
     type: "panel",
     priority: 40,
-    component: createDummyPanel("快捷评论区"),
+    component: createDummyPanel("playground.quickComments"),
   },
   {
     id: "item-13",
-    label: "历史足迹",
+    label: "playground.history",
     icon: "mingcute:history-line",
     type: "panel",
     priority: 35,
-    component: createDummyPanel("浏览历史"),
+    component: createDummyPanel("playground.browsingHistory"),
   },
   {
     id: "item-14",
-    label: "数据统计",
+    label: "playground.statistics",
     icon: "mingcute:bar-chart-line",
     type: "panel",
     priority: 30,
-    component: createDummyPanel("阅读数据统计"),
+    component: createDummyPanel("playground.readingStatistics"),
   },
   {
     id: "item-16",
-    label: "开发者模式",
+    label: "playground.developerMode",
     icon: "mingcute:code-line",
     type: "action",
     priority: 20,
@@ -115,35 +117,35 @@ const toolbar = useToolbar([
   },
   {
     id: "item-17",
-    label: "意见反馈",
+    label: "playground.feedback",
     icon: "mingcute:bug-line",
     type: "panel",
     priority: 15,
-    component: createDummyPanel("反馈表单"),
+    component: createDummyPanel("playground.feedbackForm"),
   },
   {
     id: "item-18",
-    label: "关于本站",
+    label: "playground.aboutSite",
     icon: "mingcute:information-line",
     type: "panel",
     priority: 10,
-    component: createDummyPanel("关于页面"),
+    component: createDummyPanel("page.about"),
   },
   {
     id: "item-19",
-    label: "帮助中心",
+    label: "playground.helpCenter",
     icon: "mingcute:question-line",
     type: "action",
     priority: 5,
-    handler: () => alert("帮助中心"),
+    handler: () => alert($ts("playground.helpCenter")),
   },
   {
     id: "item-20",
-    label: "系统设置",
+    label: "playground.systemSettings",
     icon: "mingcute:settings-1-line",
     type: "panel",
     priority: 1,
-    component: createDummyPanel("全局系统设置"),
+    component: createDummyPanel("playground.globalSettings"),
     width: 360,
   },
 ] as const);
@@ -240,11 +242,15 @@ const drawerOpen = ref(false);
 <template>
   <div class="container">
     <BaseDrawer v-model:open="drawerOpen" />
-    <button @click="drawerOpen = !drawerOpen">click</button>
-    <textarea v-model="content" class="content-input" placeholder="请输入需要摘要的内容" />
+    <button @click="drawerOpen = !drawerOpen">{{ $ts("playground.openDrawer") }}</button>
+    <textarea
+      v-model="content"
+      class="content-input"
+      :placeholder="$ts('playground.summaryPlaceholder')"
+    />
 
     <button class="submit-btn" :disabled="loading" @click="summarize">
-      {{ loading ? "生成中..." : "生成摘要" }}
+      {{ $ts(loading ? "playground.summarizing" : "playground.summarize") }}
     </button>
 
     <div class="summary">

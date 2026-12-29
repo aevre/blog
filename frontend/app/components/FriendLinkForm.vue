@@ -41,6 +41,7 @@ const form = ref<LinkFormData>({
   avatar: "",
 });
 
+const { $ts } = useI18n();
 const loading = ref(false);
 const errorMsg = ref("");
 const successMsg = ref("");
@@ -49,23 +50,22 @@ const successMsg = ref("");
  * 简单校验
  */
 function validate() {
-  if (!form.value.name.trim()) return "请输入站点名称";
-  if (!form.value.url.trim()) return "请输入站点链接";
+  if (!form.value.name.trim()) return $ts("friendLink.validation.nameRequired");
+  if (!form.value.url.trim()) return $ts("friendLink.validation.urlRequired");
   try {
     new URL(form.value.url);
   } catch {
-    return "站点链接格式错误";
+    return $ts("friendLink.validation.invalidUrl");
   }
   try {
     new URL(form.value.avatar);
   } catch {
-    return "站点LOGO链接格式错误";
+    return $ts("friendLink.validation.invalidLogoUrl");
   }
   return "";
 }
 
 const message = useMessage();
-const { $ts } = useI18n();
 
 async function handleSubmit() {
   errorMsg.value = "";
@@ -106,26 +106,26 @@ async function handleSubmit() {
       <div v-if="show" class="friend-link-form">
         <div ref="content" class="content">
           <form :aria-busy="loading" @submit.prevent="handleSubmit">
-            <h2 class="title">申请友链</h2>
+            <h2 class="title">{{ $ts("friendLink.requestLink") }}</h2>
 
             <label class="label">
-              <span>站点名称</span>
+              <span>{{ $ts("common.siteName") }}</span>
               <input v-model="form.name" type="text" class="input" />
             </label>
             <label class="label">
-              <span>站点链接</span>
+              <span>{{ $ts("friendLink.siteUrl") }}</span>
               <input v-model="form.url" type="text" placeholder="https://" class="input" />
             </label>
             <label class="label">
-              <span>站点描述</span>
+              <span>{{ $ts("common.siteDescription") }}</span>
               <input v-model="form.description" type="text" class="input" />
             </label>
             <label class="label">
-              <span>站点LOGO</span>
+              <span>{{ $ts("common.siteLogo") }}</span>
               <input v-model="form.avatar" type="text" placeholder="https://" class="input" />
             </label>
             <button type="submit" class="submit-btn" :disabled="loading">
-              {{ loading ? "提交中…" : "提交" }}
+              {{ $ts(loading ? "friendLink.submitting" : "friendLink.submit") }}
             </button>
           </form>
         </div>

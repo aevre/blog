@@ -101,7 +101,7 @@ function onScroll(e: Event) {
       }"
       @scroll="virtual ? onScroll : undefined"
     >
-      <div v-if="!data.length" class="table-empty" role="status">No data</div>
+      <div v-if="!data.length" class="table-empty" role="status">{{ $ts("common.noData") }}</div>
 
       <template v-else-if="virtual">
         <div class="table-virtual-spacer" :style="{ height: `${totalHeight}px` }">

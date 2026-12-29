@@ -171,7 +171,7 @@ watch(mode, async () => {
           ref="textarea"
           v-model="markdownRaw"
           :class="{ 'split-border': mode === 'both' }"
-          placeholder="输入文章内容"
+          :placeholder="$ts('admin.posts.editor.contentPlaceholder')"
           @scroll="syncToPreview"
         ></textarea>
       </div>

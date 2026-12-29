@@ -36,7 +36,24 @@
   },
   "friendLink": {
     "title": "Friend Links",
-    "requestLink": "Submit a Link"
+    "requestLink": "Submit a Link",
+    "requirements": {
+      "intro": "Before submitting a friend link, please make sure your site meets these requirements:",
+      "reciprocalLink": "Add a link to this blog on your site before submitting your request.",
+      "https": "Your site must load reliably over HTTPS.",
+      "content": "Your site must not contain advertising, pornography, political content, or other prohibited material.",
+      "removal": "Links may be removed without notice if the site remains inaccessible, the domain expires, or the site publishes prohibited content.",
+      "review": "Please wait for us to review your request. Approved links will appear in the friend links list."
+    },
+    "siteUrl": "Site URL",
+    "submit": "Submit",
+    "submitting": "Submitting…",
+    "validation": {
+      "nameRequired": "Enter the site name.",
+      "urlRequired": "Enter the site URL.",
+      "invalidUrl": "Enter a valid site URL.",
+      "invalidLogoUrl": "Enter a valid site logo URL."
+    }
   },
   "link": {
     "overview": {
@@ -66,8 +83,172 @@
       "profile": "Profile",
       "system": "System",
       "back": "back"
+    },
+    "links": {
+      "title": "Manage friend links",
+      "description": "Manage submitted links, review their status, and set their display order",
+      "total": "Total: {count}",
+      "search": "Search by name or URL",
+      "create": "Add friend link",
+      "edit": "Edit friend link",
+      "site": "Site",
+      "url": "URL",
+      "status": "Site status",
+      "reviewStatus": "Review status",
+      "submitter": "Submitted by",
+      "sortOrder": "Sort order",
+      "name": "Site name",
+      "siteUrl": "Site URL",
+      "avatar": "Icon URL",
+      "siteDescription": "Site description",
+      "categoryId": "Category ID",
+      "review": {
+        "all": "All links",
+        "pending": "Pending review",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "operationStatus": {
+        "normal": "Online",
+        "abnormal": "Unavailable"
+      },
+      "approve": "Approve",
+      "reject": "Reject",
+      "created": "Friend link added",
+      "updated": "Friend link updated",
+      "saveFailed": "Could not save the link. Check the data or version number.",
+      "rejectionPrompt": "Enter the reason for rejection",
+      "linkApproved": "Friend link approved",
+      "linkRejected": "Friend link rejected",
+      "reviewFailed": "Could not review the link. Check the version number.",
+      "deleteConfirm": "Delete “{name}”?",
+      "deleted": "Friend link deleted",
+      "deleteFailed": "Could not delete the link. Check the version number."
+    },
+    "posts": {
+      "title": "Manage posts",
+      "total": "=0 {count} posts | {count} post | {count} posts",
+      "create": "New post",
+      "search": "Search post titles…",
+      "cover": "Cover",
+      "postTitle": "Title",
+      "status": "Status",
+      "statuses": {
+        "published": "Published",
+        "draft": "Draft",
+        "archived": "Archived"
+      },
+      "editor": {
+        "titlePlaceholder": "Enter a post title…",
+        "contentPlaceholder": "Enter the post content",
+        "stats": "{characters} · {lines}",
+        "characters": "=0 {count} characters | {count} character | {count} characters",
+        "lines": "=0 {count} lines | {count} line | {count} lines",
+        "saveDraft": "Save as draft",
+        "publish": "Publish"
+      }
     }
   },
+  "common": {
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "noData": "No data",
+    "closeDrawer": "Close drawer",
+    "select": "Select",
+    "siteLogo": "Site logo",
+    "siteName": "Site name",
+    "siteDescription": "Site description",
+    "optional": "Optional"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "post": {
+    "listTitle": "Articles",
+    "updatedAt": "Last updated on {date}",
+    "readTime": "{count} min read",
+    "views": "=0 {count} views | {count} view | {count} views"
+  },
+  "welcome": {
+    "avatar": "Profile picture",
+    "greeting": "Cherish every moment.",
+    "scrollDown": "Scroll to articles"
+  },
+  "toolbar": {
+    "label": "Quick actions",
+    "moreActions": "More actions",
+    "closePanel": "Close panel",
+    "expand": "Expand toolbar"
+  },
+  "playground": {
+    "panelDescription": "This is the content area for {title}.",
+    "fullscreen": "Full-screen reading",
+    "searchPosts": "Search posts",
+    "quickSearch": "Quick search",
+    "sharePage": "Share this page",
+    "sharePanel": "Sharing options",
+    "fontSettings": "Font settings",
+    "fontSize": "Font size",
+    "backgroundTheme": "Background theme",
+    "themeColors": "Theme colors",
+    "comments": "Comments",
+    "quickComments": "Quick comments",
+    "history": "History",
+    "browsingHistory": "Browsing history",
+    "statistics": "Statistics",
+    "readingStatistics": "Reading statistics",
+    "developerMode": "Developer mode",
+    "feedback": "Send feedback",
+    "feedbackForm": "Feedback form",
+    "aboutSite": "About this site",
+    "helpCenter": "Help center",
+    "systemSettings": "System settings",
+    "globalSettings": "Global system settings",
+    "openDrawer": "Open drawer",
+    "summaryPlaceholder": "Enter text to summarize",
+    "summarizing": "Generating…",
+    "summarize": "Generate summary"
+  },
   "copy": "Copy",
-  "copied": "Copied"
+  "copied": "Copied",
+  "auth": {
+    "welcomeBack": "Welcome back",
+    "email": "Email",
+    "password": "Password",
+    "login": "Log in"
+  },
+  "bootstrap": {
+    "title": "Set up your site",
+    "description": "Create an administrator account and configure the basics of your site.",
+    "admin": {
+      "title": "Administrator account",
+      "description": "Use this account to sign in to the admin dashboard."
+    },
+    "site": {
+      "title": "Site information",
+      "description": "Set your site's name and public information."
+    },
+    "username": "Username",
+    "usernameHint": "3–32 characters",
+    "passwordHint": "At least 8 characters",
+    "confirmPassword": "Confirm password",
+    "greeting": "Welcome message",
+    "initializing": "Setting up…",
+    "finish": "Complete setup",
+    "footer": "Once setup is complete, you can log in with your administrator account.",
+    "validation": {
+      "passwordMismatch": "The passwords do not match.",
+      "incomplete": "Setup did not complete.",
+      "failed": "Setup failed. Check your entries and try again."
+    }
+  },
+  "baseInput": {
+    "hidePassword": "Hide password",
+    "showPassword": "Show password"
+  }
 }

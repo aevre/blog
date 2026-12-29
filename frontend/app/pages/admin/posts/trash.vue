@@ -1,5 +1,5 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div>trash</div>
+  <div>{{ $ts("admin.sidebar.trash") }}</div>
 </template>

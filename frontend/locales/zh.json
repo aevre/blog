@@ -36,7 +36,24 @@
   },
   "friendLink": {
     "title": "友情链接",
-    "requestLink": "提交链接"
+    "requestLink": "提交链接",
+    "requirements": {
+      "intro": "申请友链需要满足以下条件：",
+      "reciprocalLink": "请先在您的站点添加本博客的友链信息，再提交申请。",
+      "https": "站点可通过 HTTPS 稳定访问，并能正常加载。",
+      "content": "友链站点不得包含广告、色情、政治等违规内容。",
+      "removal": "若长期无法访问、域名失效或出现违规内容，将在不另行通知的情况下移除链接。",
+      "review": "提交申请后，请耐心等待审核。审核通过后，链接会显示在友链列表中。"
+    },
+    "siteUrl": "站点链接",
+    "submit": "提交",
+    "submitting": "提交中…",
+    "validation": {
+      "nameRequired": "请输入站点名称",
+      "urlRequired": "请输入站点链接",
+      "invalidUrl": "站点链接格式错误",
+      "invalidLogoUrl": "站点 Logo 链接格式错误"
+    }
   },
   "link": {
     "overview": {
@@ -66,8 +83,172 @@
       "profile": "个人资料",
       "system": "系统设置",
       "back": "返回"
+    },
+    "links": {
+      "title": "友链管理",
+      "description": "管理提交的友链、审核状态和展示顺序",
+      "total": "共 {count} 条",
+      "search": "搜索名称或网址",
+      "create": "新增友链",
+      "edit": "编辑友链",
+      "site": "站点",
+      "url": "网址",
+      "status": "运行状态",
+      "reviewStatus": "审核状态",
+      "submitter": "提交者",
+      "sortOrder": "排序",
+      "name": "站点名称",
+      "siteUrl": "站点网址",
+      "avatar": "图标地址",
+      "siteDescription": "站点简介",
+      "categoryId": "分类 ID",
+      "review": {
+        "all": "全部友链",
+        "pending": "待审核",
+        "approved": "已通过",
+        "rejected": "已拒绝"
+      },
+      "operationStatus": {
+        "normal": "正常",
+        "abnormal": "异常"
+      },
+      "approve": "通过",
+      "reject": "拒绝",
+      "created": "友链已创建",
+      "updated": "友链已更新",
+      "saveFailed": "保存失败，请检查数据或版本号",
+      "rejectionPrompt": "请输入拒绝原因",
+      "linkApproved": "已通过友链",
+      "linkRejected": "已拒绝友链",
+      "reviewFailed": "审核失败，请检查版本号",
+      "deleteConfirm": "确定删除「{name}」？",
+      "deleted": "友链已删除",
+      "deleteFailed": "删除失败，请检查版本号"
+    },
+    "posts": {
+      "title": "文章管理",
+      "total": "共 {count} 篇文章",
+      "create": "新建文章",
+      "search": "搜索文章标题…",
+      "cover": "封面",
+      "postTitle": "标题",
+      "status": "状态",
+      "statuses": {
+        "published": "已发布",
+        "draft": "草稿",
+        "archived": "归档中"
+      },
+      "editor": {
+        "titlePlaceholder": "输入文章标题…",
+        "contentPlaceholder": "输入文章内容",
+        "stats": "{characters} - {lines}",
+        "characters": "{count} 字",
+        "lines": "{count} 行",
+        "saveDraft": "存入草稿箱",
+        "publish": "发布"
+      }
     }
   },
+  "common": {
+    "actions": "操作",
+    "edit": "编辑",
+    "delete": "删除",
+    "cancel": "取消",
+    "save": "保存",
+    "noData": "暂无数据",
+    "closeDrawer": "关闭抽屉",
+    "select": "请选择",
+    "siteLogo": "站点标志",
+    "siteName": "站点名称",
+    "siteDescription": "站点描述",
+    "optional": "可选"
+  },
+  "pagination": {
+    "label": "分页",
+    "previous": "上一页",
+    "next": "下一页"
+  },
+  "post": {
+    "listTitle": "文章",
+    "updatedAt": "上次更新于 {date}",
+    "readTime": "阅读 {count} 分钟",
+    "views": "{count} 次浏览"
+  },
+  "welcome": {
+    "avatar": "个人头像",
+    "greeting": "珍惜每一刻。",
+    "scrollDown": "滚动到文章列表"
+  },
+  "toolbar": {
+    "label": "快捷操作",
+    "moreActions": "更多操作",
+    "closePanel": "关闭面板",
+    "expand": "展开工具栏"
+  },
+  "playground": {
+    "panelDescription": "这是 {title} 的面板内容区域。",
+    "fullscreen": "全屏阅读",
+    "searchPosts": "文章检索",
+    "quickSearch": "快捷搜索",
+    "sharePage": "分享页面",
+    "sharePanel": "分享面板",
+    "fontSettings": "字体调整",
+    "fontSize": "字体大小设置",
+    "backgroundTheme": "背景主题",
+    "themeColors": "主题配色",
+    "comments": "评论留言",
+    "quickComments": "快捷评论区",
+    "history": "历史足迹",
+    "browsingHistory": "浏览历史",
+    "statistics": "数据统计",
+    "readingStatistics": "阅读数据统计",
+    "developerMode": "开发者模式",
+    "feedback": "意见反馈",
+    "feedbackForm": "反馈表单",
+    "aboutSite": "关于本站",
+    "helpCenter": "帮助中心",
+    "systemSettings": "系统设置",
+    "globalSettings": "全局系统设置",
+    "openDrawer": "打开抽屉",
+    "summaryPlaceholder": "请输入需要摘要的内容",
+    "summarizing": "生成中…",
+    "summarize": "生成摘要"
+  },
   "copy": "复制",
-  "copied": "已复制"
+  "copied": "已复制",
+  "auth": {
+    "welcomeBack": "欢迎回来",
+    "email": "邮箱",
+    "password": "密码",
+    "login": "登录"
+  },
+  "bootstrap": {
+    "title": "初始化站点",
+    "description": "创建管理员账户并完成站点的基本配置。",
+    "admin": {
+      "title": "管理员账户",
+      "description": "使用此账户登录管理后台。"
+    },
+    "site": {
+      "title": "站点信息",
+      "description": "设置站点的名称和公开信息。"
+    },
+    "username": "用户名",
+    "usernameHint": "3–32 个字符",
+    "passwordHint": "至少 8 个字符",
+    "confirmPassword": "确认密码",
+    "greeting": "欢迎语",
+    "initializing": "正在初始化…",
+    "finish": "完成初始化",
+    "footer": "初始化完成后，你可以使用管理员账户登录。",
+    "validation": {
+      "passwordMismatch": "两次输入的密码不一致",
+      "incomplete": "初始化未完成",
+      "failed": "初始化失败，请检查输入后重试"
+    }
+  },
+  "baseInput": {
+    "hidePassword": "隐藏密码",
+    "showPassword": "显示密码"
+  }
 }

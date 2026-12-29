@@ -49,7 +49,7 @@ const togglePasswordVisibility = () => {
       <button
         v-if="inputType === 'password'"
         type="button"
-        :aria-label="isPasswordVisible ? '隐藏密码' : '显示密码'"
+        :aria-label="$ts(isPasswordVisible ? 'baseInput.hidePassword' : 'baseInput.showPassword')"
         class="password-toggle-button"
         :disabled="disabled"
         @click="togglePasswordVisibility"

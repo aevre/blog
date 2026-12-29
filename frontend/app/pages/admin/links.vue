@@ -5,18 +5,14 @@ import type { AdminFriendLink, LinkReviewStatus } from "~/types/link";
 const { data, refresh } = await useApiFetch<ApiListResponse<AdminFriendLink>>("/admin/links");
 const links = computed(() => data.value?.data ?? []);
 const message = useMessage();
+const { $ts } = useI18n();
 
 const { $api } = useNuxtApp();
 
 definePageMeta({ layout: false });
 
-const tabs: { key: "all" | LinkReviewStatus; label: string }[] = [
-  { key: "all", label: "全部友链" },
-  { key: "pending", label: "待审核" },
-  { key: "approved", label: "已通过" },
-  { key: "rejected", label: "已拒绝" },
-];
-const currentTab = ref<(typeof tabs)[number]["key"]>("all");
+const tabs = ["all", "pending", "approved", "rejected"] as const;
+const currentTab = ref<"all" | LinkReviewStatus>("all");
 const keyword = ref("");
 const drawerOpen = ref(false);
 const editing = ref<AdminFriendLink | null>(null);
@@ -40,7 +36,7 @@ const filteredLinks = computed(() =>
     .sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id),
 );
 
-const getTabCount = (key: (typeof tabs)[number]["key"]) =>
+const getTabCount = (key: (typeof tabs)[number]) =>
   key === "all"
     ? links.value.length
     : links.value.filter((link) => link.reviewStatus === key).length;
@@ -66,51 +62,54 @@ function openDrawer(link?: AdminFriendLink) {
 async function saveLink() {
   let url = "/links";
   let method: "post" | "patch" = "post";
-  let msg = "友链已创建";
+  let successKey: "admin.links.created" | "admin.links.updated" = "admin.links.created";
   if (editing.value) {
     url = `/admin/links/${editing.value.id}`;
     method = "patch";
-    msg = "友链已更新";
+    successKey = "admin.links.updated";
   }
   try {
     await $api(url, {
       method: method,
       body: { ...form, version: editing.value?.version ?? null },
     });
-    message.success(msg);
+    message.success($ts(successKey));
     drawerOpen.value = false;
     await refresh();
   } catch {
-    message.error("保存失败，请检查数据或版本号");
+    message.error($ts("admin.links.saveFailed"));
   }
 }
 
 async function reviewLink(link: AdminFriendLink, decision: "approved" | "rejected") {
-  const reason = decision === "rejected" ? (window.prompt("请输入拒绝原因") ?? "") : "";
+  const reason =
+    decision === "rejected" ? (window.prompt($ts("admin.links.rejectionPrompt")) ?? "") : "";
   if (decision === "rejected" && !reason.trim()) return;
   try {
     await useApiFetch(`/admin/links/${link.id}/review`, {
       method: "post",
       body: { version: link.version, decision, reason },
     });
-    message.success(decision === "approved" ? "已通过友链" : "已拒绝友链");
+    message.success(
+      $ts(decision === "approved" ? "admin.links.linkApproved" : "admin.links.linkRejected"),
+    );
     await refresh();
   } catch {
-    message.error("审核失败，请检查版本号");
+    message.error($ts("admin.links.reviewFailed"));
   }
 }
 
 async function deleteLink(link: AdminFriendLink) {
-  if (!window.confirm(`确定删除「${link.name}」？`)) return;
+  if (!window.confirm($ts("admin.links.deleteConfirm", { name: link.name }))) return;
   try {
     await useApiFetch(`/admin/links/${link.id}`, {
       method: "delete",
       body: { version: link.version },
     });
-    message.success("友链已删除");
+    message.success($ts("admin.links.deleted"));
     await refresh();
   } catch {
-    message.error("删除失败，请检查版本号");
+    message.error($ts("admin.links.deleteFailed"));
   }
 }
 </script>
@@ -119,53 +118,61 @@ async function deleteLink(link: AdminFriendLink) {
   <NuxtLayout name="admin-layout">
     <template #header-action>
       <button class="create-btn" type="button" @click="openDrawer()">
-        <Icon name="akar-icons:plus" :size="16" /> 新增友链
+        <Icon name="akar-icons:plus" :size="16" /> {{ $ts("admin.links.create") }}
       </button>
     </template>
 
     <section class="links-page">
       <header class="page-heading">
         <div>
-          <h1>友链管理</h1>
-          <p>管理提交的友链、审核状态和展示顺序</p>
+          <h1>{{ $ts("admin.links.title") }}</h1>
+          <p>{{ $ts("admin.links.description") }}</p>
         </div>
-        <span class="total-count">共 {{ links.length }} 条</span>
+        <span class="total-count">{{ $ts("admin.links.total", { count: links.length }) }}</span>
       </header>
 
       <div class="tabs">
         <button
           v-for="tab in tabs"
-          :key="tab.key"
+          :key="tab"
           type="button"
-          :class="{ active: currentTab === tab.key }"
-          @click="currentTab = tab.key"
+          :class="{ active: currentTab === tab }"
+          @click="currentTab = tab"
         >
-          {{ tab.label }} <span>{{ getTabCount(tab.key) }}</span>
+          {{ $ts(`admin.links.review.${tab}`) }} <span>{{ getTabCount(tab) }}</span>
         </button>
       </div>
 
       <div class="filter-row">
-        <BaseInput v-model="keyword" placeholder="搜索名称或网址" />
+        <BaseInput v-model="keyword" :placeholder="$ts('admin.links.search')" />
       </div>
 
       <BaseCard class="table-card">
         <BaseTable
           :data="filteredLinks"
           :columns="[
-            { key: 'name', title: '站点' },
+            { key: 'name', title: $ts('admin.links.site') },
             {
               key: 'url',
-              title: '网址',
+              title: $ts('admin.links.url'),
               render: (link) =>
                 h('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer' }, link.url),
             },
-            { key: 'status', title: '运行状态' },
-            { key: 'reviewStatus', title: '审核状态' },
-            { key: 'submitterID', title: '提交者' },
-            { key: 'sortOrder', title: '排序' },
+            {
+              key: 'status',
+              title: $ts('admin.links.status'),
+              render: (link) => $ts(`admin.links.operationStatus.${link.status}`),
+            },
+            {
+              key: 'reviewStatus',
+              title: $ts('admin.links.reviewStatus'),
+              render: (link) => $ts(`admin.links.review.${link.reviewStatus}`),
+            },
+            { key: 'submitterID', title: $ts('admin.links.submitter') },
+            { key: 'sortOrder', title: $ts('admin.links.sortOrder') },
             {
               key: 'actions',
-              title: '操作',
+              title: $ts('common.actions'),
               width: '220px',
               render: (link) =>
                 h('div', { class: 'actions' }, [
@@ -174,17 +181,21 @@ async function deleteLink(link: AdminFriendLink) {
                         h(
                           'button',
                           { class: 'approve', onClick: () => reviewLink(link, 'approved') },
-                          '通过',
+                          $ts('admin.links.approve'),
                         ),
                         h(
                           'button',
                           { class: 'reject', onClick: () => reviewLink(link, 'rejected') },
-                          '拒绝',
+                          $ts('admin.links.reject'),
                         ),
                       ]
                     : []),
-                  h('button', { onClick: () => openDrawer(link) }, '编辑'),
-                  h('button', { class: 'reject', onClick: () => deleteLink(link) }, '删除'),
+                  h('button', { onClick: () => openDrawer(link) }, $ts('common.edit')),
+                  h(
+                    'button',
+                    { class: 'reject', onClick: () => deleteLink(link) },
+                    $ts('common.delete'),
+                  ),
                 ]),
             },
           ]"
@@ -197,21 +208,28 @@ async function deleteLink(link: AdminFriendLink) {
         :z-index="50"
         size="min(90vw, 500px)"
         max-size="100vw"
-        title="编辑友链"
+        :title="$ts(editing ? 'admin.links.edit' : 'admin.links.create')"
         closable
         mask
         mask-closable
       >
         <form class="edit-form" @submit.prevent="saveLink">
-          <label>站点名称<BaseInput v-model="form.name" /></label>
-          <label>站点网址<BaseInput v-model="form.url" /></label>
-          <label>图标地址<BaseInput v-model="form.avatar" /></label>
-          <label>站点简介<textarea v-model="form.description" rows="3" /></label>
-          <label>分类 ID<BaseInput v-model="form.categoryId" type="number" /></label>
-          <label>排序<BaseInput v-model="form.sortOrder" type="number" /></label>
+          <label>{{ $ts("admin.links.name") }}<BaseInput v-model="form.name" /></label>
+          <label>{{ $ts("admin.links.siteUrl") }}<BaseInput v-model="form.url" /></label>
+          <label>{{ $ts("admin.links.avatar") }}<BaseInput v-model="form.avatar" /></label>
+          <label
+            >{{ $ts("admin.links.siteDescription")
+            }}<textarea v-model="form.description" rows="3" />
+          </label>
+          <label
+            >{{ $ts("admin.links.categoryId") }}<BaseInput v-model="form.categoryId" type="number"
+          /></label>
+          <label
+            >{{ $ts("admin.links.sortOrder") }}<BaseInput v-model="form.sortOrder" type="number"
+          /></label>
           <div class="form-actions">
-            <button type="button" @click="drawerOpen = false">取消</button>
-            <button class="create-btn" type="submit">保存</button>
+            <button type="button" @click="drawerOpen = false">{{ $ts("common.cancel") }}</button>
+            <button class="create-btn" type="submit">{{ $ts("common.save") }}</button>
           </div>
         </form>
       </BaseDrawer>

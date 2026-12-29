@@ -16,7 +16,7 @@ const handleTocClick = (id: string) => {
 </script>
 
 <template>
-  <nav class="toc-nav" aria-label="文章目录">
+  <nav class="toc-nav" :aria-label="$ts('tooltip.toc')">
     <ul class="toc-list">
       <li
         v-for="item in toc"

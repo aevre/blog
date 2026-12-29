@@ -12,7 +12,11 @@ const handleLogoClicked = () => {
 
 <template>
   <div class="logo" @click="handleLogoClicked">
-    <NuxtImg src="https://q1.qlogo.cn/g?b=qq&nk=188191770&s=640" alt="logo" class="avatar-image" />
+    <NuxtImg
+      src="https://q1.qlogo.cn/g?b=qq&nk=188191770&s=640"
+      :alt="$ts('common.siteLogo')"
+      class="avatar-image"
+    />
   </div>
 </template>
 

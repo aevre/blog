@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
               v-if="closable"
               type="button"
               class="drawer-close"
-              aria-label="关闭抽屉"
+              :aria-label="$ts('common.closeDrawer')"
               @click="closeDrawer"
             >
               <Icon name="material-symbols:close" size="24" />

@@ -15,6 +15,7 @@ interface PaginationItem {
 }
 
 const { total, siblingCount = 1, disabled = false } = defineProps<PaginationProps>();
+const { $ts } = useI18n();
 
 const page = defineModel<number>("page", { required: true });
 const pageSize = defineModel<number>("pageSize", { required: true });
@@ -85,7 +86,7 @@ const items = computed<PaginationItem[]>(() => {
   result.push({
     key: "prev",
     type: "prev",
-    label: "Previous",
+    label: $ts("pagination.previous"),
     active: false,
     disabled: disabled || page.value <= 1,
   });
@@ -95,7 +96,7 @@ const items = computed<PaginationItem[]>(() => {
   result.push({
     key: "next",
     type: "next",
-    label: "Next",
+    label: $ts("pagination.next"),
     active: false,
     disabled: disabled || page.value >= totalPages.value,
   });
