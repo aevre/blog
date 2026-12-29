@@ -31,7 +31,11 @@ const handleDownArrowClick = () => {
         <p class="greetings">{{ $ts("welcome.greeting") }}</p>
       </div>
     </div>
-    <button class="down-arrow" :aria-label="$ts('welcome.scrollDown')" @click="handleDownArrowClick">
+    <button
+      class="down-arrow"
+      :aria-label="$ts('welcome.scrollDown')"
+      @click="handleDownArrowClick"
+    >
       <Icon name="mingcute:down-line" size="50" />
     </button>
   </div>

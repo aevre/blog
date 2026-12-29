@@ -243,7 +243,11 @@ const drawerOpen = ref(false);
   <div class="container">
     <BaseDrawer v-model:open="drawerOpen" />
     <button @click="drawerOpen = !drawerOpen">{{ $ts("playground.openDrawer") }}</button>
-    <textarea v-model="content" class="content-input" :placeholder="$ts('playground.summaryPlaceholder')" />
+    <textarea
+      v-model="content"
+      class="content-input"
+      :placeholder="$ts('playground.summaryPlaceholder')"
+    />
 
     <button class="submit-btn" :disabled="loading" @click="summarize">
       {{ $ts(loading ? "playground.summarizing" : "playground.summarize") }}

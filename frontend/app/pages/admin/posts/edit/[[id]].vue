@@ -55,7 +55,11 @@ const lineCount = computed(() => {
     <NuxtLayout name="admin-sub-layout">
       <template #actions>
         <div class="editor-header">
-          <BaseInput v-model="title" class="title-input" :placeholder="$ts('admin.posts.editor.titlePlaceholder')" />
+          <BaseInput
+            v-model="title"
+            class="title-input"
+            :placeholder="$ts('admin.posts.editor.titlePlaceholder')"
+          />
         </div>
       </template>
       <div class="editor-body">
@@ -63,12 +67,14 @@ const lineCount = computed(() => {
       </div>
       <div class="editor-footer">
         <div class="detail">
-          <div>{{
-            $ts("admin.posts.editor.stats", {
-              characters: $tc("admin.posts.editor.characters", charCount),
-              lines: $tc("admin.posts.editor.lines", lineCount),
-            })
-          }}</div>
+          <div>
+            {{
+              $ts("admin.posts.editor.stats", {
+                characters: $tc("admin.posts.editor.characters", charCount),
+                lines: $tc("admin.posts.editor.lines", lineCount),
+              })
+            }}
+          </div>
         </div>
         <div class="actions">
           <button class="btn trash">{{ $ts("admin.posts.editor.saveDraft") }}</button>

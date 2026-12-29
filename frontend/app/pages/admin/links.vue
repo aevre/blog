@@ -82,7 +82,8 @@ async function saveLink() {
 }
 
 async function reviewLink(link: AdminFriendLink, decision: "approved" | "rejected") {
-  const reason = decision === "rejected" ? (window.prompt($ts("admin.links.rejectionPrompt")) ?? "") : "";
+  const reason =
+    decision === "rejected" ? (window.prompt($ts("admin.links.rejectionPrompt")) ?? "") : "";
   if (decision === "rejected" && !reason.trim()) return;
   try {
     await useApiFetch(`/admin/links/${link.id}/review`, {
@@ -157,8 +158,16 @@ async function deleteLink(link: AdminFriendLink) {
               render: (link) =>
                 h('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer' }, link.url),
             },
-            { key: 'status', title: $ts('admin.links.status'), render: (link) => $ts(`admin.links.operationStatus.${link.status}`) },
-            { key: 'reviewStatus', title: $ts('admin.links.reviewStatus'), render: (link) => $ts(`admin.links.review.${link.reviewStatus}`) },
+            {
+              key: 'status',
+              title: $ts('admin.links.status'),
+              render: (link) => $ts(`admin.links.operationStatus.${link.status}`),
+            },
+            {
+              key: 'reviewStatus',
+              title: $ts('admin.links.reviewStatus'),
+              render: (link) => $ts(`admin.links.review.${link.reviewStatus}`),
+            },
             { key: 'submitterID', title: $ts('admin.links.submitter') },
             { key: 'sortOrder', title: $ts('admin.links.sortOrder') },
             {
@@ -182,7 +191,11 @@ async function deleteLink(link: AdminFriendLink) {
                       ]
                     : []),
                   h('button', { onClick: () => openDrawer(link) }, $ts('common.edit')),
-                  h('button', { class: 'reject', onClick: () => deleteLink(link) }, $ts('common.delete')),
+                  h(
+                    'button',
+                    { class: 'reject', onClick: () => deleteLink(link) },
+                    $ts('common.delete'),
+                  ),
                 ]),
             },
           ]"
@@ -204,9 +217,16 @@ async function deleteLink(link: AdminFriendLink) {
           <label>{{ $ts("admin.links.name") }}<BaseInput v-model="form.name" /></label>
           <label>{{ $ts("admin.links.siteUrl") }}<BaseInput v-model="form.url" /></label>
           <label>{{ $ts("admin.links.avatar") }}<BaseInput v-model="form.avatar" /></label>
-          <label>{{ $ts("admin.links.siteDescription") }}<textarea v-model="form.description" rows="3" /></label>
-          <label>{{ $ts("admin.links.categoryId") }}<BaseInput v-model="form.categoryId" type="number" /></label>
-          <label>{{ $ts("admin.links.sortOrder") }}<BaseInput v-model="form.sortOrder" type="number" /></label>
+          <label
+            >{{ $ts("admin.links.siteDescription")
+            }}<textarea v-model="form.description" rows="3" />
+          </label>
+          <label
+            >{{ $ts("admin.links.categoryId") }}<BaseInput v-model="form.categoryId" type="number"
+          /></label>
+          <label
+            >{{ $ts("admin.links.sortOrder") }}<BaseInput v-model="form.sortOrder" type="number"
+          /></label>
           <div class="form-actions">
             <button type="button" @click="drawerOpen = false">{{ $ts("common.cancel") }}</button>
             <button class="create-btn" type="submit">{{ $ts("common.save") }}</button>
