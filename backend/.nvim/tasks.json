@@ -1,0 +1,6 @@
+{
+  "dev": {
+    "action": "terminal",
+    "cmd": "go run ./cmd/server"
+  }
+}
