@@ -270,12 +270,12 @@ onBeforeUnmount(() => {
           <div class="floating-toolbar-panel-content">
             <header class="floating-toolbar-panel-header">
               <h2 class="floating-toolbar-panel-title">
-                {{ overflowOpen ? "更多操作" : activePanel?.label }}
+                {{ overflowOpen ? $ts("toolbar.moreActions") : activePanel?.label }}
               </h2>
               <button
                 class="floating-toolbar-close"
                 type="button"
-                aria-label="关闭面板"
+                :aria-label="$ts('toolbar.closePanel')"
                 @click="closePanel"
               >
                 <span aria-hidden="true">×</span>
@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
       <nav
         ref="bar"
         class="floating-toolbar-bar"
-        :aria-label="label"
+        :aria-label="label ?? $ts('toolbar.label')"
         :aria-hidden="isCollapsed"
         :inert="isCollapsed"
         @focusin="focused = true"
@@ -360,8 +360,8 @@ onBeforeUnmount(() => {
           class="floating-toolbar-button floating-toolbar__more"
           :class="{ 'is-active': overflowOpen }"
           type="button"
-          aria-label="更多操作"
-          title="更多操作"
+          :aria-label="$ts('toolbar.moreActions')"
+          :title="$ts('toolbar.moreActions')"
           :aria-expanded="overflowOpen"
           @click="toggleOverflow"
         >
@@ -372,7 +372,7 @@ onBeforeUnmount(() => {
       <button
         class="floating-toolbar-expand"
         type="button"
-        aria-label="展开工具栏"
+        :aria-label="$ts('toolbar.expand')"
         :aria-expanded="!isCollapsed"
         :aria-hidden="!isCollapsed"
         :inert="!isCollapsed"

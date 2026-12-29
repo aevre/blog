@@ -4,7 +4,7 @@ import type { Column } from "~/components/BaseTable.vue";
 import type { ApiPageResponse } from "~/types/api";
 import type { PostAdminMeta } from "~/types/post";
 
-// const message = useMessage();
+const { $tc, $ts, $localePath } = useI18n();
 
 const searchQuery = ref("");
 const currentPage = ref(1);
@@ -50,15 +50,15 @@ function changePage(page: number) {
 //   }
 // }
 
-const columns: Column<PostAdminMeta>[] = [
+const columns = computed<Column<PostAdminMeta>[]>(() => [
   {
     key: "id",
-    title: "id",
+    title: "ID",
     width: "35px",
   },
   {
     key: "cover",
-    title: "封面",
+    title: $ts("admin.posts.cover"),
     width: "80px",
     render: (row, _) =>
       h(ImageViewer, {
@@ -68,44 +68,37 @@ const columns: Column<PostAdminMeta>[] = [
   },
   {
     key: "title",
-    title: "标题",
+    title: $ts("admin.posts.postTitle"),
   },
   {
     key: "status",
-    title: "状态",
+    title: $ts("admin.posts.status"),
     render: (row) => {
-      let status: string = "归档中";
-      if (row.status === "published") {
-        status = "已发布";
-      }
-      if (row.status === "draft") {
-        status = "草稿";
-      }
       return h(
         "span",
         {
           class: `status-tag status-tag-${row.status}`,
         },
-        status,
+        $ts(`admin.posts.statuses.${row.status}`),
       );
     },
   },
   {
     key: "actions",
-    title: "操作",
+    title: $ts("common.actions"),
     render: (row) => {
       return h(
         "button",
         {
           onClick: () => {
-            navigateTo(`/admin/posts/edit/${row.id}`);
+            navigateTo($localePath(`/admin/posts/edit/${row.id}`));
           },
         },
-        "编辑",
+        $ts("common.edit"),
       );
     },
   },
-];
+]);
 </script>
 
 <template>
@@ -113,12 +106,12 @@ const columns: Column<PostAdminMeta>[] = [
     <div class="sticky-area">
       <header class="page-header">
         <div class="header-left">
-          <h1 class="page-title">文章管理</h1>
-          <span class="post-count">共 {{ total }} 篇文章</span>
+          <h1 class="page-title">{{ $ts("admin.posts.title") }}</h1>
+          <span class="post-count">{{ $tc("admin.posts.total", total) }}</span>
         </div>
         <NuxtLinkLocale :to="'/admin/posts/edit'" class="create-btn">
           <Icon name="mdi:plus" size="18" />
-          新建文章
+          {{ $ts("admin.posts.create") }}
         </NuxtLinkLocale>
       </header>
 
@@ -128,7 +121,7 @@ const columns: Column<PostAdminMeta>[] = [
           <input
             v-model="searchQuery"
             class="search-input"
-            placeholder="搜索文章标题..."
+            :placeholder="$ts('admin.posts.search')"
             @input="onSearch"
           />
         </div>
@@ -140,7 +133,12 @@ const columns: Column<PostAdminMeta>[] = [
     </div>
 
     <div v-if="totalPages > 1" class="pagination">
-      <button class="page-btn" :disabled="currentPage <= 1" @click="changePage(currentPage - 1)">
+      <button
+        class="page-btn"
+        :aria-label="$ts('pagination.previous')"
+        :disabled="currentPage <= 1"
+        @click="changePage(currentPage - 1)"
+      >
         <Icon name="mingcute:left-line" size="16" />
       </button>
       <template v-for="page in totalPages" :key="page">
@@ -158,6 +156,7 @@ const columns: Column<PostAdminMeta>[] = [
       </template>
       <button
         class="page-btn"
+        :aria-label="$ts('pagination.next')"
         :disabled="currentPage >= totalPages"
         @click="changePage(currentPage + 1)"
       >

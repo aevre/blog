@@ -80,7 +80,7 @@ const { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLea
       </main>
       <div class="article-toc">
         <div class="article-toc-header" @click="tocShow = !tocShow">
-          <span class="title">目录</span>
+          <span class="title">{{ $ts("tooltip.toc") }}</span>
           <Icon
             class="icon"
             :name="`${tocShow ? 'mingcute:up-line' : 'mingcute:down-line'}`"

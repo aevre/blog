@@ -1,5 +1,5 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div>settings</div>
+  <div>{{ $ts("admin.sidebar.settings") }}</div>
 </template>

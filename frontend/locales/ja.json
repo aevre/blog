@@ -36,7 +36,24 @@
   },
   "friendLink": {
     "title": "フレンドリンク",
-    "requestLink": "リンクを投稿"
+    "requestLink": "リンクを投稿",
+    "requirements": {
+      "intro": "フレンドリンクを申請するには、以下の条件を満たす必要があります。",
+      "reciprocalLink": "申請前に、ご自身のサイトに当ブログへのリンクを掲載してください。",
+      "https": "サイトが HTTPS で安定して表示されること。",
+      "content": "広告、性的コンテンツ、政治的なコンテンツ、その他の禁止されている内容を含まないこと。",
+      "removal": "長期間アクセスできない場合、ドメインが失効した場合、または禁止コンテンツが掲載された場合は、予告なくリンクを削除することがあります。",
+      "review": "申請後は審査結果をお待ちください。承認されたリンクはフレンドリンク一覧に掲載されます。"
+    },
+    "siteUrl": "サイトの URL",
+    "submit": "送信",
+    "submitting": "送信中…",
+    "validation": {
+      "nameRequired": "サイト名を入力してください。",
+      "urlRequired": "サイトの URL を入力してください。",
+      "invalidUrl": "有効なサイトの URL を入力してください。",
+      "invalidLogoUrl": "有効なサイトロゴの URL を入力してください。"
+    }
   },
   "link": {
     "overview": {
@@ -66,8 +83,172 @@
       "profile": "プロフィール",
       "system": "システム",
       "back": "バック"
+    },
+    "links": {
+      "title": "相互リンク管理",
+      "description": "申請されたリンクの審査状況や表示順を管理します",
+      "total": "全 {count} 件",
+      "search": "サイト名または URL で検索",
+      "create": "相互リンクを追加",
+      "edit": "相互リンクを編集",
+      "site": "サイト",
+      "url": "URL",
+      "status": "稼働状況",
+      "reviewStatus": "審査状況",
+      "submitter": "申請者",
+      "sortOrder": "表示順",
+      "name": "サイト名",
+      "siteUrl": "サイトの URL",
+      "avatar": "アイコンの URL",
+      "siteDescription": "サイトの紹介",
+      "categoryId": "カテゴリー ID",
+      "review": {
+        "all": "すべてのリンク",
+        "pending": "審査待ち",
+        "approved": "承認済み",
+        "rejected": "却下済み"
+      },
+      "operationStatus": {
+        "normal": "正常",
+        "abnormal": "異常"
+      },
+      "approve": "承認",
+      "reject": "却下",
+      "created": "相互リンクを追加しました",
+      "updated": "相互リンクを更新しました",
+      "saveFailed": "保存できませんでした。データまたはバージョン番号を確認してください。",
+      "rejectionPrompt": "却下する理由を入力してください",
+      "linkApproved": "相互リンクを承認しました",
+      "linkRejected": "相互リンクを却下しました",
+      "reviewFailed": "審査結果を保存できませんでした。バージョン番号を確認してください。",
+      "deleteConfirm": "「{name}」を削除しますか？",
+      "deleted": "相互リンクを削除しました",
+      "deleteFailed": "削除できませんでした。バージョン番号を確認してください。"
+    },
+    "posts": {
+      "title": "記事管理",
+      "total": "全 {count} 件の記事",
+      "create": "新規記事",
+      "search": "記事タイトルを検索…",
+      "cover": "カバー画像",
+      "postTitle": "タイトル",
+      "status": "ステータス",
+      "statuses": {
+        "published": "公開済み",
+        "draft": "下書き",
+        "archived": "アーカイブ済み"
+      },
+      "editor": {
+        "titlePlaceholder": "記事タイトルを入力…",
+        "contentPlaceholder": "記事本文を入力",
+        "stats": "{characters}・{lines}",
+        "characters": "{count} 文字",
+        "lines": "{count} 行",
+        "saveDraft": "下書きとして保存",
+        "publish": "公開"
+      }
     }
   },
+  "common": {
+    "actions": "操作",
+    "edit": "編集",
+    "delete": "削除",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "noData": "データがありません",
+    "closeDrawer": "ドロワーを閉じる",
+    "select": "選択してください",
+    "siteLogo": "サイトのロゴ",
+    "siteName": "サイト名",
+    "siteDescription": "サイトの説明",
+    "optional": "任意"
+  },
+  "pagination": {
+    "label": "ページ送り",
+    "previous": "前のページ",
+    "next": "次のページ"
+  },
+  "post": {
+    "listTitle": "記事",
+    "updatedAt": "最終更新日：{date}",
+    "readTime": "読了目安：{count} 分",
+    "views": "{count} 回閲覧"
+  },
+  "welcome": {
+    "avatar": "プロフィール画像",
+    "greeting": "一瞬一瞬を大切に。",
+    "scrollDown": "記事一覧へスクロール"
+  },
+  "toolbar": {
+    "label": "クイック操作",
+    "moreActions": "その他の操作",
+    "closePanel": "パネルを閉じる",
+    "expand": "ツールバーを展開"
+  },
+  "playground": {
+    "panelDescription": "ここは「{title}」パネルのコンテンツエリアです。",
+    "fullscreen": "全画面表示",
+    "searchPosts": "記事を検索",
+    "quickSearch": "クイック検索",
+    "sharePage": "ページを共有",
+    "sharePanel": "共有メニュー",
+    "fontSettings": "フォント設定",
+    "fontSize": "文字サイズ",
+    "backgroundTheme": "背景テーマ",
+    "themeColors": "テーマカラー",
+    "comments": "コメント",
+    "quickComments": "クイックコメント",
+    "history": "履歴",
+    "browsingHistory": "閲覧履歴",
+    "statistics": "統計",
+    "readingStatistics": "閲覧統計",
+    "developerMode": "開発者モード",
+    "feedback": "フィードバックを送る",
+    "feedbackForm": "フィードバックフォーム",
+    "aboutSite": "このサイトについて",
+    "helpCenter": "ヘルプセンター",
+    "systemSettings": "システム設定",
+    "globalSettings": "全体のシステム設定",
+    "openDrawer": "ドロワーを開く",
+    "summaryPlaceholder": "要約する内容を入力してください",
+    "summarizing": "生成中…",
+    "summarize": "要約を生成"
+  },
   "copy": "コピー",
-  "copied": "コピーしました"
+  "copied": "コピーしました",
+  "auth": {
+    "welcomeBack": "おかえりなさい",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "login": "ログイン"
+  },
+  "bootstrap": {
+    "title": "サイトの初期設定",
+    "description": "管理者アカウントを作成し、サイトの基本設定を行います。",
+    "admin": {
+      "title": "管理者アカウント",
+      "description": "このアカウントで管理画面にログインします。"
+    },
+    "site": {
+      "title": "サイト情報",
+      "description": "サイト名と公開情報を設定します。"
+    },
+    "username": "ユーザー名",
+    "usernameHint": "3～32 文字",
+    "passwordHint": "8 文字以上",
+    "confirmPassword": "パスワードの確認",
+    "greeting": "ウェルカムメッセージ",
+    "initializing": "設定中…",
+    "finish": "設定を完了する",
+    "footer": "初期設定が完了すると、管理者アカウントでログインできます。",
+    "validation": {
+      "passwordMismatch": "パスワードが一致しません。",
+      "incomplete": "初期設定が完了しませんでした。",
+      "failed": "初期設定に失敗しました。入力内容を確認して、もう一度お試しください。"
+    }
+  },
+  "baseInput": {
+    "hidePassword": "パスワードを非表示にする",
+    "showPassword": "パスワードを表示する"
+  }
 }

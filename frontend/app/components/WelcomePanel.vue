@@ -24,14 +24,14 @@ const handleDownArrowClick = () => {
         <div class="avatar">
           <NuxtImg
             src="https://q1.qlogo.cn/g?b=qq&nk=188191770&s=640"
-            alt="avatar"
+            :alt="$ts('welcome.avatar')"
             class="avatar-image"
           />
         </div>
-        <p class="greetings">Cherish every moment.</p>
+        <p class="greetings">{{ $ts("welcome.greeting") }}</p>
       </div>
     </div>
-    <button class="down-arrow" @click="handleDownArrowClick">
+    <button class="down-arrow" :aria-label="$ts('welcome.scrollDown')" @click="handleDownArrowClick">
       <Icon name="mingcute:down-line" size="50" />
     </button>
   </div>

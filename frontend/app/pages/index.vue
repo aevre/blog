@@ -30,7 +30,7 @@ watch(page, () => {
     <WelcomePanel />
     <ContentPanel :spacer="false" class="content-panel">
       <div class="post-list">
-        <h1 v-if="posts.length > 0" class="title">Article</h1>
+        <h1 v-if="posts.length > 0" class="title">{{ $ts("post.listTitle") }}</h1>
         <PostCard
           v-for="(post, index) in posts"
           :key="post.id"
@@ -48,11 +48,12 @@ watch(page, () => {
       </div>
       <BasePagination v-model:page="page" :page-size="pageSize" :total="total">
         <template #default="{ items, select }">
-          <nav class="pagination">
+          <nav class="pagination" :aria-label="$ts('pagination.label')">
             <button
               v-for="item in items"
               :key="item.key"
               :disabled="item.disabled"
+              :aria-current="item.active ? 'page' : undefined"
               :class="{
                 active: item.active,
                 'pagination-item': true,

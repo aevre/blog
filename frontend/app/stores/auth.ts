@@ -47,7 +47,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
 
   const login = async (email: string, password: string) => {
-    const { $api } = useNuxtApp();
+    const { $api, $localePath } = useNuxtApp();
     const response = await $api<ApiResponse<User>>("/auth/login", {
       method: "post",
       body: { email, password },
@@ -64,11 +64,11 @@ export const useAuthStore = defineStore("auth", () => {
       throw new Error(`Failed to restore authenticated user.`);
     }
 
-    await navigateTo("/admin");
+    await navigateTo($localePath("/admin"));
   };
 
   const logout = async () => {
-    const { $api } = useNuxtApp();
+    const { $api, $localePath } = useNuxtApp();
     try {
       await $api("/auth/logout", {
         method: "post",
@@ -78,7 +78,7 @@ export const useAuthStore = defineStore("auth", () => {
       authChecked.value = true;
     }
 
-    await navigateTo("/auth");
+    await navigateTo($localePath("/auth/login"));
   };
 
   const clear = () => {

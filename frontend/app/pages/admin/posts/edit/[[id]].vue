@@ -7,6 +7,7 @@ definePageMeta({
   layout: false,
 });
 
+const { $ts, $tc } = useI18n();
 const route = useRoute();
 const id = computed<number>(() => Number(route.params.id) || -1);
 
@@ -54,7 +55,7 @@ const lineCount = computed(() => {
     <NuxtLayout name="admin-sub-layout">
       <template #actions>
         <div class="editor-header">
-          <BaseInput v-model="title" class="title-input" placeholder="输入文章标题..." />
+          <BaseInput v-model="title" class="title-input" :placeholder="$ts('admin.posts.editor.titlePlaceholder')" />
         </div>
       </template>
       <div class="editor-body">
@@ -62,11 +63,16 @@ const lineCount = computed(() => {
       </div>
       <div class="editor-footer">
         <div class="detail">
-          <div>{{ `${charCount} 字 - ${lineCount} 行` }}</div>
+          <div>{{
+            $ts("admin.posts.editor.stats", {
+              characters: $tc("admin.posts.editor.characters", charCount),
+              lines: $tc("admin.posts.editor.lines", lineCount),
+            })
+          }}</div>
         </div>
         <div class="actions">
-          <button class="btn trash">存入草稿箱</button>
-          <button class="btn publish">发布</button>
+          <button class="btn trash">{{ $ts("admin.posts.editor.saveDraft") }}</button>
+          <button class="btn publish">{{ $ts("admin.posts.editor.publish") }}</button>
         </div>
       </div>
     </NuxtLayout>

@@ -29,6 +29,7 @@ const form = reactive<InitializeReq>({
   description: "",
 });
 
+const { $ts, $localePath } = useI18n();
 const loading = ref(false);
 const error = ref("");
 
@@ -36,7 +37,7 @@ const initialize = async () => {
   error.value = "";
 
   if (form.password !== form.confirmPassword) {
-    error.value = "两次输入的密码不一致";
+    error.value = $ts("bootstrap.validation.passwordMismatch");
     return;
   }
 
@@ -49,14 +50,14 @@ const initialize = async () => {
     });
 
     if (!data.value?.data.initialized) {
-      error.value = "初始化未完成";
+      error.value = $ts("bootstrap.validation.incomplete");
       return;
     }
 
-    await navigateTo("/auth/login");
+    await navigateTo($localePath("/auth/login"));
   } catch (err) {
     console.error(err);
-    error.value = "初始化失败，请检查输入后重试";
+    error.value = $ts("bootstrap.validation.failed");
   } finally {
     loading.value = false;
   }
@@ -68,8 +69,8 @@ const initialize = async () => {
     <div class="container">
       <header class="header">
         <div class="title">
-          <h1>初始化站点</h1>
-          <p>创建管理员账户并完成站点的基本配置。</p>
+          <h1>{{ $ts("bootstrap.title") }}</h1>
+          <p>{{ $ts("bootstrap.description") }}</p>
         </div>
       </header>
 
@@ -77,14 +78,14 @@ const initialize = async () => {
         <section class="form-card">
           <header class="form-card-header">
             <div>
-              <h2>管理员账户</h2>
-              <p>使用此账户登录管理后台。</p>
+              <h2>{{ $ts("bootstrap.admin.title") }}</h2>
+              <p>{{ $ts("bootstrap.admin.description") }}</p>
             </div>
           </header>
 
           <div class="form-grid">
             <div class="field">
-              <label for="username">用户名</label>
+              <label for="username">{{ $ts("bootstrap.username") }}</label>
 
               <input
                 id="username"
@@ -97,11 +98,11 @@ const initialize = async () => {
                 required
               />
 
-              <span class="field-hint">3–32 个字符</span>
+              <span class="field-hint">{{ $ts("bootstrap.usernameHint") }}</span>
             </div>
 
             <div class="field">
-              <label for="email">邮箱</label>
+              <label for="email">{{ $ts("auth.email") }}</label>
 
               <input
                 id="email"
@@ -115,7 +116,7 @@ const initialize = async () => {
             </div>
 
             <div class="field">
-              <label for="password">密码</label>
+              <label for="password">{{ $ts("auth.password") }}</label>
 
               <input
                 id="password"
@@ -128,11 +129,11 @@ const initialize = async () => {
                 required
               />
 
-              <span class="field-hint">至少 8 个字符</span>
+              <span class="field-hint">{{ $ts("bootstrap.passwordHint") }}</span>
             </div>
 
             <div class="field">
-              <label for="confirm-password">确认密码</label>
+              <label for="confirm-password">{{ $ts("bootstrap.confirmPassword") }}</label>
 
               <input
                 id="confirm-password"
@@ -151,14 +152,14 @@ const initialize = async () => {
         <section class="form-card">
           <header class="form-card-header">
             <div>
-              <h2>站点信息</h2>
-              <p>设置站点的名称和公开信息。</p>
+              <h2>{{ $ts("bootstrap.site.title") }}</h2>
+              <p>{{ $ts("bootstrap.site.description") }}</p>
             </div>
           </header>
 
           <div class="form-grid">
             <div class="field field-full">
-              <label for="site-name">站点名称</label>
+              <label for="site-name">{{ $ts("common.siteName") }}</label>
 
               <input
                 id="site-name"
@@ -172,8 +173,8 @@ const initialize = async () => {
 
             <div class="field field-full">
               <label for="logo">
-                Logo
-                <span class="field-optional">可选</span>
+                {{ $ts("common.siteLogo") }}
+                <span class="field-optional">{{ $ts("common.optional") }}</span>
               </label>
 
               <input
@@ -188,8 +189,8 @@ const initialize = async () => {
 
             <div class="field field-full">
               <label for="greeting">
-                欢迎语
-                <span class="field-optional">可选</span>
+                {{ $ts("bootstrap.greeting") }}
+                <span class="field-optional">{{ $ts("common.optional") }}</span>
               </label>
 
               <input
@@ -203,8 +204,8 @@ const initialize = async () => {
 
             <div class="field field-full">
               <label for="description">
-                站点描述
-                <span class="field-optional">可选</span>
+                {{ $ts("common.siteDescription") }}
+                <span class="field-optional">{{ $ts("common.optional") }}</span>
               </label>
 
               <textarea
@@ -224,12 +225,12 @@ const initialize = async () => {
 
         <div class="form-actions">
           <button class="submit" type="submit" :disabled="loading">
-            {{ loading ? "正在初始化…" : "完成初始化" }}
+            {{ $ts(loading ? "bootstrap.initializing" : "bootstrap.finish") }}
           </button>
         </div>
       </form>
 
-      <footer class="footer">初始化完成后，你可以使用管理员账户登录。</footer>
+      <footer class="footer">{{ $ts("bootstrap.footer") }}</footer>
     </div>
   </main>
 </template>

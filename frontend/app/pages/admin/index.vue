@@ -1,5 +1,5 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div>index</div>
+  <div>{{ $ts("admin.sidebar.dashboard") }}</div>
 </template>

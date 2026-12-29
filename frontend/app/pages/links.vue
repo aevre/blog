@@ -3,9 +3,9 @@ import type { FriendLink } from "~/types/link";
 import type { ApiListResponse } from "~/types/api";
 
 const { $ts } = useI18n();
-useHead({
+useHead(() => ({
   title: $ts("page.links"),
-});
+}));
 
 const { data } = await useApiFetch<ApiListResponse<FriendLink>>("/links", {
   method: "get",
@@ -28,22 +28,24 @@ useAddClassOnIntersect(linkCards, "is-visible");
     <article class="links-page">
       <h1 class="title">{{ $ts("friendLink.title") }}</h1>
       <div class="submit-link-tips">
-        申请友链需要满足以下条件:
+        {{ $ts("friendLink.requirements.intro") }}
         <ul>
-          <li>请先在您的站点添加本博客的友链信息，再提交申请。</li>
-          <li>HTTPS 访问稳定，正常加载。</li>
-          <li>友链信息不包含广告、色情、政治等违法信息。</li>
-          <li>若长期无法访问、域名失效或出现违规内容，将在不另行通知的情况下移除链接。</li>
-          <li>提交申请后，请耐心等待审核，审核通过后会在友链列表中显示。</li>
+          <li>{{ $ts("friendLink.requirements.reciprocalLink") }}</li>
+          <li>{{ $ts("friendLink.requirements.https") }}</li>
+          <li>{{ $ts("friendLink.requirements.content") }}</li>
+          <li>{{ $ts("friendLink.requirements.removal") }}</li>
+          <li>{{ $ts("friendLink.requirements.review") }}</li>
         </ul>
-        <button class="submit-link-button" @click="handleShow">提交友链</button>
+        <button class="submit-link-button" @click="handleShow">
+          {{ $ts("friendLink.requestLink") }}
+        </button>
       </div>
       <li class="links">
         <ul v-for="link in links" :key="link.id" ref="linkCards">
           <BaseCard class="link-card">
             <a :href="link.url" target="_blank">
               <div class="avatar">
-                <img :src="link.avatar" />
+                <img :src="link.avatar" alt="" />
               </div>
               <div class="description-container">
                 <p class="name">{{ link.name.trim() }}</p>
@@ -93,9 +95,9 @@ useAddClassOnIntersect(linkCards, "is-visible");
     display: block;
     position: relative;
     margin-left: auto;
-    width: 100px;
+    min-width: 100px;
     padding: 0 15px;
-    height: 30px;
+    min-height: 30px;
     background: var(--color-action-primary);
     color: var(--color-action-on-primary);
     border-radius: var(--radius-sm);

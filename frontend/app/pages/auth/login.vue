@@ -10,29 +10,29 @@ const formData = ref({
 <template>
   <div class="main">
     <div class="login-form-container">
-      <h2>欢迎回来</h2>
+      <h2>{{ $ts("auth.welcomeBack") }}</h2>
       <form class="login-form" @submit.prevent="login(formData.email, formData.password)">
         <div class="input-box">
-          <label for="email">邮箱</label>
+          <label for="email">{{ $ts("auth.email") }}</label>
           <BaseInput
             id="email"
             v-model="formData.email"
             class="input"
             type="text"
-            placeholder="邮箱"
+            :placeholder="$ts('auth.email')"
           />
         </div>
         <div class="input-box">
-          <label for="password">密码</label>
+          <label for="password">{{ $ts("auth.password") }}</label>
           <BaseInput
             id="password"
             v-model="formData.password"
             class="input"
             type="password"
-            placeholder="密码"
+            :placeholder="$ts('auth.password')"
           />
         </div>
-        <button class="login-button" type="submit">登录</button>
+        <button class="login-button" type="submit">{{ $ts("auth.login") }}</button>
       </form>
     </div>
   </div>

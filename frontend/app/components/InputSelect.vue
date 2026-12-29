@@ -31,9 +31,10 @@ const selectMenuRef = useTemplateRef("selectMenuRef");
 const selectToggleRef = useTemplateRef("selectToggleRef");
 const selectId = useId();
 
+const { $ts } = useI18n();
 const selectedLabel = computed(() => {
   const selected = options.find((opt) => opt.value === modelValue.value);
-  return selected ? selected.label : "Select";
+  return selected?.label ?? $ts("common.select");
 });
 
 const dropUp = ref(false);
