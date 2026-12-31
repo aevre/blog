@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends object, K extends string = never">
 import { toDisplayString, type VNode } from "vue";
-import type { DataTableColumn } from "./types";
+import type { DataTableCellSlotProps, DataTableColumn, DataTableSlots } from "./types";
 
 interface Props {
   data: T[];
@@ -12,24 +12,7 @@ interface Props {
 const { data, columns, rowKey, emptyText = undefined } = defineProps<Props>();
 const { $ts } = useI18n();
 
-type CellSlotProps<V> = {
-  value: V;
-  row: T;
-  column: DataTableColumn<T, K>;
-};
-
-type Slots = {
-  [P in Extract<keyof T, string> as `cell-${P}`]?: (props: CellSlotProps<T[P]>) => unknown;
-} & {
-  [P in Exclude<K, keyof T> as `cell-${P}`]:
-    | ((props: CellSlotProps<unknown>) => unknown)
-    | undefined;
-} & {
-  [name: `symbol-${string}`]: ((props: CellSlotProps<unknown>) => unknown) | undefined;
-  empty?: () => unknown;
-};
-
-const slots = defineSlots<Slots>();
+const slots = defineSlots<DataTableSlots<T, K>>();
 
 const visibleColumns = computed(() => {
   return columns.filter((column) => !column.hidden);
@@ -45,18 +28,20 @@ function getRowKey(row: T): PropertyKey {
 }
 
 function getCellValue(row: T, column: DataTableColumn<T, K>): unknown {
-  return row[column.key as keyof T];
+  return column.key in row ? row[column.key as keyof T] : undefined;
 }
 
 function CellContent(props: { row: T; column: DataTableColumn<T, K> }) {
   const { row, column } = props;
   const value = getCellValue(row, column);
 
-  const slot = (slots as Record<string, ((p: CellSlotProps<unknown>) => unknown) | undefined>)[
-    typeof column.key === "symbol" ? (column.slotName ?? "") : `cell-${String(column.key)}`
-  ];
+  const slot = (
+    slots as Record<string, ((p: DataTableCellSlotProps<T, K>) => unknown) | undefined>
+  )[typeof column.key === "symbol" ? (column.slotName ?? "") : `cell-${String(column.key)}`];
 
-  return (slot ? slot({ value, row, column }) : toDisplayString(value)) as VNode | string;
+  return (
+    slot ? slot({ value, row, column }) : toDisplayString(value ?? column.defaultValue ?? "")
+  ) as VNode | string;
 }
 
 function getColumnWidth(width?: string | number) {
@@ -70,6 +55,7 @@ function getColumnStyle(column: DataTableColumn<T, K>) {
   return {
     width: getColumnWidth(column.width),
     minWidth: getColumnWidth(column.minWidth),
+    maxWidth: getColumnWidth(column.maxWidth),
     textAlign: column.align ?? "start",
     whiteSpace: column.nowrap ? ("nowrap" as const) : undefined,
   };
@@ -79,6 +65,10 @@ function getColumnStyle(column: DataTableColumn<T, K>) {
 <template>
   <div class="data-table">
     <table>
+      <caption v-if="$slots.caption || $slots.description">
+        <slot name="caption" />
+        <small v-if="$slots.description"><slot name="description" /></small>
+      </caption>
       <thead>
         <tr>
           <th
@@ -87,7 +77,14 @@ function getColumnStyle(column: DataTableColumn<T, K>) {
             :style="getColumnStyle(column)"
             scope="col"
           >
-            {{ column.title }}
+            <slot
+              :name="`header-${String(column.key)}`"
+              :column="column"
+              :value="undefined"
+              :row="data[0] as T"
+            >
+              {{ column.title }}
+            </slot>
           </th>
         </tr>
       </thead>
@@ -95,7 +92,14 @@ function getColumnStyle(column: DataTableColumn<T, K>) {
         <template v-if="data.length > 0">
           <tr v-for="row in data" :key="getRowKey(row)">
             <td v-for="column in visibleColumns" :key="column.key" :style="getColumnStyle(column)">
-              <CellContent :row="row" :column="column" />
+              <slot
+                :name="`cell-${String(column.key)}`"
+                :value="getCellValue(row, column)"
+                :row="row"
+                :column="column"
+              >
+                <CellContent :row="row" :column="column" />
+              </slot>
             </td>
           </tr>
         </template>
@@ -124,6 +128,20 @@ th,
 td {
   padding: 12px 16px;
   text-align: start;
+}
+
+caption {
+  padding: 0 16px 12px;
+  text-align: start;
+  caption-side: top;
+  font-weight: 600;
+}
+
+caption small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
 }
 
 th {

@@ -123,17 +123,28 @@ const columns = computed<DataTableColumn<AdminFriendLink, "actions">[]>(() => [
   {
     key: "status",
     title: $ts("admin.links.status"),
+    nowrap: true,
   },
   {
     key: "reviewStatus",
     title: $ts("admin.links.reviewStatus"),
+    nowrap: true,
   },
-  { key: "submitterID", title: $ts("admin.links.submitter") },
-  { key: "sortOrder", title: $ts("admin.links.sortOrder") },
+  {
+    key: "submitterID",
+    title: $ts("admin.links.submitter"),
+    nowrap: true,
+  },
+  {
+    key: "sortOrder",
+    title: $ts("admin.links.sortOrder"),
+    nowrap: true,
+  },
   {
     key: "actions",
     title: $ts("common.actions"),
     width: "220px",
+    nowrap: true,
   },
 ]);
 </script>
@@ -171,9 +182,9 @@ const columns = computed<DataTableColumn<AdminFriendLink, "actions">[]>(() => [
         <BaseInput v-model="keyword" :placeholder="$ts('admin.links.search')" />
       </div>
 
-      <DataViewTable :data="filteredLinks" :columns="columns" row-key="id">
+      <DataView :data="filteredLinks" :columns="columns" row-key="id" mode="auto" :breakpoint="800">
         <template #cell-url="{ row }">
-          <a :href="row.url" target="_blank" rel="noopener noreferrer" />
+          <a :href="row.url" target="_blank" rel="noopener noreferrer">{{ row.url }}</a>
         </template>
         <template #cell-status="{ row }">
           {{ $ts(`admin.links.operationStatus.${row.status}`) }}
@@ -202,7 +213,48 @@ const columns = computed<DataTableColumn<AdminFriendLink, "actions">[]>(() => [
             </button>
           </div>
         </template>
-      </DataViewTable>
+        <template #card="{ row }">
+          <DataViewCard class="link-card" :bordered="true">
+            <div class="link-card-heading">
+              <strong>{{ row.name }}</strong>
+              <span class="link-card-status">{{
+                $ts(`admin.links.review.${row.reviewStatus}`)
+              }}</span>
+            </div>
+            <a :href="row.url" target="_blank" rel="noopener noreferrer" class="link-card-url">
+              {{ row.url }}
+            </a>
+            <dl class="link-card-meta">
+              <div>
+                <dt>{{ $ts("admin.links.status") }}</dt>
+                <dd>{{ $ts(`admin.links.operationStatus.${row.status}`) }}</dd>
+              </div>
+              <div>
+                <dt>{{ $ts("admin.links.submitter") }}</dt>
+                <dd>{{ row.submitterID }}</dd>
+              </div>
+              <div>
+                <dt>{{ $ts("admin.links.sortOrder") }}</dt>
+                <dd>{{ row.sortOrder }}</dd>
+              </div>
+            </dl>
+            <template #footer>
+              <div class="actions">
+                <template v-if="row.reviewStatus === 'pending'">
+                  <button class="approve" @click="reviewLink(row, 'approved')">
+                    {{ $ts("admin.links.approve") }}
+                  </button>
+                  <button class="reject" @click="reviewLink(row, 'rejected')">
+                    {{ $ts("admin.links.reject") }}
+                  </button>
+                </template>
+                <button @click="openDrawer(row)">{{ $ts("common.edit") }}</button>
+                <button class="reject" @click="deleteLink(row)">{{ $ts("common.delete") }}</button>
+              </div>
+            </template>
+          </DataViewCard>
+        </template>
+      </DataView>
 
       <BaseDrawer
         v-model:open="drawerOpen"
@@ -313,26 +365,73 @@ const columns = computed<DataTableColumn<AdminFriendLink, "actions">[]>(() => [
   margin-bottom: 14px;
 }
 
+.link-card {
+  gap: 12px;
+}
+
+.link-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  .link-card-status {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+  }
+}
+
+.link-card-url {
+  overflow: hidden;
+  color: var(--color-text-link);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-card-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+
+  div {
+    min-width: 0;
+  }
+
+  dt {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+  }
+
+  dd {
+    margin: 4px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    color: var(--color-text-link);
+    background: none;
+  }
+
+  .approve {
+    color: var(--color-status-success);
+  }
+
+  .reject {
+    color: var(--color-status-danger);
+  }
+}
+
 .table-card {
   overflow: hidden;
-
-  :deep(.actions) {
-    display: flex;
-    gap: 8px;
-
-    button {
-      color: var(--color-text-link);
-      background: none;
-    }
-
-    .approve {
-      color: var(--color-status-success);
-    }
-
-    .reject {
-      color: var(--color-status-danger);
-    }
-  }
 }
 
 .edit-form {
@@ -368,14 +467,6 @@ const columns = computed<DataTableColumn<AdminFriendLink, "actions">[]>(() => [
 @media (width > 700px) {
   .links-page {
     padding: 8px;
-  }
-
-  :deep(.table-card .my-table) {
-    min-width: 720px;
-  }
-
-  .table-card {
-    overflow-x: auto;
   }
 }
 </style>
