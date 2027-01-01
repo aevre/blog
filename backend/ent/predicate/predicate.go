@@ -39,6 +39,9 @@ type PostTagRelation func(*sql.Selector)
 // Site is the predicate function for site builders.
 type Site func(*sql.Selector)
 
+// SitePage is the predicate function for sitepage builders.
+type SitePage func(*sql.Selector)
+
 // System is the predicate function for system builders.
 type System func(*sql.Selector)
 

@@ -263,6 +263,23 @@ var (
 		Columns:    SitesColumns,
 		PrimaryKey: []*schema.Column{SitesColumns[0]},
 	}
+	// SitePagesColumns holds the columns for the "site_pages" table.
+	SitePagesColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeUint, Increment: true},
+		{Name: "created_at", Type: field.TypeTime},
+		{Name: "updated_at", Type: field.TypeTime},
+		{Name: "deleted_at", Type: field.TypeTime, Nullable: true},
+		{Name: "slug", Type: field.TypeString, Unique: true, Size: 64},
+		{Name: "title", Type: field.TypeString, Size: 120},
+		{Name: "theme_json", Type: field.TypeJSON},
+		{Name: "blocks_json", Type: field.TypeJSON},
+	}
+	// SitePagesTable holds the schema information for the "site_pages" table.
+	SitePagesTable = &schema.Table{
+		Name:       "site_pages",
+		Columns:    SitePagesColumns,
+		PrimaryKey: []*schema.Column{SitePagesColumns[0]},
+	}
 	// SystemsColumns holds the columns for the "systems" table.
 	SystemsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeInt, Increment: true},
@@ -310,6 +327,7 @@ var (
 		PostTagsTable,
 		PostTagRelationsTable,
 		SitesTable,
+		SitePagesTable,
 		SystemsTable,
 		UsersTable,
 	}

@@ -11,8 +11,10 @@ import (
 	"blog-server/ent/posttag"
 	"blog-server/ent/schema"
 	"blog-server/ent/site"
+	"blog-server/ent/sitepage"
 	"blog-server/ent/system"
 	"blog-server/ent/user"
+	sitepagemodel "blog-server/internal/sitepage/model"
 	"time"
 
 	"github.com/google/uuid"
@@ -182,6 +184,49 @@ func init() {
 	siteDescID := siteFields[0].Descriptor()
 	// site.DefaultID holds the default value on creation for the id field.
 	site.DefaultID = siteDescID.Default.(int)
+	sitepageMixin := schema.SitePage{}.Mixin()
+	sitepageMixinFields0 := sitepageMixin[0].Fields()
+	_ = sitepageMixinFields0
+	sitepageFields := schema.SitePage{}.Fields()
+	_ = sitepageFields
+	// sitepageDescCreatedAt is the schema descriptor for created_at field.
+	sitepageDescCreatedAt := sitepageMixinFields0[1].Descriptor()
+	// sitepage.DefaultCreatedAt holds the default value on creation for the created_at field.
+	sitepage.DefaultCreatedAt = sitepageDescCreatedAt.Default.(func() time.Time)
+	// sitepageDescUpdatedAt is the schema descriptor for updated_at field.
+	sitepageDescUpdatedAt := sitepageMixinFields0[2].Descriptor()
+	// sitepage.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	sitepage.DefaultUpdatedAt = sitepageDescUpdatedAt.Default.(func() time.Time)
+	// sitepageDescSlug is the schema descriptor for slug field.
+	sitepageDescSlug := sitepageFields[0].Descriptor()
+	// sitepage.SlugValidator is a validator for the "slug" field. It is called by the builders before save.
+	sitepage.SlugValidator = sitepageDescSlug.Validators[0].(func(string) error)
+	// sitepageDescTitle is the schema descriptor for title field.
+	sitepageDescTitle := sitepageFields[1].Descriptor()
+	// sitepage.TitleValidator is a validator for the "title" field. It is called by the builders before save.
+	sitepage.TitleValidator = func() func(string) error {
+		validators := sitepageDescTitle.Validators
+		fns := [...]func(string) error{
+			validators[0].(func(string) error),
+			validators[1].(func(string) error),
+		}
+		return func(title string) error {
+			for _, fn := range fns {
+				if err := fn(title); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
+	}()
+	// sitepageDescThemeJSON is the schema descriptor for theme_json field.
+	sitepageDescThemeJSON := sitepageFields[2].Descriptor()
+	// sitepage.DefaultThemeJSON holds the default value on creation for the theme_json field.
+	sitepage.DefaultThemeJSON = sitepageDescThemeJSON.Default.(sitepagemodel.ThemeConfig)
+	// sitepageDescBlocksJSON is the schema descriptor for blocks_json field.
+	sitepageDescBlocksJSON := sitepageFields[3].Descriptor()
+	// sitepage.DefaultBlocksJSON holds the default value on creation for the blocks_json field.
+	sitepage.DefaultBlocksJSON = sitepageDescBlocksJSON.Default.([]sitepagemodel.ContentBlock)
 	systemFields := schema.System{}.Fields()
 	_ = systemFields
 	// systemDescInitialized is the schema descriptor for initialized field.

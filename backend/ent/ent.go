@@ -14,6 +14,7 @@ import (
 	"blog-server/ent/posttag"
 	"blog-server/ent/posttagrelation"
 	"blog-server/ent/site"
+	"blog-server/ent/sitepage"
 	"blog-server/ent/system"
 	"blog-server/ent/user"
 	"context"
@@ -96,6 +97,7 @@ func checkColumn(t, c string) error {
 			posttag.Table:              posttag.ValidColumn,
 			posttagrelation.Table:      posttagrelation.ValidColumn,
 			site.Table:                 site.ValidColumn,
+			sitepage.Table:             sitepage.ValidColumn,
 			system.Table:               system.ValidColumn,
 			user.Table:                 user.ValidColumn,
 		})
