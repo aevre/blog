@@ -1,5 +1,5 @@
-// Package mapper converts content persistence models into domain models.
-package mapper
+// Package repository persists and maps content data.
+package repository
 
 import (
 	"blog-server/ent"
@@ -13,8 +13,8 @@ func extractAuthor(p *ent.Post) string {
 	return p.Edges.Author.Username
 }
 
-// ToPost converts an ent.Post to contentmodel.Post.
-func ToPost(p *ent.Post) *contentmodel.Post {
+// toPost converts an ent.Post to contentmodel.Post.
+func toPost(p *ent.Post) *contentmodel.Post {
 	if p == nil {
 		return &contentmodel.Post{}
 	}
@@ -38,19 +38,19 @@ func ToPost(p *ent.Post) *contentmodel.Post {
 		CreatedAt:   p.CreatedAt,
 		UpdatedAt:   p.UpdatedAt,
 
-		Tags:       ToPostTags(p.Edges.Tags),
-		Categories: ToPostCategories(p.Edges.Categories),
+		Tags:       toPostTags(p.Edges.Tags),
+		Categories: toPostCategories(p.Edges.Categories),
 	}
 }
 
-func ToPosts(ps []*ent.Post) []*contentmodel.Post {
+func toPosts(ps []*ent.Post) []*contentmodel.Post {
 	if len(ps) == 0 {
 		return nil
 	}
 
 	res := make([]*contentmodel.Post, len(ps))
 	for i, p := range ps {
-		res[i] = ToPost(p)
+		res[i] = toPost(p)
 	}
 
 	return res

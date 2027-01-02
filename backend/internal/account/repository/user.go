@@ -6,7 +6,6 @@ import (
 
 	"blog-server/ent"
 	"blog-server/ent/user"
-	"blog-server/internal/account/mapper"
 	accountmodel "blog-server/internal/account/model"
 	"blog-server/internal/platform/database"
 	"blog-server/internal/shared/errx"
@@ -70,7 +69,7 @@ func (r *userRepo) Create(ctx context.Context, u *accountmodel.User, hashPasswor
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToUser(created), nil
+	return toUser(created), nil
 }
 
 // GetByID retrieves a user by ID.
@@ -85,7 +84,7 @@ func (r *userRepo) GetByID(ctx context.Context, id uint) (*accountmodel.User, er
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToUser(u), nil
+	return toUser(u), nil
 }
 
 // GetByEmail retrieves a user by email.
@@ -103,7 +102,7 @@ func (r *userRepo) GetByEmail(ctx context.Context, email string) (*accountmodel.
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToUser(u), nil
+	return toUser(u), nil
 }
 
 // ExistsByID checks whether a user exists by ID.

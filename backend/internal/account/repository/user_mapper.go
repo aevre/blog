@@ -1,12 +1,12 @@
-// Package mapper converts account persistence models into domain models.
-package mapper
+// Package repository persists and maps account data.
+package repository
 
 import (
 	"blog-server/ent"
 	accountmodel "blog-server/internal/account/model"
 )
 
-func ToUser(u *ent.User) *accountmodel.User {
+func toUser(u *ent.User) *accountmodel.User {
 	if u == nil {
 		return &accountmodel.User{}
 	}

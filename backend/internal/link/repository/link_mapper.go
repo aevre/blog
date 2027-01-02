@@ -1,13 +1,13 @@
-// Package mapper converts link persistence models into domain models.
-package mapper
+// Package repository persists and maps link data.
+package repository
 
 import (
 	"blog-server/ent"
 	linkmodel "blog-server/internal/link/model"
 )
 
-// ToLink converts an ent.Link to linkmodel.Link.
-func ToLink(l *ent.Link) *linkmodel.Link {
+// toLink converts an ent.Link to linkmodel.Link.
+func toLink(l *ent.Link) *linkmodel.Link {
 	if l == nil {
 		return &linkmodel.Link{}
 	}
@@ -38,14 +38,14 @@ func ToLink(l *ent.Link) *linkmodel.Link {
 	return link
 }
 
-func ToLinks(ls []*ent.Link) []*linkmodel.Link {
+func toLinks(ls []*ent.Link) []*linkmodel.Link {
 	if len(ls) == 0 {
 		return nil
 	}
 
 	res := make([]*linkmodel.Link, len(ls))
 	for i, l := range ls {
-		res[i] = ToLink(l)
+		res[i] = toLink(l)
 	}
 
 	return res

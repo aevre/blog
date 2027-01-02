@@ -1,12 +1,12 @@
-package mapper
+package repository
 
 import (
 	"blog-server/ent"
 	contentmodel "blog-server/internal/content/model"
 )
 
-// ToPostTag converts an ent.PostTag to contentmodel.PostTag
-func ToPostTag(t *ent.PostTag) contentmodel.PostTag {
+// toPostTag converts an ent.PostTag to contentmodel.PostTag
+func toPostTag(t *ent.PostTag) contentmodel.PostTag {
 	if t == nil {
 		return contentmodel.PostTag{}
 	}
@@ -19,8 +19,8 @@ func ToPostTag(t *ent.PostTag) contentmodel.PostTag {
 	}
 }
 
-// ToPostTags converts ent.PostTags to contentmodel.PostTags.
-func ToPostTags(tags []*ent.PostTag) []contentmodel.PostTag {
+// toPostTags converts ent.PostTags to contentmodel.PostTags.
+func toPostTags(tags []*ent.PostTag) []contentmodel.PostTag {
 	if len(tags) == 0 {
 		return nil
 	}
@@ -28,7 +28,7 @@ func ToPostTags(tags []*ent.PostTag) []contentmodel.PostTag {
 	res := make([]contentmodel.PostTag, len(tags))
 
 	for i, t := range tags {
-		res[i] = ToPostTag(t)
+		res[i] = toPostTag(t)
 	}
 
 	return res

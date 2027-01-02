@@ -10,7 +10,6 @@ import (
 	"blog-server/ent"
 	"blog-server/ent/link"
 	"blog-server/ent/predicate"
-	"blog-server/internal/link/mapper"
 	linkmodel "blog-server/internal/link/model"
 	"blog-server/internal/platform/database"
 	"blog-server/internal/platform/field"
@@ -116,7 +115,7 @@ func (r *linkRepo) Create(ctx context.Context, in *CreateParams) (*linkmodel.Lin
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToLink(created), nil
+	return toLink(created), nil
 }
 
 func (r *linkRepo) ListPublic(ctx context.Context) ([]*linkmodel.Link, error) {
@@ -134,7 +133,7 @@ func (r *linkRepo) ListPublic(ctx context.Context) ([]*linkmodel.Link, error) {
 	if err != nil {
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
-	return mapper.ToLinks(links), nil
+	return toLinks(links), nil
 }
 
 // ListAll returns all non-deleted links ordered by ID descending.
@@ -152,7 +151,7 @@ func (r *linkRepo) ListAll(ctx context.Context) ([]*linkmodel.Link, error) {
 	if err != nil {
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
-	return mapper.ToLinks(links), nil
+	return toLinks(links), nil
 }
 
 func (r *linkRepo) DeleteAdmin(ctx context.Context, linkID uint, expectedVersion int64) error {
@@ -274,7 +273,7 @@ func (r *linkRepo) GetMineByID(ctx context.Context, submitterID, linkID uint) (*
 		}
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
-	return mapper.ToLink(entity), nil
+	return toLink(entity), nil
 }
 
 func (r *linkRepo) GetByID(ctx context.Context, id uint) (*linkmodel.Link, error) {
@@ -295,7 +294,7 @@ func (r *linkRepo) GetByID(ctx context.Context, id uint) (*linkmodel.Link, error
 		}
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
-	return mapper.ToLink(entity), nil
+	return toLink(entity), nil
 }
 
 // UpdateHealthStatusBatch performs a bulk update of link status values.
@@ -387,7 +386,7 @@ func (r *linkRepo) UpdateContent(ctx context.Context, in *UpdateContentParams) (
 		return nil, handleLinkUpdateError(err, in.IsAdmin)
 	}
 
-	return mapper.ToLink(affected), nil
+	return toLink(affected), nil
 }
 
 func validateUpdateContentParams(in *UpdateContentParams) error {

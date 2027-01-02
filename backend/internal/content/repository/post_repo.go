@@ -12,7 +12,6 @@ import (
 	"blog-server/ent/posttag"
 	"blog-server/ent/posttagrelation"
 	"blog-server/ent/user"
-	"blog-server/internal/content/mapper"
 	contentmodel "blog-server/internal/content/model"
 	"blog-server/internal/platform/database"
 	"blog-server/internal/shared/errx"
@@ -118,7 +117,7 @@ func (r *postRepo) Create(ctx context.Context, p *contentmodel.Post) (*contentmo
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPost(ep), nil
+	return toPost(ep), nil
 }
 
 // GetTagsByIDs returns tags for the given IDs.
@@ -134,7 +133,7 @@ func (r *postRepo) GetTagsByIDs(ctx context.Context, ids []uint) ([]contentmodel
 	if err != nil {
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
-	return mapper.ToPostTags(tags), nil
+	return toPostTags(tags), nil
 }
 
 // GetCategoriesByIDs returns categories for the given IDs.
@@ -150,7 +149,7 @@ func (r *postRepo) GetCategoriesByIDs(ctx context.Context, ids []uint) ([]conten
 	if err != nil {
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
-	return mapper.ToPostCategories(categories), nil
+	return toPostCategories(categories), nil
 }
 
 // Update updates an existing post record.
@@ -237,7 +236,7 @@ func (r *postRepo) ListPublished(ctx context.Context, page, pageSize int) ([]*co
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPosts(ps), nil
+	return toPosts(ps), nil
 }
 
 // ListPublishedForSitemap returns minimal post data for sitemap generation.
@@ -252,7 +251,7 @@ func (r *postRepo) ListPublishedForSitemap(ctx context.Context) ([]*contentmodel
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPosts(ps), nil
+	return toPosts(ps), nil
 }
 
 // ListPublishedForMeta returns lightweight post metadata for SEO and previews.
@@ -277,7 +276,7 @@ func (r *postRepo) ListPublishedForMeta(ctx context.Context, page, pageSize int)
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPosts(ps), nil
+	return toPosts(ps), nil
 }
 
 // ListAll returns all posts including drafts for admin list views.
@@ -322,7 +321,7 @@ func (r *postRepo) ListAll(ctx context.Context, status *contentmodel.PostStatus,
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPosts(ps), nil
+	return toPosts(ps), nil
 }
 
 // GetAdminListItemByID returns the same lightweight shape used by the admin list.
@@ -356,7 +355,7 @@ func (r *postRepo) GetAdminListItemByID(ctx context.Context, id uint) (*contentm
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPost(p), nil
+	return toPost(p), nil
 }
 
 // CountAll returns the count of posts matching optional filters.
@@ -417,7 +416,7 @@ func (r *postRepo) GetPublishedByID(ctx context.Context, id uint) (*contentmodel
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPost(p), nil
+	return toPost(p), nil
 }
 
 // GetByID returns a single post by ID.
@@ -452,7 +451,7 @@ func (r *postRepo) GetByID(ctx context.Context, id uint) (*contentmodel.Post, er
 		return nil, errx.New(errx.CodeInternalError, err)
 	}
 
-	return mapper.ToPost(p), nil
+	return toPost(p), nil
 }
 
 // GetLatestPublishedAt returns the most recent published timestamp.

@@ -1,12 +1,12 @@
-package mapper
+package repository
 
 import (
 	"blog-server/ent"
 	contentmodel "blog-server/internal/content/model"
 )
 
-// ToPostCategory converts an ent.PostCategory to contentmodel.PostCategory.
-func ToPostCategory(c *ent.PostCategory) contentmodel.PostCategory {
+// toPostCategory converts an ent.PostCategory to contentmodel.PostCategory.
+func toPostCategory(c *ent.PostCategory) contentmodel.PostCategory {
 	if c == nil {
 		return contentmodel.PostCategory{}
 	}
@@ -19,15 +19,15 @@ func ToPostCategory(c *ent.PostCategory) contentmodel.PostCategory {
 	}
 }
 
-// ToPostCategories converts ent.PostCategories to contentmodel.PostCategories.
-func ToPostCategories(cats []*ent.PostCategory) []contentmodel.PostCategory {
+// toPostCategories converts ent.PostCategories to contentmodel.PostCategories.
+func toPostCategories(cats []*ent.PostCategory) []contentmodel.PostCategory {
 	if len(cats) == 0 {
 		return nil
 	}
 
 	res := make([]contentmodel.PostCategory, len(cats))
 	for i, c := range cats {
-		res[i] = ToPostCategory(c)
+		res[i] = toPostCategory(c)
 	}
 
 	return res
