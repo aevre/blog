@@ -58,9 +58,12 @@ func (r *sitepageRepo) Upsert(ctx context.Context, slug string, page *sitepagemo
 				SetThemeJSON(page.Theme).
 				SetBlocksJSON(page.Blocks).
 				Save(ctx)
+			if err != nil {
+				return errx.New(errx.CodeInternalError, err)
+			}
 
 			result = toDomainPage(e)
-			return errx.New(errx.CodeInternalError, err)
+			return nil
 		}
 
 		e, err := existing.
@@ -69,12 +72,15 @@ func (r *sitepageRepo) Upsert(ctx context.Context, slug string, page *sitepagemo
 			SetThemeJSON(page.Theme).
 			SetBlocksJSON(page.Blocks).
 			Save(ctx)
+		if err != nil {
+			return errx.New(errx.CodeInternalError, err)
+		}
 
 		result = toDomainPage(e)
-		return errx.New(errx.CodeInternalError, err)
+		return nil
 	})
 	if err != nil {
-		return nil, errx.New(errx.CodeInternalError, err)
+		return nil, err
 	}
 	return result, nil
 }

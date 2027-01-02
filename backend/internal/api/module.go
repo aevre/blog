@@ -36,8 +36,8 @@ func RegisterRoutes(app *echo.Echo, handlers Handlers, auth *middleware.AuthMidd
 	contenthandler.RegisterRssRoutes(v1, handlers.Rss)
 	linkhandler.RegisterLinkRoutes(v1, handlers.Link, auth)
 	summaryhandler.RegisterModelRoutes(v1, handlers.Model)
-	accounthandler.RegisterUserRoutes(v1, handlers.User, auth)
 	sitepagehandler.RegisterSitePageRoutes(v1, handlers.SitePage, auth)
+	accounthandler.RegisterUserRoutes(v1, handlers.User, auth)
 }
 
 func Module() fx.Option {

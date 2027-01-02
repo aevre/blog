@@ -10,6 +10,9 @@ var hexColorRe = regexp.MustCompile(
 	`^(transparent|#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\(\s*[\d.\s,%]+\s*\)|hsla?\(\s*[\d.\s,%]+\s*\))$`,
 )
 
+// ValidAccentColor reports whether a non-empty accent color matches supported CSS formats.
+func ValidAccentColor(value string) bool { return hexColorRe.MatchString(value) }
+
 var AllowedBlockType = map[string]bool{
 	"hero":     true,
 	"markdown": true,

@@ -9,6 +9,7 @@ import (
 	linkhandler "blog-server/internal/link/handler"
 	"blog-server/internal/platform/config"
 	"blog-server/internal/platform/middleware"
+	sitepagehandler "blog-server/internal/sitepage/handler"
 	summaryhandler "blog-server/internal/summary/handler"
 
 	"github.com/labstack/echo/v5"
@@ -20,6 +21,7 @@ func TestExistingRoutes(t *testing.T) {
 		Auth: accounthandler.NewAuthHandler(nil, nil, nil), User: accounthandler.NewUserHandler(nil),
 		Post: contenthandler.NewPostHandler(nil, nil), Rss: contenthandler.NewRssHandler(nil),
 		Link: linkhandler.NewLinkHandler(nil, nil), Bootstrap: bootstraphandler.NewBootstrapHandler(nil, nil), Model: summaryhandler.NewModelHandler(nil, nil),
+		SitePage: sitepagehandler.NewSitePageHandler(nil),
 	}, middleware.NewAuthMiddleware(&config.Config{}))
 	for _, r := range []struct{ method, path string }{
 		{"GET", "/bootstrap"},
