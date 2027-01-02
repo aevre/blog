@@ -4,14 +4,11 @@ import (
 	"context"
 	"time"
 
+	"blog-server/internal/account/service"
 	logger "blog-server/internal/platform/logging"
 )
 
-type sessionCleaner interface {
-	CleanupExpired(context.Context) error
-}
-
-func StartSessionCleanupJob(ctx context.Context, sessions sessionCleaner, log logger.Logger) {
+func StartSessionCleanupJob(ctx context.Context, sessions service.SessionService, log logger.Logger) {
 	ticker := time.NewTicker(time.Hour)
 	defer ticker.Stop()
 	for {

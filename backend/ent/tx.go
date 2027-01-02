@@ -34,6 +34,8 @@ type Tx struct {
 	PostTagRelation *PostTagRelationClient
 	// Site is the client for interacting with the Site builders.
 	Site *SiteClient
+	// SitePage is the client for interacting with the SitePage builders.
+	SitePage *SitePageClient
 	// System is the client for interacting with the System builders.
 	System *SystemClient
 	// User is the client for interacting with the User builders.
@@ -180,6 +182,7 @@ func (tx *Tx) init() {
 	tx.PostTag = NewPostTagClient(tx.config)
 	tx.PostTagRelation = NewPostTagRelationClient(tx.config)
 	tx.Site = NewSiteClient(tx.config)
+	tx.SitePage = NewSitePageClient(tx.config)
 	tx.System = NewSystemClient(tx.config)
 	tx.User = NewUserClient(tx.config)
 }

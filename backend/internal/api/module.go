@@ -7,6 +7,7 @@ import (
 	contenthandler "blog-server/internal/content/handler"
 	linkhandler "blog-server/internal/link/handler"
 	"blog-server/internal/platform/middleware"
+	sitepagehandler "blog-server/internal/sitepage/handler"
 	summaryhandler "blog-server/internal/summary/handler"
 
 	"github.com/labstack/echo/v5"
@@ -23,6 +24,7 @@ type Handlers struct {
 	Link      linkhandler.LinkHandler
 	Bootstrap setuphandler.BootstrapHandler
 	Model     summaryhandler.ModelHandler
+	SitePage  sitepagehandler.SitePageHandler
 }
 
 //nolint:gocritic // fx.In parameters must be passed by value.
@@ -34,6 +36,7 @@ func RegisterRoutes(app *echo.Echo, handlers Handlers, auth *middleware.AuthMidd
 	contenthandler.RegisterRssRoutes(v1, handlers.Rss)
 	linkhandler.RegisterLinkRoutes(v1, handlers.Link, auth)
 	summaryhandler.RegisterModelRoutes(v1, handlers.Model)
+	sitepagehandler.RegisterSitePageRoutes(v1, handlers.SitePage, auth)
 	accounthandler.RegisterUserRoutes(v1, handlers.User, auth)
 }
 

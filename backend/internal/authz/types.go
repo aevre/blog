@@ -3,8 +3,9 @@ package authz
 type Resource string
 
 const (
-	ResourcePost Resource = "post"
-	ResourceLink Resource = "link"
+	ResourcePost     Resource = "post"
+	ResourceLink     Resource = "link"
+	ResourceSitePage Resource = "sitepage"
 )
 
 type Action string

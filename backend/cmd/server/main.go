@@ -21,6 +21,7 @@ import (
 	"blog-server/internal/platform/middleware"
 	"blog-server/internal/scheduler"
 	"blog-server/internal/shared/validatorx"
+	"blog-server/internal/sitepage"
 	"blog-server/internal/summary"
 	"blog-server/migration"
 	"blog-server/templates"
@@ -51,6 +52,7 @@ func applicationOptions() fx.Option {
 			content.Module(),
 			linkfeature.Module(),
 			bootstrap.Module(),
+			sitepage.Module(),
 			summary.Module(),
 			api.Module(),
 			scheduler.Module(),

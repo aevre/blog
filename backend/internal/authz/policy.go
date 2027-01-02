@@ -18,6 +18,10 @@ var rolePermissions = map[accountmodel.UserRole][]Permission{
 		{ResourceLink, ActionUpdate},
 		{ResourceLink, ActionDelete},
 		{ResourceLink, ActionReview},
+
+		{ResourceSitePage, ActionRead},
+		{ResourceSitePage, ActionCreate},
+		{ResourceSitePage, ActionUpdate},
 	},
 
 	accountmodel.UserRoleReader: {
@@ -27,6 +31,8 @@ var rolePermissions = map[accountmodel.UserRole][]Permission{
 		{ResourceLink, ActionRead},
 		{ResourceLink, ActionUpdate},
 		{ResourceLink, ActionDelete},
+
+		{ResourceSitePage, ActionRead},
 	},
 }
 

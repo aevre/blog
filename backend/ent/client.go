@@ -22,6 +22,7 @@ import (
 	"blog-server/ent/posttag"
 	"blog-server/ent/posttagrelation"
 	"blog-server/ent/site"
+	"blog-server/ent/sitepage"
 	"blog-server/ent/system"
 	"blog-server/ent/user"
 
@@ -59,6 +60,8 @@ type Client struct {
 	PostTagRelation *PostTagRelationClient
 	// Site is the client for interacting with the Site builders.
 	Site *SiteClient
+	// SitePage is the client for interacting with the SitePage builders.
+	SitePage *SitePageClient
 	// System is the client for interacting with the System builders.
 	System *SystemClient
 	// User is the client for interacting with the User builders.
@@ -85,6 +88,7 @@ func (c *Client) init() {
 	c.PostTag = NewPostTagClient(c.config)
 	c.PostTagRelation = NewPostTagRelationClient(c.config)
 	c.Site = NewSiteClient(c.config)
+	c.SitePage = NewSitePageClient(c.config)
 	c.System = NewSystemClient(c.config)
 	c.User = NewUserClient(c.config)
 }
@@ -190,6 +194,7 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		PostTag:              NewPostTagClient(cfg),
 		PostTagRelation:      NewPostTagRelationClient(cfg),
 		Site:                 NewSiteClient(cfg),
+		SitePage:             NewSitePageClient(cfg),
 		System:               NewSystemClient(cfg),
 		User:                 NewUserClient(cfg),
 	}, nil
@@ -222,6 +227,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		PostTag:              NewPostTagClient(cfg),
 		PostTagRelation:      NewPostTagRelationClient(cfg),
 		Site:                 NewSiteClient(cfg),
+		SitePage:             NewSitePageClient(cfg),
 		System:               NewSystemClient(cfg),
 		User:                 NewUserClient(cfg),
 	}, nil
@@ -255,7 +261,7 @@ func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
 		c.AccountRefreshToken, c.AccountSession, c.Comment, c.Link, c.LinkCategory,
 		c.Post, c.PostCategory, c.PostCategoryRelation, c.PostTag, c.PostTagRelation,
-		c.Site, c.System, c.User,
+		c.Site, c.SitePage, c.System, c.User,
 	} {
 		n.Use(hooks...)
 	}
@@ -267,7 +273,7 @@ func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
 		c.AccountRefreshToken, c.AccountSession, c.Comment, c.Link, c.LinkCategory,
 		c.Post, c.PostCategory, c.PostCategoryRelation, c.PostTag, c.PostTagRelation,
-		c.Site, c.System, c.User,
+		c.Site, c.SitePage, c.System, c.User,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -298,6 +304,8 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.PostTagRelation.mutate(ctx, m)
 	case *SiteMutation:
 		return c.Site.mutate(ctx, m)
+	case *SitePageMutation:
+		return c.SitePage.mutate(ctx, m)
 	case *SystemMutation:
 		return c.System.mutate(ctx, m)
 	case *UserMutation:
@@ -1976,6 +1984,139 @@ func (c *SiteClient) mutate(ctx context.Context, m *SiteMutation) (Value, error)
 	}
 }
 
+// SitePageClient is a client for the SitePage schema.
+type SitePageClient struct {
+	config
+}
+
+// NewSitePageClient returns a client for the SitePage from the given config.
+func NewSitePageClient(c config) *SitePageClient {
+	return &SitePageClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `sitepage.Hooks(f(g(h())))`.
+func (c *SitePageClient) Use(hooks ...Hook) {
+	c.hooks.SitePage = append(c.hooks.SitePage, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `sitepage.Intercept(f(g(h())))`.
+func (c *SitePageClient) Intercept(interceptors ...Interceptor) {
+	c.inters.SitePage = append(c.inters.SitePage, interceptors...)
+}
+
+// Create returns a builder for creating a SitePage entity.
+func (c *SitePageClient) Create() *SitePageCreate {
+	mutation := newSitePageMutation(c.config, OpCreate)
+	return &SitePageCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of SitePage entities.
+func (c *SitePageClient) CreateBulk(builders ...*SitePageCreate) *SitePageCreateBulk {
+	return &SitePageCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *SitePageClient) MapCreateBulk(slice any, setFunc func(*SitePageCreate, int)) *SitePageCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &SitePageCreateBulk{err: fmt.Errorf("calling to SitePageClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*SitePageCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &SitePageCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for SitePage.
+func (c *SitePageClient) Update() *SitePageUpdate {
+	mutation := newSitePageMutation(c.config, OpUpdate)
+	return &SitePageUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *SitePageClient) UpdateOne(_m *SitePage) *SitePageUpdateOne {
+	mutation := newSitePageMutation(c.config, OpUpdateOne, withSitePage(_m))
+	return &SitePageUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *SitePageClient) UpdateOneID(id uint) *SitePageUpdateOne {
+	mutation := newSitePageMutation(c.config, OpUpdateOne, withSitePageID(id))
+	return &SitePageUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for SitePage.
+func (c *SitePageClient) Delete() *SitePageDelete {
+	mutation := newSitePageMutation(c.config, OpDelete)
+	return &SitePageDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *SitePageClient) DeleteOne(_m *SitePage) *SitePageDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *SitePageClient) DeleteOneID(id uint) *SitePageDeleteOne {
+	builder := c.Delete().Where(sitepage.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &SitePageDeleteOne{builder}
+}
+
+// Query returns a query builder for SitePage.
+func (c *SitePageClient) Query() *SitePageQuery {
+	return &SitePageQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeSitePage},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a SitePage entity by its id.
+func (c *SitePageClient) Get(ctx context.Context, id uint) (*SitePage, error) {
+	return c.Query().Where(sitepage.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *SitePageClient) GetX(ctx context.Context, id uint) *SitePage {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *SitePageClient) Hooks() []Hook {
+	return c.hooks.SitePage
+}
+
+// Interceptors returns the client interceptors.
+func (c *SitePageClient) Interceptors() []Interceptor {
+	return c.inters.SitePage
+}
+
+func (c *SitePageClient) mutate(ctx context.Context, m *SitePageMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&SitePageCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&SitePageUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&SitePageUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&SitePageDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown SitePage mutation op: %q", m.Op())
+	}
+}
+
 // SystemClient is a client for the System schema.
 type SystemClient struct {
 	config
@@ -2294,12 +2435,12 @@ func (c *UserClient) mutate(ctx context.Context, m *UserMutation) (Value, error)
 type (
 	hooks struct {
 		AccountRefreshToken, AccountSession, Comment, Link, LinkCategory, Post,
-		PostCategory, PostCategoryRelation, PostTag, PostTagRelation, Site, System,
-		User []ent.Hook
+		PostCategory, PostCategoryRelation, PostTag, PostTagRelation, Site, SitePage,
+		System, User []ent.Hook
 	}
 	inters struct {
 		AccountRefreshToken, AccountSession, Comment, Link, LinkCategory, Post,
-		PostCategory, PostCategoryRelation, PostTag, PostTagRelation, Site, System,
-		User []ent.Interceptor
+		PostCategory, PostCategoryRelation, PostTag, PostTagRelation, Site, SitePage,
+		System, User []ent.Interceptor
 	}
 )
