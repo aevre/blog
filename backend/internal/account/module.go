@@ -15,6 +15,7 @@ func Module() fx.Option {
 		fx.Provide(
 			repository.NewUserRepo,
 			repository.NewSessionRepo,
+			service.NewSessionService,
 			service.NewEmailService,
 			service.NewAuthService,
 			service.NewUserService,

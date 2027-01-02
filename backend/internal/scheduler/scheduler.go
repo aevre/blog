@@ -5,7 +5,7 @@ import (
 	"context"
 	"sync"
 
-	"blog-server/internal/account/repository"
+	accountservice "blog-server/internal/account/service"
 	contentservice "blog-server/internal/content/service"
 	linkservice "blog-server/internal/link/service"
 	logger "blog-server/internal/platform/logging"
@@ -16,10 +16,10 @@ type Scheduler struct {
 	postService contentservice.PostService
 	linkService linkservice.LinkService
 	log         logger.Logger
-	sessions    *repository.SessionRepo
+	sessions    accountservice.SessionService
 }
 
-func NewScheduler(log logger.Logger, postService contentservice.PostService, linkService linkservice.LinkService, sessions *repository.SessionRepo) *Scheduler {
+func NewScheduler(log logger.Logger, postService contentservice.PostService, linkService linkservice.LinkService, sessions accountservice.SessionService) *Scheduler {
 	return &Scheduler{postService, linkService, log, sessions}
 }
 
